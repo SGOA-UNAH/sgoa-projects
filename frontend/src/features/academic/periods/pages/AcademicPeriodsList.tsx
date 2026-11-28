@@ -13,12 +13,7 @@ import {
 	useDeleteAcademicPeriod,
 	useGetAcademicPeriods,
 } from '@api/periods';
-import {
-	Button,
-	DataTable,
-	IDataTableColumn,
-	Loading,
-} from '@shared/components';
+import { Button, DataTable, IDataTableColumn } from '@shared/components';
 import { ESwalIcons, genericAlert } from '@shared/utils';
 import { useAbility } from '@config/lib';
 
@@ -238,16 +233,13 @@ export const AcademicPeriodsList = () => {
 				</div>
 			</div>
 
-			{isLoading ? (
-				<Loading />
-			) : (
-				<DataTable<TCurrentAcademicPeriod>
-					columns={columns}
-					data={periods ?? []}
-					getRowKey={period => period.id}
-					emptyMessage="No hay periodos académicos registrados."
-				/>
-			)}
+			<DataTable<TCurrentAcademicPeriod>
+				columns={columns}
+				data={periods ?? []}
+				getRowKey={period => period.id}
+				loading={isLoading}
+				emptyMessage="No hay periodos académicos registrados."
+			/>
 
 			<CreateAcademicPeriodModal
 				isOpen={isCreateOpen}

@@ -5,6 +5,7 @@ import { useGetAllRoomTypes } from '@api/room-types';
 import { useGetAllConnectivities } from '@api/connectivities';
 import { useGetAllAudioEquipments } from '@api/audio-equipments';
 import { useGetAllConditions } from '@api/conditions';
+import { InlineFormSkeleton } from '@shared/components';
 import { TClassroomFormValues } from '../schemas';
 
 export interface ClassroomFormInputsProps {
@@ -126,7 +127,7 @@ const MultiSelectField = ({
 		<label className="text-sm font-medium text-foreground">{label}</label>
 		<div className="border border-border rounded-lg p-3 max-h-48 overflow-y-auto space-y-2 bg-muted">
 			{isLoading ? (
-				<p className="text-sm text-muted-foreground">Cargando...</p>
+				<InlineFormSkeleton fields={3} />
 			) : options.length === 0 ? (
 				<p className="text-sm text-muted-foreground">
 					No hay departamentos disponibles

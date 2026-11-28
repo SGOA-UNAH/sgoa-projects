@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useFormik } from 'formik';
 import { useGetPcEquipment, useUpdatePcEquipment } from '@api/pc-equipments';
 import { useGetClassroomById } from '@api/classrooms';
-import { Button, Loading, TagError } from '@shared/components';
+import { Button, ModalFormSkeleton, TagError } from '@shared/components';
 import { errorsFormik } from '@shared/utils';
 import {
 	buildPcEquipmentBody,
@@ -82,7 +82,8 @@ export const EditPcEquipmentForm = ({
 	const isLoadingClassroom =
 		Boolean(pcEquipment?.classroomId) && classroomQuery.isLoading;
 
-	if (isLoading || isLoadingClassroom) return <Loading />;
+	if (isLoading || isLoadingClassroom)
+		return <ModalFormSkeleton fields={8} />;
 	if (isError || !pcEquipment) return <TagError />;
 
 	const classroomDefaultOption =

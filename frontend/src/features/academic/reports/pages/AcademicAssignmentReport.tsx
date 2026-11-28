@@ -8,7 +8,7 @@ import { useGetTeacherPosition } from '@api/teachers';
 import { useTabWithReset } from '@shared/hooks';
 import {
 	Button,
-	Loading,
+	ReportPageSkeleton,
 	Tabs,
 	TabsContent,
 	TabsList,
@@ -75,7 +75,7 @@ export const AcademicAssignmentReport = () => {
 	const validTabs = ['0', '1', '2', '3', '4', '5', '6'];
 	const { currentTab, setTab } = useTabWithReset(validTabs);
 
-	if (isLoading) return <Loading />;
+	if (isLoading) return <ReportPageSkeleton tabs={7} columns={5} />;
 	if (assignmentReportInfo.isError) {
 		navigate(-1);
 	}

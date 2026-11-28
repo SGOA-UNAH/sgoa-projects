@@ -1,6 +1,10 @@
 import React from 'react';
 import { Navigate, type RouteObject } from 'react-router-dom';
-import { Loading } from '@shared/components';
+import {
+	DetailPageSkeleton,
+	FormPageSkeleton,
+	ListPageSkeleton,
+} from '@shared/components';
 import { ClassroomsRouter } from './ClassroomsRouter';
 
 const ListClassroomsLazy = React.lazy(() =>
@@ -35,7 +39,7 @@ export const classroomsRoutes: RouteObject[] = [
 			{
 				index: true,
 				element: (
-					<React.Suspense fallback={<Loading />}>
+					<React.Suspense fallback={<ListPageSkeleton columns={6} />}>
 						<ListClassroomsLazy />
 					</React.Suspense>
 				),
@@ -43,7 +47,7 @@ export const classroomsRoutes: RouteObject[] = [
 			{
 				path: 'new',
 				element: (
-					<React.Suspense fallback={<Loading />}>
+					<React.Suspense fallback={<FormPageSkeleton />}>
 						<CreateClassroomLazy />
 					</React.Suspense>
 				),
@@ -51,7 +55,7 @@ export const classroomsRoutes: RouteObject[] = [
 			{
 				path: 'edit/:id',
 				element: (
-					<React.Suspense fallback={<Loading />}>
+					<React.Suspense fallback={<FormPageSkeleton />}>
 						<EditClassroomLazy />
 					</React.Suspense>
 				),
@@ -59,7 +63,7 @@ export const classroomsRoutes: RouteObject[] = [
 			{
 				path: 'view/:id',
 				element: (
-					<React.Suspense fallback={<Loading />}>
+					<React.Suspense fallback={<DetailPageSkeleton />}>
 						<ViewClassroomLazy />
 					</React.Suspense>
 				),

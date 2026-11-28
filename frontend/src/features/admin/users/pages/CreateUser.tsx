@@ -8,7 +8,7 @@ import { useFormik } from 'formik';
 import { useNavigate } from 'react-router-dom';
 import { initialValuesUser, userCreateSchema } from '../schemas';
 import { errorsFormik, setOptions } from '@shared/utils';
-import { Button, Error, Loading } from '@shared/components';
+import { Button, Error, FormPageSkeleton } from '@shared/components';
 import { TAcademicCommonProps } from '@api/periods';
 import { SelectAccessRoles, SelectCenterDepartments } from '../components';
 import { FiSave } from 'react-icons/fi';
@@ -84,9 +84,10 @@ export const CreateUser = () => {
 		navigate(-1);
 	};
 
+	if (isLoading) return <FormPageSkeleton fields={10} />;
+
 	return (
 		<>
-			{isLoading && <Loading />}
 			<div className="p-10 rounded shadow-md w-full max-w-4xl h-fit bg-white m-auto">
 				<span className="text-2xl font-bold bg-red-">
 					Nuevo Usuario

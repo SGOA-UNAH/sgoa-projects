@@ -7,7 +7,6 @@ import {
 	DataTable,
 	IDataTableColumn,
 	Pagination,
-	Loading,
 } from '@shared/components';
 import { EyeIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -172,23 +171,17 @@ export const ListPlanificationsAuthorities = () => {
 				</div>
 			</div>
 
-			{isLoading ? (
-				<Loading />
-			) : (
-				<div className="w-full py-2">
-					<DataTable<TPlanificationAuthorityRow>
-						columns={columns}
-						data={
-							(data?.data ?? []) as TPlanificationAuthorityRow[]
-						}
-						getRowKey={row => `${row.id}-${row.centerDepartmentId}`}
-						loading={isLoading}
-						emptyMessage="No hay planificaciones registradas"
-						showRowNumber={false}
-					/>
-					<Pagination totalPages={data?.meta?.lastPage} />
-				</div>
-			)}
+			<div className="w-full py-2">
+				<DataTable<TPlanificationAuthorityRow>
+					columns={columns}
+					data={(data?.data ?? []) as TPlanificationAuthorityRow[]}
+					getRowKey={row => `${row.id}-${row.centerDepartmentId}`}
+					loading={isLoading}
+					emptyMessage="No hay planificaciones registradas"
+					showRowNumber={false}
+				/>
+				<Pagination totalPages={data?.meta?.lastPage} />
+			</div>
 		</div>
 	);
 };

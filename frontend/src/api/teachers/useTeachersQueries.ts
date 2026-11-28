@@ -76,6 +76,7 @@ export const useGetCurrentTeacher = () => {
 	return useQuery({
 		queryKey: teachersKeys.detail(user?.sub ?? ''),
 		queryFn: teachersApi.getCurrentTeacher,
+		enabled: Boolean(user?.sub),
 		select: res => res.data.data,
 	});
 };

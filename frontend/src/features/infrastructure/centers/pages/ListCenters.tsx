@@ -16,7 +16,6 @@ import {
 	ESwalIcons,
 	genericAlert,
 	IDataTableColumn,
-	Loading,
 	useModal,
 } from '@shared';
 import { useAbility } from '@config';
@@ -35,8 +34,6 @@ export const ListCenters = () => {
 	const { data: centers, isLoading } = useGetAllCenters();
 	const { mutate: deleteCenter, isPending: isDeleting } =
 		useDeleteCenterMutation();
-
-	if (isLoading) return <Loading />;
 
 	const openDeleteModal = (center: TCenter) => {
 		setSelectedCenter(center);
@@ -141,6 +138,7 @@ export const ListCenters = () => {
 				columns={columns}
 				data={centers ?? []}
 				getRowKey={center => center.id}
+				loading={isLoading}
 			/>
 
 			<CreateCenterModal

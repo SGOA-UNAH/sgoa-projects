@@ -85,16 +85,14 @@ export const ListFaculties = () => {
 			) : !data && !isLoading ? (
 				<p>No hay facultades agregadas...</p>
 			) : (
-				data && (
-					<FacultyTable
-						data={data}
-						isLoading={isLoading}
-						canUpdate={canUpdate}
-						canDelete={canDelete}
-						onEdit={handleOpenEdit}
-						onDelete={handleOpenDelete}
-					/>
-				)
+				<FacultyTable
+					data={data ?? []}
+					isLoading={isLoading}
+					canUpdate={canUpdate}
+					canDelete={canDelete}
+					onEdit={handleOpenEdit}
+					onDelete={handleOpenDelete}
+				/>
 			)}
 
 			<CreateFacultyModal isOpen={isCreateOpen} onClose={closeCreate} />

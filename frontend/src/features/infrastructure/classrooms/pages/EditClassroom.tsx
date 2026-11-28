@@ -5,7 +5,7 @@ import {
 	useGetClassroomById,
 	useUpdateClassroomMutation,
 } from '@api/classrooms';
-import { Button, Loading, TagError } from '@shared/components';
+import { Button, FormPageSkeleton, TagError } from '@shared/components';
 import { errorsFormik } from '@shared/utils';
 import {
 	buildClassroomBody,
@@ -71,7 +71,7 @@ export const EditClassroom = () => {
 		},
 	});
 
-	if (isLoading) return <Loading />;
+	if (isLoading) return <FormPageSkeleton fields={12} />;
 	if (isError || !classroom) return <TagError />;
 
 	return (

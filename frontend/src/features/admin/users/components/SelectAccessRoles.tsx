@@ -5,7 +5,7 @@ import { ICreateUserProps } from '@api/users';
 import { useGetAllPositions } from '@api/positions';
 import { useGetAllCenters, useGetCenterById } from '@api/centers';
 import { useGetAllRoles } from '@api/roles';
-import { Error, Loading } from '@shared/components';
+import { Error, InlineFormSkeleton } from '@shared/components';
 import { setOptions } from '@shared/utils';
 import { TAcademicCommonProps } from '@api/periods';
 
@@ -97,9 +97,10 @@ export const SelectAccessRoles = ({
 		.filter(role => !role.isSuperAdmin || authState.user?.isSuperAdmin)
 		.map(role => ({ value: role.name, label: role.name }));
 
+	if (isLoading) return <InlineFormSkeleton fields={4} className="mt-6" />;
+
 	return (
 		<>
-			{isLoading && <Loading />}
 			<div className="mt-6">
 				<label className="block mb-2 font-bold" htmlFor="center">
 					Centro

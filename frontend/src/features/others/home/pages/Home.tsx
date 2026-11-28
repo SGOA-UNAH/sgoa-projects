@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { useUser } from '@config';
 import { useGetCurrentAcademicPeriod } from '@api';
-import { getUniqueCenters, Loading } from '@shared';
+import { getUniqueCenters, HomePageSkeleton } from '@shared';
 
 export const Home = () => {
 	const currentUser = useUser();
@@ -36,7 +36,7 @@ export const Home = () => {
 		[positionsByCenter]
 	);
 
-	if (isLoading) return <Loading />;
+	if (isLoading) return <HomePageSkeleton />;
 
 	if (currentUser.isError || !currentUser.user)
 		return (

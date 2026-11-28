@@ -1,6 +1,6 @@
 import { useGetAllCenters, useGetCenterById } from '@api/centers';
 import { TAcademicCommonProps } from '@api/periods';
-import { Loading } from '@shared/components';
+import { InlineFormSkeleton } from '@shared/components';
 import { setOptions } from '@shared/utils';
 
 interface CourseDepartmentFilterProps {
@@ -20,7 +20,7 @@ export const CourseDepartmentFilter = ({
 	const centerInfo = useGetCenterById(centerId);
 	const isLoading = [centers, centerInfo].some(q => q.isLoading);
 
-	if (isLoading) return <Loading />;
+	if (isLoading) return <InlineFormSkeleton fields={2} />;
 
 	return (
 		<>

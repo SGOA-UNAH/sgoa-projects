@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { FiSave } from 'react-icons/fi';
-import { Button, ModalBase, Loading } from '@shared/components';
+import {
+	Button,
+	ModalBase,
+	ModalTableSkeleton,
+} from '@shared/components';
 import {
 	TPermission,
 	TRole,
@@ -167,7 +171,7 @@ export const RolePermissionsModal = ({
 				</p>
 
 				{isLoading ? (
-					<Loading />
+					<ModalTableSkeleton columns={5} rows={6} />
 				) : (
 					<form onSubmit={handleSubmit} className="space-y-5">
 						<div className="overflow-auto max-h-[60vh] rounded-lg border border-gray-100">

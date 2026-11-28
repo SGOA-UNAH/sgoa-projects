@@ -1,7 +1,7 @@
 import { TPosition } from '@api/positions';
 import { useGetAllMyCoordinations } from '@api/teachers';
 import { ICreateUserProps } from '@api/users';
-import { Error, Loading } from '@shared/components';
+import { Error, InlineFormSkeleton } from '@shared/components';
 import { getUniqueCenters } from '@shared/utils';
 import { useEffect, useState } from 'react';
 
@@ -54,7 +54,7 @@ export const SelectCenterDepartments = ({
 			}
 		}
 	}, [positionsByCenter, values.centerDepartmentId, setValues]);
-	if (isLoading) return <Loading />;
+	if (isLoading) return <InlineFormSkeleton fields={2} className="mt-6" />;
 
 	const selectedCenterIndex =
 		uniqueCenters?.findIndex(c => c.id === values.centerId) ?? 0;

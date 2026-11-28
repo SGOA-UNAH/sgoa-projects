@@ -4,7 +4,7 @@ import { AppLayout } from './AppLayout';
 import { AuthContext } from '@config/providers';
 import { useAbility } from '@config';
 import { useIsOnline } from '@shared/hooks';
-import { Loading } from '@shared/components';
+import { AppShellSkeleton } from '@shared/components';
 import type { Actions, Subjects } from '@config/lib/casl/ability';
 
 interface ProtectedRouteProps {
@@ -27,7 +27,7 @@ export const ProtectedRoute = ({
 	const isOnline = useIsOnline();
 	const { pathname } = useLocation();
 
-	if (isLoading) return <Loading />;
+	if (isLoading) return <AppShellSkeleton />;
 
 	if (!isAuthenticated) return <Navigate to="/auth/login/" />;
 

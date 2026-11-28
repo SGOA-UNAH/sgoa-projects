@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
-import { Loading, TagError } from '@shared/components';
+import { DashboardPageSkeleton, TagError } from '@shared/components';
 import { useUser } from '@config/providers';
 
 export const RedirectToDefaultDepartment = () => {
@@ -18,7 +18,7 @@ export const RedirectToDefaultDepartment = () => {
 		);
 	}, [hasCoordination, headPositions, isLoading, navigate]);
 
-	if (isLoading) return <Loading />;
+	if (isLoading) return <DashboardPageSkeleton />;
 
 	// El panel de coordinación se abre siempre sobre un departamento concreto.
 	// Tener el permiso no alcanza: el usuario debe estar asignado como jefe de
@@ -28,5 +28,5 @@ export const RedirectToDefaultDepartment = () => {
 			<TagError text="Tu rol permite ver el panel de coordinación, pero tu usuario no está asignado como Jefe de Departamento en ningún departamento. Solicita a un administrador que te asigne ese cargo." />
 		);
 
-	return <Loading />;
+	return <DashboardPageSkeleton />;
 };

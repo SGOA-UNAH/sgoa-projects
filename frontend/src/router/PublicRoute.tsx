@@ -1,5 +1,5 @@
 import { useAuth } from '@config/providers';
-import { Loading } from '@shared/components';
+import { AuthPageSkeleton } from '@shared/components';
 import { IChildrenProps } from '@shared/interfaces';
 import { Navigate, Outlet } from 'react-router-dom';
 
@@ -8,7 +8,7 @@ export const PublicRoute = ({ children }: IChildrenProps) => {
 		authState: { isLoading, isAuthenticated },
 	} = useAuth();
 
-	if (isLoading) return <Loading />;
+	if (isLoading) return <AuthPageSkeleton />;
 
 	return !isLoading && isAuthenticated ? (
 		<Navigate to="/" />

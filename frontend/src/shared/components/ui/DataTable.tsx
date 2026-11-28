@@ -49,11 +49,14 @@ export function DataTable<T>({
 				<div className="hidden md:block">
 					<SkeletonTable columns={columns.length} rows={5} />
 				</div>
-				<div className="md:hidden">
-					<SkeletonCard
-						fields={columns.filter(c => !c.hiddenOnMobile).length}
-						showNumber={showRowNumber}
-					/>
+				<div className="space-y-3 md:hidden">
+					{[...Array(3)].map((_, i) => (
+						<SkeletonCard
+							key={`skeleton-card-${i}`}
+							fields={columns.filter(c => !c.hiddenOnMobile).length}
+							showNumber={showRowNumber}
+						/>
+					))}
 				</div>
 			</div>
 		);

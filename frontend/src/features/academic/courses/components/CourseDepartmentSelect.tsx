@@ -1,7 +1,7 @@
 import { useGetAllDepartments } from '@api/departments';
 import { useAbility } from '@config';
 import { useUser } from '@config/providers';
-import { Loading } from '@shared/components';
+import { InlineFormSkeleton } from '@shared/components';
 
 interface CourseDepartmentSelectProps {
 	value: string;
@@ -36,7 +36,7 @@ export const CourseDepartmentSelect = ({
 		? isLoadingCoordinator
 		: isLoadingDepartments;
 
-	if (isLoading) return <Loading />;
+	if (isLoading) return <InlineFormSkeleton fields={2} />;
 
 	if (!ability.can('read', 'departments')) {
 		return (

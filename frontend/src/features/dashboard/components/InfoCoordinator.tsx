@@ -1,6 +1,6 @@
 import { useGetCurrentAcademicPeriod } from '@api/periods';
 import { useUser } from '@config/providers';
-import { Loading } from '@shared/components';
+import { InfoHeaderSkeleton } from '@shared/components';
 import { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -34,7 +34,7 @@ export const InfoCoordinator = ({
 		}
 	}, [centerDepartmentId, currentUser.headPositions, navigate]);
 
-	if (isLoading) return <Loading />;
+	if (isLoading) return <InfoHeaderSkeleton />;
 
 	if (centerDepartmentId && !isValidId) {
 		return (

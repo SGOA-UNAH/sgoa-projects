@@ -2,7 +2,11 @@ import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { AxiosError } from 'axios';
 import { ESwalIcons, genericAlert } from '@shared/utils';
-import { Button, Loading, ModalBase } from '@shared/components';
+import {
+	Button,
+	ModalBase,
+	PlanificationPageSkeleton,
+} from '@shared/components';
 import { useUser } from '@config/providers';
 import { useGetAcademicPeriodNextToCreate } from '@api/periods';
 import { useGetAllCoursesCoordinatorByPeriod } from '@api/courses';
@@ -154,7 +158,7 @@ export const CreatePlanification = () => {
 		);
 	};
 
-	if (isLoading) return <Loading />;
+	if (isLoading) return <PlanificationPageSkeleton />;
 
 	return (
 		<>

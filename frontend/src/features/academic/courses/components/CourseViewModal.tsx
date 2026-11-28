@@ -9,7 +9,12 @@ import {
 } from '@api/courses';
 import { courseUpdateSchema } from '../schemas';
 import { errorsFormik } from '@shared/utils';
-import { Button, Error, Loading, ModalBase } from '@shared/components';
+import {
+	Button,
+	Error,
+	ModalBase,
+	ModalFormSkeleton,
+} from '@shared/components';
 import { useAbility } from '@config';
 
 interface CourseViewModalProps {
@@ -166,7 +171,7 @@ export const CourseViewModal = ({
 				<hr className="h-px my-3 bg-gray-100 border-0" />
 
 				{courseQuery.isLoading ? (
-					<Loading />
+					<ModalFormSkeleton fields={6} />
 				) : courseQuery.isError ? (
 					<Error
 						error={

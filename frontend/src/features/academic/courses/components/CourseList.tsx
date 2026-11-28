@@ -7,7 +7,6 @@ import {
 	Button,
 	Error,
 	IResponsiveColumn,
-	Loading,
 	Pagination,
 	ResponsiveTable,
 } from '@shared/components';
@@ -246,9 +245,7 @@ export const CourseList = ({
 				</div>
 			</div>
 
-			{isLoading ? (
-				<Loading />
-			) : hasError ? (
+			{hasError ? (
 				<Error
 					error={
 						(hasFilter ? coursesInfo.error : allCoursesInfo.error)

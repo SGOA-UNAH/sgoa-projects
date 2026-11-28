@@ -1,5 +1,10 @@
 import { useGetAirConditioner } from '@api/air-conditioners';
-import { Button, Loading, ModalBase, TagError } from '@shared/components';
+import {
+	Button,
+	ModalBase,
+	ModalDetailSkeleton,
+	TagError,
+} from '@shared/components';
 
 interface ViewAirConditionerModalProps {
 	isOpen: boolean;
@@ -57,7 +62,7 @@ export const ViewAirConditionerModal = ({
 				<hr className="h-px my-3 bg-gray-100 border-0" />
 
 				{isLoading ? (
-					<Loading />
+					<ModalDetailSkeleton fields={5} />
 				) : isError || !airConditioner ? (
 					<TagError />
 				) : (

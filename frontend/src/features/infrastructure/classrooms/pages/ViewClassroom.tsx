@@ -26,7 +26,12 @@ import {
 } from '@api/pc-equipments';
 import { useGetAirConditioners } from '@api/air-conditioners';
 import { useAbility, cn } from '@config';
-import { Button, Loading, TagError } from '@shared/components';
+import {
+	Button,
+	DetailPageSkeleton,
+	SectionCardsSkeleton,
+	TagError,
+} from '@shared/components';
 import { useModal } from '@shared/hooks';
 import { ClassroomAvailabilityModal } from '../components';
 
@@ -104,7 +109,7 @@ export const ViewClassroom = () => {
 	const digitalBlackboards = useGetAllDigitalBlackboards();
 	const pcEquipments = useGetPcEquipmentsByClassroom(id);
 
-	if (isLoading) return <Loading />;
+	if (isLoading) return <DetailPageSkeleton />;
 	if (isError || !classroom) {
 		return <TagError text="No se encontró el aula solicitada." />;
 	}
@@ -310,9 +315,10 @@ export const ViewClassroom = () => {
 								icon={<TvIcon className="size-4.5" />}
 							>
 								{digitalBlackboards.isLoading ? (
-									<p className="text-sm text-muted-foreground">
-										Cargando...
-									</p>
+									<SectionCardsSkeleton
+										count={1}
+										fields={3}
+									/>
 								) : digitalBlackboards.isError ? (
 									<EmptyState text="No se pudieron cargar las pizarras digitales" />
 								) : classroomDigitalBlackboards.length === 0 ? (
@@ -383,9 +389,10 @@ export const ViewClassroom = () => {
 								icon={<Snowflake className="size-4.5" />}
 							>
 								{airConditioners.isLoading ? (
-									<p className="text-sm text-muted-foreground">
-										Cargando...
-									</p>
+									<SectionCardsSkeleton
+										count={1}
+										fields={2}
+									/>
 								) : airConditioners.isError ? (
 									<EmptyState text="No se pudieron cargar los aires acondicionados" />
 								) : classroomAirConditioners.length === 0 ? (
@@ -436,9 +443,7 @@ export const ViewClassroom = () => {
 						}
 					>
 						{pcEquipments.isLoading ? (
-							<p className="text-sm text-muted-foreground">
-								Cargando...
-							</p>
+							<SectionCardsSkeleton count={2} fields={3} />
 						) : pcEquipments.isError ? (
 							<EmptyState text="No se pudieron cargar las computadoras" />
 						) : !pcEquipments.data ||

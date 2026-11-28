@@ -17,7 +17,7 @@ import type { ComponentType, SVGProps } from 'react';
 import { useAbility, useAuth } from '@config';
 import type { Subjects } from '@config/lib/casl/ability';
 import { useIsOnline } from '@shared/hooks';
-import { Button } from '../ui';
+import { Button, NavbarSkeleton } from '../ui';
 
 interface SectionConfig {
 	label: string;
@@ -316,20 +316,7 @@ export const Navbar = () => {
 		return matchesLocation(path, location.pathname, location.search);
 	};
 
-	if (isLoading) {
-		return (
-			<nav className="flex w-full px-3 md:px-8 py-2 md:py-3 items-center justify-between Navbar-style sticky top-0 z-50">
-				<div className="flex items-center gap-2 md:gap-3">
-					<span className="font-display text-lg md:text-xl text-white/80 hover:text-white tracking-wide">
-						SGOA UNAH
-					</span>
-				</div>
-				<div className="text-white/60 text-xs md:text-sm animate-pulse">
-					Cargando...
-				</div>
-			</nav>
-		);
-	}
+	if (isLoading) return <NavbarSkeleton />;
 
 	if (!isAuthenticated) {
 		return (

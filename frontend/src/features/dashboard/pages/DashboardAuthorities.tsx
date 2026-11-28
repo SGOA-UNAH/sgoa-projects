@@ -1,6 +1,6 @@
 import { useTabWithReset } from '@shared/hooks';
 import {
-	Loading,
+	DashboardPageSkeleton,
 	Tabs,
 	TabsContent,
 	TabsList,
@@ -40,7 +40,7 @@ export const DashboardAuthorities = () => {
 	const validTabs = ['0', '1', '2', '3', '4', '5'];
 	const { currentTab, setTab } = useTabWithReset(validTabs);
 
-	if (isLoading) return <Loading />;
+	if (isLoading) return <DashboardPageSkeleton />;
 
 	return (
 		<>

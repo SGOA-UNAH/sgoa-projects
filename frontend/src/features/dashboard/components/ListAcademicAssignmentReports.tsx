@@ -3,7 +3,6 @@ import { useGetAcademicAssignmentReportsCoordinatorByCenter } from '@api/assignm
 import {
 	Button,
 	IResponsiveColumn,
-	Loading,
 	Pagination,
 	ResponsiveTable,
 } from '@shared/components';
@@ -180,24 +179,18 @@ export const ListAcademicAssignmentReports = ({
 				</div>
 			</div>
 
-			{isLoading ? (
-				<Loading />
-			) : (
-				<>
-					<div className="py-2 bg-white">
-						<ResponsiveTable<ReportData>
-							columns={columns}
-							data={reports}
-							getRowKey={r => r.id}
-							loading={isLoading}
-							emptyMessage="No hay reportes disponibles"
-						/>
-					</div>
-					<div className="mt-4">
-						<Pagination totalPages={data?.meta?.lastPage} />
-					</div>
-				</>
-			)}
+			<div className="py-2 bg-white">
+				<ResponsiveTable<ReportData>
+					columns={columns}
+					data={reports}
+					getRowKey={r => r.id}
+					loading={isLoading}
+					emptyMessage="No hay reportes disponibles"
+				/>
+			</div>
+			<div className="mt-4">
+				<Pagination totalPages={data?.meta?.lastPage} />
+			</div>
 		</div>
 	);
 };

@@ -4,7 +4,7 @@ import {
 	useGetDigitalBlackboard,
 	useUpdateDigitalBlackboard,
 } from '@api/digital-blackboards';
-import { Button, Loading, TagError } from '@shared/components';
+import { Button, ModalFormSkeleton, TagError } from '@shared/components';
 import { errorsFormik } from '@shared/utils';
 import {
 	buildDigitalBlackboardBody,
@@ -74,7 +74,7 @@ export const EditDigitalBlackboardForm = ({
 		},
 	});
 
-	if (isLoading) return <Loading />;
+	if (isLoading) return <ModalFormSkeleton fields={6} />;
 	if (isError || !digitalBlackboard) return <TagError />;
 
 	const classroomDefaultOption = digitalBlackboard.classroom

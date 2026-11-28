@@ -4,7 +4,7 @@ import {
 	useGetAirConditioner,
 	useUpdateAirConditioner,
 } from '@api/air-conditioners';
-import { Button, Loading, TagError } from '@shared/components';
+import { Button, ModalFormSkeleton, TagError } from '@shared/components';
 import { errorsFormik } from '@shared/utils';
 import {
 	airConditionerSchema,
@@ -71,7 +71,7 @@ export const EditAirConditionerForm = ({
 		},
 	});
 
-	if (isLoading) return <Loading />;
+	if (isLoading) return <ModalFormSkeleton fields={4} />;
 	if (isError || !airConditioner) return <TagError />;
 
 	const classroomDefaultOption = airConditioner.classroom

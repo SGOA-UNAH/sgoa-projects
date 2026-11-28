@@ -8,8 +8,8 @@ import { TCourseClassroom } from '@api/courses';
 import { useGetAcademicAssignmentReportsPeriods } from '@api/assignment-reports';
 import {
 	Button,
+	DashboardPageSkeleton,
 	IResponsiveColumn,
-	Loading,
 	ResponsiveTable,
 	Tabs,
 	TabsContent,
@@ -87,7 +87,7 @@ export const DashboardTeacher = () => {
 
 	// El panel de docente se apoya en la información del usuario autenticado.
 	// Tener el rol no alcanza: el usuario debe estar asociado a un docente.
-	if (currentUser.isLoading) return <Loading />;
+	if (currentUser.isLoading) return <DashboardPageSkeleton tabs={3} />;
 
 	if (currentUser.isError || !currentUser.user)
 		return (

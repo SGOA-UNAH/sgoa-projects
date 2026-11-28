@@ -31,7 +31,13 @@ import { useGetAllRoles } from '@api/roles';
 import { useMemo, useState } from 'react';
 import { userUpdateSchema } from '../schemas';
 import { errorsFormik } from '@shared/utils';
-import { Button, Error, Loading } from '@shared/components';
+import {
+	Button,
+	DetailPageSkeleton,
+	Error,
+	Loading,
+	ModalDetailSkeleton,
+} from '@shared/components';
 
 const customStyles: StylesConfig<
 	TCustomSelectOption,
@@ -669,19 +675,24 @@ export const UserView = ({ initialData, isModal }: IProps) => {
 		handleEdit();
 	};
 
-	if (
-		isLoading ||
+	if (isLoading)
+		return isModal ? (
+			<ModalDetailSkeleton fields={6} />
+		) : (
+			<DetailPageSkeleton />
+		);
+
+	const isPendingMutation =
 		isPendingUpdate ||
 		isPendingAddTeacherUndergrad ||
 		isPendingDeleteTeacherUndergrad ||
 		isPendingAddTeacherPostgrad ||
 		isPendingDeleteTeacherPostgrad ||
-		isPendingChangeStatusActive
-	)
-		return <Loading />;
+		isPendingChangeStatusActive;
 
 	return (
 		<div className={`${!isModal ? 'min-h-screen ' : ''}px-4 py-4`}>
+			{isPendingMutation && <Loading />}
 			<div
 				className={`mr-6 sticky z-20 mb-5 ${isModal ? 'bg-white' : 'bg-gray-50 top-14.25'}`}
 			>

@@ -1,4 +1,4 @@
-import { Loading } from './Loading';
+import { InfoHeaderSkeleton } from './PageSkeletons';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useGetCurrentAcademicPeriod } from '@api';
@@ -33,7 +33,7 @@ export const GeneralInfo = () => {
 		setParams({ centerDepartmentId: value });
 	};
 
-	if (isLoading) return <Loading />;
+	if (isLoading) return <InfoHeaderSkeleton />;
 
 	const currentCenter = currentUser.headPositions.find(
 		p => p.centerDepartmentId === selectedHead

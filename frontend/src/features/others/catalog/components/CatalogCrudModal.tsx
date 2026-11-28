@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { FiPlus, FiSave } from 'react-icons/fi';
-import { Button, ModalBase } from '@shared';
+import { Button, ModalBase, ModalListSkeleton } from '@shared';
 import { Can, useAbility, type Subjects } from '@config/lib';
 import {
 	PencilSquareIcon,
@@ -228,9 +228,7 @@ export const CatalogCrudModal = ({
 							isAllowed ? (
 								<>
 									{isLoading ? (
-										<div className="flex items-center justify-center py-12">
-											<div className="size-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-										</div>
+										<ModalListSkeleton rows={5} />
 									) : items.length === 0 ? (
 										<div className="text-center py-12 text-gray-400 text-sm">
 											No hay registros disponibles

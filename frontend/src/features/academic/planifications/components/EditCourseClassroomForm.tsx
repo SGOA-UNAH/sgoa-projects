@@ -17,7 +17,7 @@ import { ScheduleRangeField } from './ScheduleRangeField';
 import {
 	Button,
 	Error,
-	Loading,
+	ModalFormSkeleton,
 	SearchAsyncSelect,
 	TagError,
 } from '@shared/components';
@@ -161,7 +161,7 @@ export const EditCourseClassroomForm = ({
 			classroomName: data.name,
 		});
 
-	if (isLoading) return <Loading />;
+	if (isLoading) return <ModalFormSkeleton fields={8} />;
 	if (isError || !courseClassroom) return <TagError />;
 
 	const courseDefaultOption = {

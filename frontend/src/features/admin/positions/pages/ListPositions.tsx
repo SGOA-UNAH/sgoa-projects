@@ -79,16 +79,14 @@ export const ListPositions = () => {
 			) : !data && !isLoading ? (
 				<p>No hay posiciones agregadas...</p>
 			) : (
-				data && (
-					<PositionTable
-						data={data}
-						isLoading={isLoading}
-						canUpdate={canUpdate}
-						canDelete={canDelete}
-						onEdit={handleOpenEdit}
-						onDelete={handleOpenDelete}
-					/>
-				)
+				<PositionTable
+					data={data ?? []}
+					isLoading={isLoading}
+					canUpdate={canUpdate}
+					canDelete={canDelete}
+					onEdit={handleOpenEdit}
+					onDelete={handleOpenDelete}
+				/>
 			)}
 
 			<CreatePositionModal isOpen={isCreateOpen} onClose={closeCreate} />

@@ -1,6 +1,6 @@
 import { useGetCurrentAcademicPeriod } from '@api/periods';
 import { useUser } from '@config/providers';
-import { Loading } from '@shared/components';
+import { InfoHeaderSkeleton } from '@shared/components';
 
 interface InfoTeacherProps {
 	selectedPosition: string;
@@ -15,7 +15,7 @@ export const InfoTeacher = ({
 	const academicPeriodInfo = useGetCurrentAcademicPeriod();
 	const isLoading = [currentUser, academicPeriodInfo].some(q => q.isLoading);
 
-	if (isLoading) return <Loading />;
+	if (isLoading) return <InfoHeaderSkeleton />;
 
 	const currentCenter = currentUser.user?.positions.find(
 		p => p.centerDepartmentId === selectedPosition

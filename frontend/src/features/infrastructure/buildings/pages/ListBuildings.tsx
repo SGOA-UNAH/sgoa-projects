@@ -17,7 +17,6 @@ import {
 	ESwalIcons,
 	genericAlert,
 	IDataTableColumn,
-	Loading,
 	useModal,
 } from '@shared';
 import { useAbility } from '@config';
@@ -41,8 +40,6 @@ export const ListBuildings = () => {
 	const { data: centers } = useGetAllCenters();
 	const { mutate: deleteBuilding, isPending: isDeleting } =
 		useDeleteBuildingMutation();
-
-	if (isLoading) return <Loading />;
 
 	const handleOpenDelete = (building: TBuilding) => {
 		setSelectedBuilding(building);
@@ -192,6 +189,7 @@ export const ListBuildings = () => {
 				columns={columns}
 				data={buildingsResponse ?? []}
 				getRowKey={building => building.id}
+				loading={isLoading}
 			/>
 
 			{/* MODALES CRUD TOTALMENTE INTEGRADOS */}

@@ -6,7 +6,6 @@ import { useGetAllCenters } from '@api/centers';
 import {
 	Button,
 	IResponsiveColumn,
-	Loading,
 	Pagination,
 	ResponsiveTable,
 } from '@shared/components';
@@ -233,24 +232,18 @@ export const ListAssignmentReportsAuthorities = () => {
 				</div>
 			</div>
 
-			{isLoading ? (
-				<Loading />
-			) : (
-				<>
-					<div className="py-2 bg-white">
-						<ResponsiveTable<TAssignmentReport>
-							columns={columns}
-							data={reports}
-							getRowKey={r => r.id}
-							loading={isLoading}
-							emptyMessage="No hay informes disponibles"
-						/>
-					</div>
-					<div className="mt-4">
-						<Pagination totalPages={data?.meta?.lastPage} />
-					</div>
-				</>
-			)}
+			<div className="py-2 bg-white">
+				<ResponsiveTable<TAssignmentReport>
+					columns={columns}
+					data={reports}
+					getRowKey={r => r.id}
+					loading={isLoading}
+					emptyMessage="No hay informes disponibles"
+				/>
+			</div>
+			<div className="mt-4">
+				<Pagination totalPages={data?.meta?.lastPage} />
+			</div>
 		</div>
 	);
 };

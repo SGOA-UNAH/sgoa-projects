@@ -87,16 +87,14 @@ export const ListDepartments = () => {
 			) : !data && !isLoading ? (
 				<p>No hay departamentos agregados...</p>
 			) : (
-				data && (
-					<DepartmentTable
-						data={data}
-						isLoading={isLoading}
-						canUpdate={canUpdate}
-						canDelete={canDelete}
-						onEdit={handleOpenEdit}
-						onDelete={handleOpenDelete}
-					/>
-				)
+				<DepartmentTable
+					data={data ?? null}
+					isLoading={isLoading}
+					canUpdate={canUpdate}
+					canDelete={canDelete}
+					onEdit={handleOpenEdit}
+					onDelete={handleOpenDelete}
+				/>
 			)}
 
 			<CreateDepartmentModal

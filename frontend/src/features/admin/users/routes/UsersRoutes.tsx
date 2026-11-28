@@ -1,5 +1,6 @@
 import React from 'react';
 import { type RouteObject } from 'react-router-dom';
+import { FormPageSkeleton } from '@shared/components';
 
 const CreateUserLazy = React.lazy(() =>
 	import('../pages/CreateUser').then(module => ({
@@ -11,7 +12,7 @@ export const usersRoutes: RouteObject[] = [
 	{
 		path: 'new',
 		element: (
-			<React.Suspense fallback={<div>Cargando...</div>}>
+			<React.Suspense fallback={<FormPageSkeleton />}>
 				<CreateUserLazy />
 			</React.Suspense>
 		),

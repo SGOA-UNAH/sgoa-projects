@@ -7,7 +7,10 @@ import { useUser } from '@config/providers';
 import { EPdfFont } from '@config/lib';
 import { useGetAllCoursesAuthorityByPeriod } from '@api/courses';
 import { TPlanification } from '@api/assignment-reports';
-import { Button, Loading } from '@shared/components';
+import {
+	Button,
+	PlanificationPageSkeleton,
+} from '@shared/components';
 import { PdfFontSelector } from '@shared/components/ui/PdfFontSelector';
 import { ArrowLeftIcon, FileSpreadsheet } from 'lucide-react';
 
@@ -44,10 +47,10 @@ export const PlanificationAuthority = () => {
 			}))) ??
 		[];
 
+	if (isLoading) return <PlanificationPageSkeleton />;
+
 	return (
 		<>
-			{isLoading && <Loading />}
-
 			<div className="text-center">
 				<h1 className="text-2xl font-semibold mb-3">
 					UNAH Campus Copán

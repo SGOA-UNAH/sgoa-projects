@@ -5,7 +5,7 @@ import { IChildrenProps } from '@shared/interfaces';
 import { AuthContext } from '@config/providers';
 import { useAbility } from '@config';
 import { useIsOnline } from '@shared/hooks';
-import { Loading } from '@shared/components';
+import { AppShellSkeleton } from '@shared/components';
 
 export const PrivateRoute = ({ children }: IChildrenProps) => {
 	const {
@@ -18,7 +18,7 @@ export const PrivateRoute = ({ children }: IChildrenProps) => {
 	const lastPath = pathname + search;
 	localStorage.setItem('lastPath', lastPath);
 
-	if (isLoading) return <Loading />;
+	if (isLoading) return <AppShellSkeleton />;
 
 	if (!isAuthenticated) return <Navigate to="/auth/login/" />;
 

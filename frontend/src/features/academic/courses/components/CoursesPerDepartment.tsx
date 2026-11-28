@@ -2,7 +2,6 @@ import { ICoursesListProps, TCourse, useSearchCourses } from '@api/courses';
 import {
 	Error,
 	IResponsiveColumn,
-	Loading,
 	Pagination,
 	ResponsiveTable,
 } from '@shared/components';
@@ -83,7 +82,6 @@ export const CoursesPerDepartment = ({
 		[showDepartmentInTable]
 	);
 
-	if (isLoading) return <Loading />;
 	if (hasError)
 		return (
 			<Error
@@ -120,7 +118,7 @@ export const CoursesPerDepartment = ({
 					columns={columns}
 					data={data as CourseWithDepartment[]}
 					getRowKey={c => c.id}
-					loading={coursesInfo.isLoading}
+					loading={isLoading}
 					emptyMessage="No hay asignaturas disponibles"
 				/>
 			</div>
