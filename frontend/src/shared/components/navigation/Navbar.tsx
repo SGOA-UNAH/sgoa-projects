@@ -39,7 +39,7 @@ type DashboardConfig = SectionConfig & { subject: Subjects };
 const MODULES: ModuleConfig[] = [
 	{
 		id: 'dashboard',
-		label: 'Control Académico',
+		label: 'Académico',
 		icon: ClipboardDocumentListIcon,
 		sections: [],
 	},

@@ -14,11 +14,11 @@ const getSwal = async () => {
 export const genericAlert = async (
 	title: string,
 	icon: ESwalIcons = ESwalIcons.SUCCESS,
-	timer: number = 1500
+	timer: number = 3000
 ) => {
 	const Swal = await getSwal();
 	return Swal.fire({
-		position: 'top-end',
+		position: 'bottom-start',
 		icon,
 		html: title,
 		showConfirmButton: false,
