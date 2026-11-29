@@ -142,7 +142,7 @@ export const DegreeTable = ({
 				{canCreate && (
 					<Button
 						type="button"
-						className="bg-green-500 hover:bg-green-600 text-white flex items-center gap-2 px-4 py-2 rounded-md font-medium shadow-xs transition-all duration-300 hover:shadow-md active:scale-95 group"
+						className="flex w-full items-center justify-center gap-2 rounded-md bg-green-500 px-4 py-2 font-medium text-white shadow-xs transition-all duration-300 hover:bg-green-600 hover:shadow-md active:scale-95 group sm:w-auto"
 						onClick={handleOpenCreate}
 					>
 						<PlusIcon className="size-5 transition-transform duration-300 group-hover:rotate-90" />

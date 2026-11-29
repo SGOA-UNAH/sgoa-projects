@@ -380,3 +380,44 @@
 		scrollbar-width: none;
 	}
 }
+
+/* ─── Toasts (SweetAlert2) en móvil ───────────────────────────
+   Abajo, ancho completo y con tipografía/padding reducidos. */
+@media (max-width: 639px) {
+	body.swal2-toast-shown .swal2-container.swal2-bottom-start,
+	body.swal2-toast-shown .swal2-container.swal2-bottom-left {
+		width: 100% !important;
+		max-width: 100% !important;
+		padding: 0 0.5rem calc(0.5rem + env(safe-area-inset-bottom, 0px))
+			0.5rem !important;
+	}
+
+	.swal2-toast.swal2-popup {
+		width: 100% !important;
+		max-width: 100% !important;
+		min-width: 0 !important;
+		padding: 0.5rem 0.75rem !important;
+		border-radius: 0.5rem !important;
+		font-size: 0.8125rem !important;
+	}
+
+	.swal2-toast .swal2-icon {
+		width: 1.5rem !important;
+		min-width: 1.5rem !important;
+		height: 1.5rem !important;
+		margin: 0 0.5rem 0 0 !important;
+	}
+
+	.swal2-toast .swal2-icon .swal2-icon-content {
+		font-size: 1.2em !important;
+	}
+
+	.swal2-toast h2:where(.swal2-title),
+	.swal2-toast div:where(.swal2-html-container) {
+		margin: 0 0.5rem !important;
+		padding: 0 !important;
+		font-size: 0.8125rem !important;
+		line-height: 1.15rem !important;
+		text-align: left !important;
+	}
+}

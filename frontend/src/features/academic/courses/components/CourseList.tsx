@@ -231,12 +231,12 @@ export const CourseList = ({
 					)}
 				</div>
 				<div
-					className={`flex justify-end col-span-1 ${!showDepartmentFilter || !ability.can('read', 'centers') ? 'md:col-start-4' : ''}`}
+					className={`flex w-full justify-center col-span-1 sm:justify-end ${!showDepartmentFilter || !ability.can('read', 'centers') ? 'md:col-start-4' : ''}`}
 				>
 					{canCreateCourse && (
 						<Button
 							onClick={openCreate}
-							className="bg-green-500 text-white p-2 hover:bg-green-600 transition"
+							className="flex w-full items-center justify-center gap-1 bg-green-500 p-2 text-white transition hover:bg-green-600 sm:w-fit"
 						>
 							<Plus className="size-4 mr-1" />
 							Nueva Clase

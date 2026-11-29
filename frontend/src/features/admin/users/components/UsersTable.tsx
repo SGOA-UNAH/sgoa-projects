@@ -203,11 +203,11 @@ export const UsersTable = ({
 							</select>
 						</div>
 					</div>
-					<div className="flex justify-center md:justify-end">
+					<div className="flex w-full justify-center md:justify-end">
 						{canCreate && (
 							<Button
 								type="button"
-								className="w-fit justify-start bg-green-500 text-white p-2 hover:bg-green-600 transition flex flex-row duration-500"
+								className="flex w-full flex-row items-center justify-center gap-2 bg-green-500 p-2 text-white transition duration-500 hover:bg-green-600 sm:w-fit"
 								onClick={onNavigateToCreate}
 							>
 								<Plus className="size-6" />

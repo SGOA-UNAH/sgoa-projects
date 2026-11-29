@@ -19,7 +19,7 @@ export const ListDigitalBlackboards = () => {
 	return (
 		<div className="pb-8 sm:pb-12">
 			{/* ENCABEZADO */}
-			<div className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+			<div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
 				<div>
 					<h1 className="text-2xl font-bold text-foreground">
 						Gestión de Pizarras Digitales
@@ -32,7 +32,7 @@ export const ListDigitalBlackboards = () => {
 				{canCreate && (
 					<Button
 						type="button"
-						className="w-fit justify-start group bg-green-500 text-white p-2 hover:bg-green-600 transition flex flex-row duration-500"
+						className="group flex w-full flex-row items-center justify-center gap-2 bg-green-500 p-2 text-white transition duration-500 hover:bg-green-600 sm:w-fit"
 						onClick={openCreate}
 					>
 						<PlusIcon className="size-5 transition-transform duration-300 group-hover:rotate-90" />

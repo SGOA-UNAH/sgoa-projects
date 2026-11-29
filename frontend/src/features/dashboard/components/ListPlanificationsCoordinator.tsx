@@ -76,14 +76,14 @@ export const ListPlanificationsCoordinator = ({
 						</select>
 					</div>
 				</div>
-				<div className="flex justify-end col-span-1">
+				<div className="col-span-1 flex w-full justify-center sm:justify-end">
 					<Button
 						onClick={() =>
 							navigate(
 								`/academic/planifications/new/${centerDepartmentId}`
 							)
 						}
-						className="bg-green-500 text-white p-2 hover:bg-green-600 transition"
+						className="flex w-full items-center justify-center bg-green-500 p-2 text-white transition hover:bg-green-600 sm:w-auto"
 					>
 						<Plus className="size-4 mr-1" />
 						Agregar planificación

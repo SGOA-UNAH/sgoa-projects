@@ -546,13 +546,18 @@ export const PlanificationForm = ({
 				/>
 			) : null}
 
-			<div className="flex justify-end gap-2 mt-2 shrink-0">
-				<Button type="button" onClick={onCancel} variant="outline">
+			<div className="flex flex-col-reverse gap-2 mt-2 shrink-0 sm:flex-row sm:justify-end">
+				<Button
+					type="button"
+					onClick={onCancel}
+					variant="outline"
+					className="w-full justify-center sm:w-auto"
+				>
 					Cancelar
 				</Button>
 				<Button
 					type="submit"
-					className="bg-green-600 hover:bg-green-700 text-white flex items-center gap-2"
+					className="flex w-full items-center justify-center gap-2 bg-green-600 text-white hover:bg-green-700 sm:w-auto"
 					form="form-planificacion"
 				>
 					<FiSave className="size-4" />

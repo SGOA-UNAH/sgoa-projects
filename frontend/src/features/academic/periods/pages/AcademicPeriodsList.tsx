@@ -220,11 +220,11 @@ export const AcademicPeriodsList = () => {
 						</select>
 					</div>
 				</div>
-				<div className="flex md:justify-end sm:justify-start">
+				<div className="flex w-full justify-center sm:justify-start md:justify-end">
 					{canCreate && (
 						<Button
 							onClick={openCreate}
-							className="mt-4 sm:mt-0 bg-green-500 hover:bg-green-600 text-white flex items-center gap-2 px-4 py-2 shadow-xs transition-all duration-300 hover:shadow-md active:scale-95 group"
+							className="mt-4 flex w-full items-center justify-center gap-2 bg-green-500 px-4 py-2 text-white shadow-xs transition-all duration-300 hover:bg-green-600 hover:shadow-md active:scale-95 group sm:mt-0 sm:w-fit"
 						>
 							<PlusIcon className="size-5 transition-transform duration-300 group-hover:rotate-90" />
 							<span>Nuevo Periodo</span>

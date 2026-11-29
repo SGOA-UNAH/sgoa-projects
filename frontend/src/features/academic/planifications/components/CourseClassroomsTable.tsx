@@ -338,19 +338,20 @@ export const CourseClassroomsTable = ({
 							)}
 						</div>
 					</form>
-					<div className="md:col-span-2 flex justify-end mt-3">
+					<div className="md:col-span-2 flex flex-col-reverse gap-2 mt-3 sm:flex-row sm:justify-end">
 						<Button
 							type="button"
 							onClick={handleCloseModalChangeTeacher}
 							disabled={isPendingChangeTeacherCourseClassroom}
 							variant="outline"
+							className="w-full justify-center sm:w-auto"
 						>
 							Cancelar
 						</Button>
 						<Button
 							type="submit"
 							form="change-teacher"
-							className="bg-green-600 hover:bg-green-700 text-white flex items-center gap-2 ml-2"
+							className="flex w-full items-center justify-center gap-2 bg-green-600 text-white hover:bg-green-700 sm:ml-2 sm:w-auto"
 							disabled={isPendingChangeTeacherCourseClassroom}
 						>
 							{!isPendingChangeTeacherCourseClassroom && (

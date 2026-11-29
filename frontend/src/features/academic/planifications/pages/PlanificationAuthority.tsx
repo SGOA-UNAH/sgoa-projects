@@ -61,8 +61,12 @@ export const PlanificationAuthority = () => {
 				</h2>
 			</div>
 
-			<div className="flex flex-wrap items-center justify-center gap-2 pt-5">
-				<Button onClick={() => navigate(-1)} variant="outline">
+			<div className="flex flex-col items-stretch gap-2 pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
+				<Button
+					onClick={() => navigate(-1)}
+					variant="outline"
+					className="w-full justify-center sm:w-auto"
+				>
 					<ArrowLeftIcon className="size-5" />
 					Volver
 				</Button>
@@ -81,7 +85,7 @@ export const PlanificationAuthority = () => {
 							selectedFont
 						);
 					}}
-					className="bg-[#C40C54] text-white px-4 py-2 shadow hover:bg-[#e61766]"
+					className="w-full justify-center bg-[#C40C54] text-white px-4 py-2 shadow hover:bg-[#e61766] sm:w-auto"
 					variant="unstyled"
 					size="default"
 					disabled={isLoading}
@@ -103,7 +107,7 @@ export const PlanificationAuthority = () => {
 							userDepartment
 						);
 					}}
-					className="bg-green-600 text-white px-4 py-2 shadow hover:bg-green-700"
+					className="w-full justify-center bg-green-600 text-white px-4 py-2 shadow hover:bg-green-700 sm:w-auto"
 					variant="unstyled"
 					size="default"
 					disabled={isLoading}

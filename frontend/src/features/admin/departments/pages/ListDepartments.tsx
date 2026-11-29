@@ -61,7 +61,7 @@ export const ListDepartments = () => {
 
 	return (
 		<div className="pb-8 sm:pb-12">
-			<div className="flex justify-between items-end mb-5">
+			<div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
 				<div>
 					<h1 className="text-2xl font-bold text-foreground">
 						Gestión de Departamentos
@@ -73,7 +73,7 @@ export const ListDepartments = () => {
 				{canCreate && (
 					<Button
 						onClick={openCreate}
-						className="w-fit justify-start bg-green-500 text-white p-2 hover:bg-green-600 transition flex flex-row duration-500"
+						className="flex w-full flex-row items-center justify-center gap-2 bg-green-500 p-2 text-white transition duration-500 hover:bg-green-600 sm:w-fit"
 					>
 						<PlusIcon className="size-5 transition-transform duration-300 group-hover:rotate-90" />
 						<span>Nuevo Departamento</span>

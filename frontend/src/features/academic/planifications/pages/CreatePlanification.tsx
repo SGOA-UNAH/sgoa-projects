@@ -176,15 +176,19 @@ export const CreatePlanification = () => {
 				</p>
 			</div>
 
-			<div className="mb-6 mt-6 flex justify-center gap-4">
-				<Button onClick={() => navigate(-1)} variant="outline">
+			<div className="mb-6 mt-6 flex flex-col items-stretch gap-2 sm:flex-row sm:justify-center">
+				<Button
+					onClick={() => navigate(-1)}
+					variant="outline"
+					className="w-full justify-center sm:w-auto"
+				>
 					<ArrowLeftIcon className="h-5 w-5" />
 					Volver
 				</Button>
 
 				<Button
 					onClick={openAdd}
-					className="flex items-center justify-center gap-2 bg-[#5BC85C] text-white px-4 py-2 hover:bg-green-300 transition duration-300 cursor-pointer"
+					className="flex w-full items-center justify-center gap-2 bg-[#5BC85C] text-white px-4 py-2 hover:bg-green-300 transition duration-300 cursor-pointer sm:w-auto"
 					variant="unstyled"
 					size="default"
 				>
@@ -194,7 +198,7 @@ export const CreatePlanification = () => {
 
 				<Button
 					onClick={handleShowUploadModal}
-					className="flex items-center justify-center gap-2 bg-[#3B82F6] text-white px-4 py-2 hover:bg-blue-400 transition duration-300 cursor-pointer"
+					className="flex w-full items-center justify-center gap-2 bg-[#3B82F6] text-white px-4 py-2 hover:bg-blue-400 transition duration-300 cursor-pointer sm:w-auto"
 					variant="unstyled"
 					size="default"
 				>
@@ -204,8 +208,8 @@ export const CreatePlanification = () => {
 			</div>
 
 			{/* Tabla de filas */}
-			<div className="w-full overflow-x-auto py-2 px-5 text-sm">
-				<div className="overflow-hidden rounded-md shadow-md overflow-x-auto mx-auto">
+			<div className="w-full py-2 text-sm sm:px-5">
+				<div className="mx-auto overflow-x-auto rounded-md shadow-md">
 					<table className="w-full">
 						<thead className="bg-[#144C74] text-white">
 							<tr>
@@ -224,7 +228,7 @@ export const CreatePlanification = () => {
 								<th className="py-2 px-4">Centro/Telecentro</th>
 								<th className="py-2 px-4">Est. Por Egresar</th>
 								<th className="py-2 px-4">Observación</th>
-								<th className="py-2 px-4 sticky right-0 bg-[#144C74]">
+								<th className="py-2 px-4 sticky right-0 z-20 bg-[#144C74] shadow-[-8px_0_8px_-8px_rgba(0,0,0,0.15)]">
 									Acciones
 								</th>
 							</tr>
@@ -292,7 +296,7 @@ export const CreatePlanification = () => {
 										</td>
 										<td
 											className={
-												'py-2 px-2 border sticky right-0 ' +
+												'py-2 px-2 border sticky right-0 z-10 shadow-[-8px_0_8px_-8px_rgba(0,0,0,0.15)] ' +
 												(i % 2 === 0
 													? 'bg-white'
 													: 'bg-gray-100')
@@ -344,7 +348,7 @@ export const CreatePlanification = () => {
 
 			<div className="flex justify-center my-8">
 				<Button
-					className="mx-auto w-fit justify-center mt-2 mb-10 bg-[#C40C54] text-white p-2 hover:bg-pink-500 transition flex items-center gap-2 duration-500, cursor-pointer"
+					className="mx-auto flex w-full max-w-md items-center justify-center gap-2 rounded-lg bg-[#C40C54] p-2 text-white transition duration-500 hover:bg-pink-500 cursor-pointer sm:w-fit"
 					onClick={handleSend}
 					variant="unstyled"
 				>

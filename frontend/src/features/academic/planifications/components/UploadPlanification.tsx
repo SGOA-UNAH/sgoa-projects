@@ -122,7 +122,7 @@ export const UploadPlanification = ({
 				Registro de nueva de planificación académica
 			</h2>
 			<div
-				className="w-fit mx-auto border-3 border-dashed border-gray-400 rounded-lg p-6 text-center cursor-pointer hover:bg-gray-100 transition"
+				className="mx-auto w-full max-w-md border-3 border-dashed border-gray-400 rounded-lg p-6 text-center cursor-pointer hover:bg-gray-100 transition"
 				onDragOver={e => e.preventDefault()}
 				onDrop={handleDrop}
 				onClick={() => fileInputRef.current?.click()}
@@ -152,29 +152,27 @@ export const UploadPlanification = ({
 				)}
 			</div>
 
-			<Button
-				type="button"
-				onClick={handleDownloadTemplate}
-				className="mx-auto w-fit justify-center mt-6
-         text-[#C40C54] border border-[#C40C54] p-2 hover:bg-pink-50
-         transition flex flex-row gap-2 duration-500"
-				variant="unstyled"
-			>
-				<DocumentArrowDownIcon className="size-6" />
-				Descargar plantilla
-			</Button>
+			<div className="mt-6 mb-10 flex flex-col items-center gap-3">
+				<Button
+					type="button"
+					onClick={handleDownloadTemplate}
+					className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#C40C54] p-2 text-[#C40C54] transition duration-500 hover:bg-pink-50 sm:w-auto"
+					variant="unstyled"
+				>
+					<DocumentArrowDownIcon className="size-6" />
+					Descargar plantilla
+				</Button>
 
-			<Button
-				type="button"
-				onClick={handleUpload}
-				className="mx-auto w-fit justify-center mt-5 mb-10
-         bg-[#C40C54] text-white p-2 hover:bg-pink-500
-         transition flex flex-row gap-2 duration-500"
-				variant="unstyled"
-			>
-				<DocumentArrowUpIcon className="size-6" />
-				Subir planificación
-			</Button>
+				<Button
+					type="button"
+					onClick={handleUpload}
+					className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#C40C54] p-2 text-white transition duration-500 hover:bg-pink-500 sm:w-auto"
+					variant="unstyled"
+				>
+					<DocumentArrowUpIcon className="size-6" />
+					Subir planificación
+				</Button>
+			</div>
 		</>
 	);
 };
