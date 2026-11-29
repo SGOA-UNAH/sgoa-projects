@@ -64,7 +64,8 @@ export function ResponsiveTable<T>({
 	}
 
 	return (
-		<div className={`overflow-x-auto rounded-lg shadow-md ${className}`}>
+    <div className={`md:bg-white overflow-x-auto rounded-lg md:shadow-md ${className} mx-auto`}>
+      {/* Desktop */}
 			<table className="w-full hidden md:table">
 				<thead className="bg-primary text-primary-foreground">
 					<tr className="first:rounded-tl-lg last:rounded-tr-lg">
@@ -131,7 +132,8 @@ export function ResponsiveTable<T>({
 				</tbody>
 			</table>
 
-			<div className="min-w-0 space-y-3 md:hidden">
+			{/* Mobile */}
+			<div className="bg-transparent min-w-0 space-y-3 md:hidden">
 				{data.length === 0 ? (
 					<div className="bg-card border border-card-border rounded-xl p-8 text-center text-muted-foreground">
 						{emptyMessage}
@@ -172,7 +174,7 @@ export function ResponsiveTable<T>({
 											<dt className="text-xs text-muted-foreground shrink-0">
 												{col.mobileLabel || col.header}
 											</dt>
-											<dd className="min-w-0 break-words text-right text-sm font-medium text-foreground [overflow-wrap:anywhere]">
+											<dd className="min-w-0 text-right text-sm font-medium text-foreground wrap-anywhere">
 												{col.render
 													? col.render(row, index)
 													: String(

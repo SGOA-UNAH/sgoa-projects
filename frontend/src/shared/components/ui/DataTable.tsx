@@ -63,9 +63,7 @@ export function DataTable<T>({
 	}
 
 	return (
-		<div
-			className={`bg-white overflow-x-auto rounded-lg shadow-md ${className} mx-auto`}
-		>
+		<div className={`md:bg-white overflow-x-auto rounded-lg md:shadow-md ${className} mx-auto`}>
 			<table className="w-full hidden md:table">
 				<thead className="bg-[#144C74] text-white">
 					<tr className="first:rounded-tl-lg last:rounded-tr-lg">
@@ -132,7 +130,7 @@ export function DataTable<T>({
 				</tbody>
 			</table>
 
-			<div className="md:hidden space-y-3">
+			<div className="bg-transparent md:hidden space-y-3">
 				{data.length === 0 ? (
 					<div className="bg-card border border-card-border rounded-xl p-8 text-center text-muted-foreground">
 						{emptyMessage}

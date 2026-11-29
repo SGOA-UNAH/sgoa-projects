@@ -117,7 +117,8 @@ export const Login = () => {
 
 	return (
 		<div className="grid lg:grid-cols-2 h-screen">
-			<div className="relative flex items-center justify-center overflow-hidden bg-linear-to-br from-primary via-[#1a5c8a] to-[#0d3556] min-h-[8vh] lg:min-h-auto">
+		  {/* Logo */}
+      <div className="relative flex items-center justify-center overflow-hidden bg-linear-to-br from-primary via-[#1a5c8a] to-[#0d3556] min-h-[8vh] lg:min-h-auto">
 				<div className="absolute inset-0 opacity-10">
 					<svg
 						className="w-full h-full"
@@ -172,9 +173,10 @@ export const Login = () => {
 				</div>
 			</div>
 
+			{/* Formulario */}
 			<div className="bg-background flex flex-col items-center justify-center p-4 pt-0 sm:p-6 md:p-8">
 				<div className="w-full max-w-md animate-in slide-up stagger-2">
-					<div className="p-6 pt-4 sm:p-8">
+					<div className="p-6 pt-0 sm:p-8">
 						<div className="mt-0 mb-8 text-center sm:my-8">
 							<h2 className="text-2xl sm:text-3xl font-display text-foreground mb-2">
 								¡Bienvenido!
