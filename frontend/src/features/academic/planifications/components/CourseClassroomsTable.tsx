@@ -21,9 +21,9 @@ import {
 import {
 	Button,
 	Error,
-	IResponsiveColumn,
+	IDataTableColumn,
 	ModalBase,
-	ResponsiveTable,
+	DataTable,
 	SearchAsyncSelect,
 } from '@shared/components';
 import { DeleteCourseClassroomModal } from './DeleteCourseClassroomModal';
@@ -150,7 +150,7 @@ export const CourseClassroomsTable = ({
 			teacherId: data.id,
 		});
 
-	const columns: IResponsiveColumn<CourseClassroomData>[] = [
+	const columns: IDataTableColumn<CourseClassroomData>[] = [
 		{
 			key: 'teacher.code',
 			header: 'No. Empleado',
@@ -282,7 +282,7 @@ export const CourseClassroomsTable = ({
 	return (
 		<>
 			<div className="py-5 px-5">
-				<ResponsiveTable<CourseClassroomData>
+				<DataTable<CourseClassroomData>
 					columns={columns}
 					data={coursesInfo}
 					getRowKey={cc => cc.id}

@@ -6,9 +6,9 @@ import { CourseViewModal } from './CourseViewModal';
 import {
 	Button,
 	Error,
-	IResponsiveColumn,
+	IDataTableColumn,
 	Pagination,
-	ResponsiveTable,
+	DataTable,
 } from '@shared/components';
 import {
 	ICoursesListProps,
@@ -30,7 +30,7 @@ const createCourseColumns = (
 	showDepartmentInTable: boolean,
 	canUpdate: boolean,
 	onView: (id: string) => void
-): IResponsiveColumn<CourseWithDepartment>[] => [
+): IDataTableColumn<CourseWithDepartment>[] => [
 	{ key: 'code', header: 'Código', mobileLabel: 'Cod.' },
 	{
 		key: 'name',
@@ -254,8 +254,8 @@ export const CourseList = ({
 				/>
 			) : (
 				<>
-					<div className="bg-card border border-card-border rounded-xl shadow-lg shadow-primary/5 overflow-hidden">
-						<ResponsiveTable<CourseWithDepartment>
+					<div>
+						<DataTable<CourseWithDepartment>
 							columns={columns}
 							data={data as CourseWithDepartment[]}
 							getRowKey={c => c.id}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AlertTriangle, CheckCircle2, CircleHelp } from 'lucide-react';
-import type { IResponsiveColumn } from '@shared/components';
+import type { IDataTableColumn } from '@shared/components';
 import { Button, PaginationControls, DataTable } from '@shared/components';
 import { downloadBlob, ESwalIcons, genericAlert } from '@shared/utils';
 import {
@@ -192,7 +192,7 @@ const COLUMNS = [
 		header: 'Incidencias',
 		render: (row: ClassroomAvailabilityRow) => <ScheduleIssues row={row} />,
 	},
-] satisfies IResponsiveColumn<ClassroomAvailabilityRow>[];
+] satisfies IDataTableColumn<ClassroomAvailabilityRow>[];
 
 export const ClassroomAvailabilitySection = () => {
 	const {

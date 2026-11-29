@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { IResponsiveColumn } from '@shared/components';
+import type { IDataTableColumn } from '@shared/components';
 import { Button, DataTable, PaginationControls } from '@shared/components';
 import { downloadBlob, ESwalIcons, genericAlert } from '@shared/utils';
 import {
@@ -110,7 +110,7 @@ const COLUMNS = [
 				</span>
 			),
 	},
-] satisfies IResponsiveColumn<StaffDetailRow>[];
+] satisfies IDataTableColumn<StaffDetailRow>[];
 
 export const StaffSection = () => {
 	const {

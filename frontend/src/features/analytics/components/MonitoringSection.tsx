@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { IResponsiveColumn } from '@shared/components';
+import type { IDataTableColumn } from '@shared/components';
 import { PaginationControls, DataTable } from '@shared/components';
 import { downloadBlob, ESwalIcons, genericAlert } from '@shared/utils';
 import {
@@ -105,7 +105,7 @@ const COLUMNS = [
 			</div>
 		),
 	},
-] satisfies IResponsiveColumn<MonitoringDetailRow>[];
+] satisfies IDataTableColumn<MonitoringDetailRow>[];
 
 export const MonitoringSection = () => {
 	const {

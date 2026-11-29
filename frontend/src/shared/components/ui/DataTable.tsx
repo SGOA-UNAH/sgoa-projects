@@ -9,6 +9,7 @@ export interface IDataTableColumn<T> {
 	className?: string;
 	headerClassName?: string;
 	hiddenOnMobile?: boolean;
+	sticky?: 'left' | 'right';
 }
 
 export interface IDataTableProps<T> {
@@ -75,7 +76,7 @@ export function DataTable<T>({
 						{columns.map((col, i) => (
 							<th
 								key={col.key}
-								className={`py-3 px-4 text-center font-semibold text-sm ${col.headerClassName || ''} ${i === columns.length - 1 && !showRowNumber ? 'last:rounded-tr-lg' : ''}`}
+								className={`py-3 px-4 text-center font-semibold text-sm ${col.headerClassName || ''} ${i === columns.length - 1 && !showRowNumber ? 'last:rounded-tr-lg' : ''} ${col.sticky === 'right' ? 'sticky right-0 z-20 bg-[#144C74]' : ''} ${col.sticky === 'left' ? 'sticky left-0 z-20 bg-[#144C74]' : ''}`}
 							>
 								{col.header}
 							</th>
@@ -114,7 +115,7 @@ export function DataTable<T>({
 								{columns.map(col => (
 									<td
 										key={col.key}
-										className={`py-3 px-4 border-t border-gray-200 ${col.className || ''}`}
+										className={`py-3 px-4 border-t border-gray-200 ${col.className || ''} ${col.sticky === 'right' ? 'sticky right-0 z-10 ' + (index % 2 === 0 ? 'bg-white' : 'bg-gray-100') : ''} ${col.sticky === 'left' ? 'sticky left-0 z-10 ' + (index % 2 === 0 ? 'bg-white' : 'bg-gray-100') : ''}`}
 									>
 										{col.render
 											? col.render(row, index)
@@ -163,12 +164,12 @@ export function DataTable<T>({
 									.map(col => (
 										<div
 											key={col.key}
-											className="flex justify-between items-start gap-2"
+											className="grid min-w-0 grid-cols-[minmax(0,auto)_minmax(0,1fr)] items-start gap-2"
 										>
 											<dt className="text-xs text-muted-foreground shrink-0">
 												{col.mobileLabel || col.header}
 											</dt>
-											<dd className="text-sm font-medium text-foreground text-right shrink-0">
+											<dd className="min-w-0 text-right text-sm font-medium text-foreground [overflow-wrap:anywhere]">
 												{col.render
 													? col.render(row, index)
 													: String(

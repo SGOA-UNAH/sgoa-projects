@@ -9,8 +9,8 @@ import { useGetAcademicAssignmentReportsPeriods } from '@api/assignment-reports'
 import {
 	Button,
 	DashboardPageSkeleton,
-	IResponsiveColumn,
-	ResponsiveTable,
+	IDataTableColumn,
+	DataTable,
 	Tabs,
 	TabsContent,
 	TabsList,
@@ -94,7 +94,7 @@ export const DashboardTeacher = () => {
 			<TagError text="Tu rol permite ver el panel de docente, pero tu usuario no está asociado a ningún docente en el sistema. Solicita a un administrador que vincule tu cuenta a un docente." />
 		);
 
-	const courseColumns: IResponsiveColumn<TCourseClassroom>[] = [
+	const courseColumns: IDataTableColumn<TCourseClassroom>[] = [
 		{ key: 'course.code', header: 'Código', mobileLabel: 'Código' },
 		{
 			key: 'course.name',
@@ -142,7 +142,7 @@ export const DashboardTeacher = () => {
 		},
 	];
 
-	const reportColumns: IResponsiveColumn<ReportPeriod>[] = [
+	const reportColumns: IDataTableColumn<ReportPeriod>[] = [
 		{
 			key: 'pac',
 			header: 'Periodo',
@@ -213,7 +213,7 @@ export const DashboardTeacher = () => {
 				{/* Clases */}
 				<TabsContent value="0">
 					<div className="bg-card border border-card-border rounded-xl shadow-lg shadow-primary/5 overflow-hidden">
-						<ResponsiveTable<TCourseClassroom>
+						<DataTable<TCourseClassroom>
 							columns={courseColumns}
 							data={filteredCourses}
 							getRowKey={c => c.id}
@@ -264,7 +264,7 @@ export const DashboardTeacher = () => {
 						)}
 
 						<div className="mt-4 sm:mt-6 bg-white">
-							<ResponsiveTable<ReportPeriod>
+							<DataTable<ReportPeriod>
 								columns={reportColumns}
 								data={filteredReports}
 								getRowKey={r => r.id}

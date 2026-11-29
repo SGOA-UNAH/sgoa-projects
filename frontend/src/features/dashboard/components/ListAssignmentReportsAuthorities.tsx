@@ -5,9 +5,9 @@ import { useGetAllDepartments } from '@api/departments';
 import { useGetAllCenters } from '@api/centers';
 import {
 	Button,
-	IResponsiveColumn,
+	IDataTableColumn,
 	Pagination,
-	ResponsiveTable,
+	DataTable,
 } from '@shared/components';
 import { EyeIcon } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -57,7 +57,7 @@ export const ListAssignmentReportsAuthorities = () => {
 		});
 	};
 
-	const columns: IResponsiveColumn<TAssignmentReport>[] = [
+	const columns: IDataTableColumn<TAssignmentReport>[] = [
 		{
 			key: 'period',
 			header: 'Periodo',
@@ -233,7 +233,7 @@ export const ListAssignmentReportsAuthorities = () => {
 			</div>
 
 			<div className="py-2 bg-white">
-				<ResponsiveTable<TAssignmentReport>
+				<DataTable<TAssignmentReport>
 					columns={columns}
 					data={reports}
 					getRowKey={r => r.id}

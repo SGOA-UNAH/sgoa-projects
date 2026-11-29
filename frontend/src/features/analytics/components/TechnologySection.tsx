@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { IResponsiveColumn } from '@shared/components';
+import type { IDataTableColumn } from '@shared/components';
 import { Button, DataTable, PaginationControls } from '@shared/components';
 import { downloadBlob, ESwalIcons, genericAlert } from '@shared/utils';
 import {
@@ -172,7 +172,7 @@ const COLUMNS = [
 				row.conditionLabel
 			),
 	},
-] satisfies IResponsiveColumn<TechnologyDetailRow>[];
+] satisfies IDataTableColumn<TechnologyDetailRow>[];
 
 const rowKey = (row: TechnologyDetailRow) =>
 	row.rowType === 'equipment_inventory'

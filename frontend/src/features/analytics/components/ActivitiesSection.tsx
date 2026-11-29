@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAbility } from '@config';
-import type { IResponsiveColumn } from '@shared/components';
+import type { IDataTableColumn } from '@shared/components';
 import { Button, DataTable, PaginationControls } from '@shared/components';
 import { downloadBlob, ESwalIcons, genericAlert } from '@shared/utils';
 import {
@@ -55,7 +55,7 @@ const registrationLabel = (value: boolean | null) =>
 
 const createColumns = (
 	canViewReports: boolean
-): IResponsiveColumn<ActivityDetailRow>[] => [
+): IDataTableColumn<ActivityDetailRow>[] => [
 	{
 		key: 'activity',
 		header: 'Actividad',

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AlertTriangle, CheckCircle2, CircleHelp } from 'lucide-react';
-import type { IResponsiveColumn } from '@shared/components';
+import type { IDataTableColumn } from '@shared/components';
 import { Button, DataTable, PaginationControls } from '@shared/components';
 import { downloadBlob, ESwalIcons, genericAlert } from '@shared/utils';
 import {
@@ -66,7 +66,7 @@ const COLUMNS = [
 		header: 'Estado',
 		render: (row: ClassroomCapacityRow) => <CapacityStatus row={row} />,
 	},
-] satisfies IResponsiveColumn<ClassroomCapacityRow>[];
+] satisfies IDataTableColumn<ClassroomCapacityRow>[];
 
 export const ClassroomCapacitySection = () => {
 	const {

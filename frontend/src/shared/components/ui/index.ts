@@ -1,5 +1,4 @@
 export * from './DataTable.tsx';
-export * from './ResponsiveTable.tsx';
 export * from './Skeleton.tsx';
 export * from './PageSkeletons.tsx';
 export * from './GeneralInfo.tsx';

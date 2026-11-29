@@ -2,9 +2,9 @@ import { useMemo, useState } from 'react';
 import { useGetAcademicAssignmentReportsCoordinatorByCenter } from '@api/assignment-reports';
 import {
 	Button,
-	IResponsiveColumn,
+	IDataTableColumn,
 	Pagination,
-	ResponsiveTable,
+	DataTable,
 } from '@shared/components';
 import { EyeIcon } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -74,7 +74,7 @@ export const ListAcademicAssignmentReports = ({
 		});
 	};
 
-	const columns: IResponsiveColumn<ReportData>[] = [
+	const columns: IDataTableColumn<ReportData>[] = [
 		{
 			key: 'period',
 			header: 'Periodo',
@@ -180,7 +180,7 @@ export const ListAcademicAssignmentReports = ({
 			</div>
 
 			<div className="py-2 bg-white">
-				<ResponsiveTable<ReportData>
+				<DataTable<ReportData>
 					columns={columns}
 					data={reports}
 					getRowKey={r => r.id}

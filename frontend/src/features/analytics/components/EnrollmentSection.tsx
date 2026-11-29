@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AlertTriangle, CheckCircle2, CircleHelp } from 'lucide-react';
-import type { IResponsiveColumn } from '@shared/components';
+import type { IDataTableColumn } from '@shared/components';
 import { Button, PaginationControls, DataTable } from '@shared/components';
 import { downloadBlob, ESwalIcons, genericAlert } from '@shared/utils';
 import {
@@ -120,7 +120,7 @@ const COLUMNS = [
 			<EnrollmentCapacityStatus status={row.overCapacity} />
 		),
 	},
-] satisfies IResponsiveColumn<EnrollmentDetailRow>[];
+] satisfies IDataTableColumn<EnrollmentDetailRow>[];
 
 export const EnrollmentSection = () => {
 	const {

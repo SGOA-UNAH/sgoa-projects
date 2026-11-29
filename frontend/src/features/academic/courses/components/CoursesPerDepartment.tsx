@@ -1,9 +1,9 @@
 import { ICoursesListProps, TCourse, useSearchCourses } from '@api/courses';
 import {
 	Error,
-	IResponsiveColumn,
+	IDataTableColumn,
 	Pagination,
-	ResponsiveTable,
+	DataTable,
 } from '@shared/components';
 import { useDebounce } from '@shared/hooks';
 import { useMemo, useState } from 'react';
@@ -17,7 +17,7 @@ interface CourseWithDepartment extends TCourse {
 
 const createCourseColumns = (
 	showDepartmentInTable: boolean
-): IResponsiveColumn<CourseWithDepartment>[] => [
+): IDataTableColumn<CourseWithDepartment>[] => [
 	{ key: 'code', header: 'Código', mobileLabel: 'Cod.' },
 	{
 		key: 'name',
@@ -114,7 +114,7 @@ export const CoursesPerDepartment = ({
 			</div>
 
 			<div className="bg-card border border-card-border rounded-xl shadow-lg shadow-primary/5 overflow-hidden">
-				<ResponsiveTable<CourseWithDepartment>
+				<DataTable<CourseWithDepartment>
 					columns={columns}
 					data={data as CourseWithDepartment[]}
 					getRowKey={c => c.id}
