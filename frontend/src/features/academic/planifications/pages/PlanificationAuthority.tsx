@@ -47,6 +47,8 @@ export const PlanificationAuthority = () => {
 			}))) ??
 		[];
 
+	const responsible = planificationData[0]?.coordinator ?? '';
+
 	if (isLoading) return <PlanificationPageSkeleton />;
 
 	return (
@@ -80,8 +82,9 @@ export const PlanificationAuthority = () => {
 							planificationData,
 							Number(pac),
 							Number(year),
-							currentUser.user?.name ?? '',
+							responsible,
 							userDepartment,
+							currentUser.user?.name ?? '',
 							selectedFont
 						);
 					}}
@@ -103,8 +106,9 @@ export const PlanificationAuthority = () => {
 							planificationData,
 							Number(pac),
 							Number(year),
-							currentUser.user?.name ?? '',
-							userDepartment
+							responsible,
+							userDepartment,
+							currentUser.user?.name ?? ''
 						);
 					}}
 					className="w-full justify-center bg-green-600 text-white px-4 py-2 shadow hover:bg-green-700 sm:w-auto"

@@ -14,6 +14,7 @@ import { mockMailService } from 'src/modules/mail/services/tests/mail.service.sp
 
 describe('CourseClassroomsService', () => {
   let service: CourseClassroomsService;
+  let teacherDepartmentPositionService: TeacherDepartmentPositionService;
 
   const mockPrismaService = {
     courseClassroom: {
@@ -43,6 +44,10 @@ describe('CourseClassroomsService', () => {
     }).compile();
 
     service = module.get<CourseClassroomsService>(CourseClassroomsService);
+    teacherDepartmentPositionService =
+      module.get<TeacherDepartmentPositionService>(
+        TeacherDepartmentPositionService,
+      );
   });
 
   it('should be defined', () => {
@@ -63,7 +68,7 @@ describe('CourseClassroomsService', () => {
       data: expect.objectContaining({
         days: 'LuVi',
         section: '08:00 - 09:30',
-      }),
+      }) as unknown as { days: string; section: string },
     });
   });
 
@@ -85,5 +90,104 @@ describe('CourseClassroomsService', () => {
       service.create({ days: 'Lu', section: '08:00' } as any),
     ).rejects.toThrow('inicio y fin');
     expect(mockPrismaService.courseClassroom.create).not.toHaveBeenCalled();
+  });
+
+  it('uses the real department head as coordinator for authority views', async () => {
+    mockPrismaService.courseClassroom.findMany.mockResolvedValue([
+      {
+        id: 'cc-1',
+        days: 'Lu',
+        section: '08:00 - 09:00',
+        course: {
+          name: 'Matemáticas',
+          code: 'MM-101',
+          uvs: 4,
+          department: { name: 'Ciencias' },
+        },
+        classroom: { name: 'A-1' },
+        teachingSession: {
+          assignmentReport: {
+            centerDepartment: {
+              id: 'cd-1',
+              centerId: 'c-1',
+              departmentId: 'd-1',
+              center: { name: 'Centro' },
+              department: { name: 'Ciencias' },
+            },
+            teacher: {
+              id: 't-1',
+              userId: 'u-1',
+              user: { code: 'DOC-1', name: 'Docente Uno' },
+            },
+          },
+        },
+      },
+    ]);
+
+    const findHeadSpy = jest
+      .spyOn(
+        teacherDepartmentPositionService,
+        'findDepartmentHeadByCenterDepartmentId',
+      )
+      .mockResolvedValue({
+        teacher: { user: { name: 'Coordinadora Real' } },
+      } as any);
+
+    const result = await service.findAllByAuthorityAndPeriodId(
+      'cd-1',
+      'period-1',
+    );
+
+    expect(findHeadSpy).toHaveBeenCalledWith('cd-1');
+    expect(result[0].centerDepartment.coordinator.name).toBe(
+      'Coordinadora Real',
+    );
+  });
+
+  it('falls back to N/A when the center-department has no active head', async () => {
+    mockPrismaService.courseClassroom.findMany.mockResolvedValue([
+      {
+        id: 'cc-1',
+        days: 'Lu',
+        section: '08:00 - 09:00',
+        course: {
+          name: 'Matemáticas',
+          code: 'MM-101',
+          uvs: 4,
+          department: { name: 'Ciencias' },
+        },
+        classroom: { name: 'A-1' },
+        teachingSession: {
+          assignmentReport: {
+            centerDepartment: {
+              id: 'cd-1',
+              centerId: 'c-1',
+              departmentId: 'd-1',
+              center: { name: 'Centro' },
+              department: { name: 'Ciencias' },
+            },
+            teacher: {
+              id: 't-1',
+              userId: 'u-1',
+              user: { code: 'DOC-1', name: 'Docente Uno' },
+            },
+          },
+        },
+      },
+    ]);
+
+    jest
+      .spyOn(
+        teacherDepartmentPositionService,
+        'findDepartmentHeadByCenterDepartmentId',
+      )
+      .mockResolvedValue(null);
+
+    const result = await service.findAllByAuthorityAndPeriodId(
+      'cd-1',
+      'period-1',
+    );
+
+    expect(result[0].centerDepartment.coordinator.name).toBe('N/A');
   });
 });

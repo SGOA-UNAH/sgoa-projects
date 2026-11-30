@@ -511,6 +511,11 @@ export class CourseClassroomsService {
         'No se encontraron asignaturas para el periodo seleccionado.',
       );
 
+    const coordinator =
+      await this.teacherDepartmentPositionService.findDepartmentHeadByCenterDepartmentId(
+        centerDepartmentId,
+      );
+
     const mapped: (TCourseClassroom & {
       teacher: { id: string; userId: string; name: string; code: string };
       centerDepartment: TCenterDepartment & {
@@ -529,7 +534,7 @@ export class CourseClassroomsService {
       centerDepartment: {
         ...teachingSession.assignmentReport.centerDepartment,
         coordinator: {
-          name: 'N/A',
+          name: coordinator?.teacher.user.name ?? 'N/A',
         },
       },
     }));

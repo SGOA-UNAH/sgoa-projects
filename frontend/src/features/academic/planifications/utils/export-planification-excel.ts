@@ -28,11 +28,17 @@ export async function exportPlanificationExcel(
 	pac: number,
 	year: number,
 	responsible: string,
-	departmentName: string
+	departmentName: string,
+	generatedBy: string
 ) {
 	const ExcelJS = await import('exceljs');
 	const workbook = new ExcelJS.Workbook();
 	const sheet = workbook.addWorksheet('Planificación Académica');
+	const generatedAt = new Date().toLocaleDateString('es-HN', {
+		day: '2-digit',
+		month: '2-digit',
+		year: 'numeric',
+	});
 
 	const totalColumns = 15;
 	const headers = [
@@ -75,7 +81,11 @@ export async function exportPlanificationExcel(
 	sheet.getCell(4, 1).value = `Responsable: ${responsible}`;
 	sheet.getCell(4, 1).font = { size: 10 };
 
-	const headerRow = sheet.getRow(5);
+	sheet.mergeCells(5, 1, 5, totalColumns);
+	sheet.getCell(5, 1).value = `Documento generado por: ${generatedBy || 'N/D'} — ${generatedAt}`;
+	sheet.getCell(5, 1).font = { size: 10, italic: true };
+
+	const headerRow = sheet.getRow(6);
 	headerRow.values = headers;
 	headerRow.height = 18;
 

@@ -442,6 +442,24 @@ export class TeacherDepartmentPositionService {
     return teacherDeptPos;
   }
 
+  async findDepartmentHeadByCenterDepartmentId(
+    centerDepartmentId: string,
+  ): Promise<TTeacherInclude | null> {
+    const coordinatorPosition = await this.positionsService.findOneByName(
+      EPosition.DEPARTMENT_HEAD,
+    );
+
+    return this.prisma.teacherDepartmentPosition.findFirst({
+      where: {
+        centerDepartmentId,
+        positionId: coordinatorPosition.id,
+        endDate: null, // activo
+      },
+      select: this.selectOptionsTDP,
+      relationLoadStrategy: 'join',
+    });
+  }
+
   async findOneByTeacherCodeAndCenterDepartmentId(
     teacherCode: string,
     centerDepartmentId: string,

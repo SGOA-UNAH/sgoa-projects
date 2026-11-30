@@ -7,6 +7,7 @@ export async function exportPlanification(
 	year: number,
 	responsible: string,
 	departmentName: string,
+	generatedBy: string,
 	fontFamily?: EPdfFont
 ) {
 	const selectedFont = fontFamily ?? getPdfFontPreference();
@@ -22,6 +23,11 @@ export async function exportPlanification(
 
 	const marginLeft = 40;
 	const headerY = 60;
+	const generatedAt = new Date().toLocaleDateString('es-HN', {
+		day: '2-digit',
+		month: '2-digit',
+		year: 'numeric',
+	});
 
 	doc.setFontSize(16);
 	doc.text('UNAH Campus Copán', doc.internal.pageSize.getWidth() / 2, 40, {
@@ -36,6 +42,14 @@ export async function exportPlanification(
 	);
 	doc.text(`Carrera o Área: ${departmentName}`, marginLeft, headerY + 20);
 	doc.text(`Responsable: ${responsible}`, marginLeft, headerY + 35);
+
+	doc.setFontSize(9);
+	doc.text(
+		`Documento generado por: ${generatedBy || 'N/D'} — ${generatedAt}`,
+		marginLeft,
+		headerY + 50
+	);
+	doc.setFontSize(12);
 
 	const head = [
 		[
@@ -75,11 +89,13 @@ export async function exportPlanification(
 		info.observation ?? '',
 	]);
 
-	let tableFinalY = headerY + 55;
+	const tableStartY = headerY + 70;
+
+	let tableFinalY = tableStartY;
 	autoTable(doc, {
 		head,
 		body,
-		startY: 120,
+		startY: tableStartY,
 		styles: { fontSize: 8, cellPadding: 4 },
 		headStyles: { fillColor: [20, 76, 116] },
 		didDrawPage: tableData => {
