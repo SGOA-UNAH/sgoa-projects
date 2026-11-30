@@ -297,7 +297,7 @@ export const Login = () => {
 							</Button>
 						</form>
 						<p className="mt-8 text-center text-xs text-muted-foreground">
-							© 2025 Centro Universitario Regional de Occidente
+							© 2025 Carrera de Ingeniería en Sistemas
 						</p>
 					</div>
 				</div>
