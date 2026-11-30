@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import Select, { FormatOptionLabelMeta, SingleValue } from 'react-select';
-import { useDebounce } from '@shared/hooks';
 import { IOptions } from '@shared/interfaces';
 import { IoSearch } from 'react-icons/io5';
 
@@ -38,6 +37,48 @@ const promiseOptions = <T,>(
 	);
 };
 
+const normalize = (value: string) =>
+	value
+		.normalize('NFD')
+		.replace(/[\u0300-\u036f]/g, '')
+		.toLowerCase();
+
+const searchTextCache = new WeakMap<object, string>();
+
+const collectText = (value: unknown, acc: string[]) => {
+	if (value === null || value === undefined) return;
+
+	if (typeof value === 'string' || typeof value === 'number') {
+		acc.push(String(value));
+		return;
+	}
+
+	if (Array.isArray(value)) {
+		value.forEach(item => collectText(item, acc));
+		return;
+	}
+
+	if (typeof value === 'object') {
+		Object.values(value as Record<string, unknown>).forEach(item =>
+			collectText(item, acc)
+		);
+	}
+};
+
+/** Texto plano del registro para poder buscar por cualquier campo (código, nombre, etc.). */
+const getItemSearchText = <T,>(item: T): string => {
+	if (!item || typeof item !== 'object') return '';
+
+	const cached = searchTextCache.get(item as object);
+	if (cached !== undefined) return cached;
+
+	const acc: string[] = [];
+	collectText(item, acc);
+	const text = normalize(acc.join(' '));
+	searchTextCache.set(item as object, text);
+	return text;
+};
+
 export const SearchAsyncSelect = <T,>({
 	hook,
 	handleChange,
@@ -46,15 +87,15 @@ export const SearchAsyncSelect = <T,>({
 	formatOptionLabel,
 	defaultOption = null,
 }: IProps<T>) => {
-	const [searchTerm, setSearchTerm] = useState('');
-	const { debouncedValue: debValue } = useDebounce(searchTerm, 1500);
+	// Se precargan todas las opciones una sola vez y el filtrado es local,
+	// así el listado aparece completo al abrir y la búsqueda responde al instante.
+	const { data, isLoading } = hook('');
 
-	const { data, isLoading } = hook(debValue);
-
-	const fetchedOptions =
-		debValue!.length < 2
-			? []
-			: promiseOptions(data?.data, getOptionValue, getOptionLabel);
+	const fetchedOptions = promiseOptions(
+		data?.data,
+		getOptionValue,
+		getOptionLabel
+	);
 
 	const defaultSelectOption = defaultOption
 		? { ...defaultOption, data: defaultOption.data as T }
@@ -87,9 +128,17 @@ export const SearchAsyncSelect = <T,>({
 		setSelected(e);
 	};
 
-	const handleInputChange = (inputValue: string) => {
-		setSearchTerm(inputValue);
-		return inputValue;
+	const filterOption = (
+		option: { label: string; data: unknown },
+		inputValue: string
+	) => {
+		const needle = normalize(inputValue.trim());
+		if (!needle) return true;
+
+		const haystack = `${normalize(option.label)} ${getItemSearchText(
+			option.data as T
+		)}`;
+		return haystack.includes(needle);
 	};
 
 	return (
@@ -111,17 +160,12 @@ export const SearchAsyncSelect = <T,>({
 			isLoading={isLoading}
 			options={options}
 			value={selected}
-			inputValue={searchTerm}
-			onInputChange={handleInputChange}
 			formatOptionLabel={formatOptionLabel}
 			onChange={handleSelect}
 			loadingMessage={() => 'Cargando...'}
-			noOptionsMessage={() =>
-				// 'Ingrese al menos 2 caracteres para la búsqueda...'
-				'No se obtuvieron resultados.'
-			}
+			noOptionsMessage={() => 'No se obtuvieron resultados.'}
 			placeholder="Buscar..."
-			filterOption={() => true}
+			filterOption={filterOption}
 		/>
 	);
 };

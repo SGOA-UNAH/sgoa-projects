@@ -23,15 +23,20 @@ export const useGetClassroomsBySearchTerm = (
 	searchTerm: string,
 	page: number = 1,
 	size: number = 50
-) =>
-	useQuery({
+) => {
+	const effectiveSize = searchTerm ? size : 1000;
+	return useQuery({
 		queryKey: classroomsKeys.search(searchTerm, page),
 		queryFn: () =>
-			classroomsApi.getClassroomsBySearchTerm(searchTerm, page, size),
-		enabled: searchTerm.length >= 2,
+			classroomsApi.getClassroomsBySearchTerm(
+				searchTerm,
+				page,
+				effectiveSize
+			),
 		staleTime: STALE_TIME.SHORT,
 		select: res => res.data,
 	});
+};
 
 export const useGetClassroomById = (id: string) =>
 	useQuery({

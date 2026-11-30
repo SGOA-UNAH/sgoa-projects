@@ -220,7 +220,8 @@ export const useGetCoursesCenterDepartmentBySearchTerm = (
 	centerDepartmentId: string,
 	searchTerm: string
 ) => {
-	const { page, size } = usePaginationParams();
+	const page = 1;
+	const size = searchTerm ? 50 : 1000;
 	return useQuery({
 		queryKey: academicAssignmentCoordinatorKeys.searchCenterDepartment(
 			centerDepartmentId,
@@ -234,7 +235,7 @@ export const useGetCoursesCenterDepartmentBySearchTerm = (
 				page,
 				size
 			),
-		enabled: searchTerm.length >= 2,
+		enabled: Boolean(centerDepartmentId),
 		staleTime: STALE_TIME.SHORT,
 		select: res => res.data,
 	});

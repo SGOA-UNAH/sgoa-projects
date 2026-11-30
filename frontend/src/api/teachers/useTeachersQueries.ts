@@ -41,13 +41,16 @@ export const useGetTeacher = (id: string) =>
 		select: res => res.data,
 	});
 
+const SEARCH_PAGE = 1;
+const SEARCH_SIZE = 50;
+const ALL_OPTIONS_SIZE = 1000;
+
 export const useGetTeachersBySearchTerm = (searchTerm: string) => {
-	const { page, size } = usePaginationParams();
+	const size = searchTerm ? SEARCH_SIZE : ALL_OPTIONS_SIZE;
 	return useQuery({
-		queryKey: usersKeys.search(searchTerm, page),
+		queryKey: usersKeys.search(searchTerm, SEARCH_PAGE),
 		queryFn: () =>
-			teachersApi.getTeachersBySearchTerm(searchTerm, page, size),
-		enabled: searchTerm.length >= 2,
+			teachersApi.getTeachersBySearchTerm(searchTerm, SEARCH_PAGE, size),
 		staleTime: STALE_TIME.SHORT,
 		select: res => res.data,
 	});
@@ -60,10 +63,11 @@ export const useGetTeachersForAutocomplete = (searchTerm: string) =>
 	useQuery({
 		queryKey: teachersKeys.autocomplete(searchTerm),
 		queryFn: () =>
-			teachersApi.getAllTeachers(AUTOCOMPLETE_PAGE, AUTOCOMPLETE_SIZE, {
-				searchTerm,
-			}),
-		enabled: searchTerm.length >= 2,
+			teachersApi.getAllTeachers(
+				AUTOCOMPLETE_PAGE,
+				searchTerm ? AUTOCOMPLETE_SIZE : ALL_OPTIONS_SIZE,
+				{ searchTerm }
+			),
 		staleTime: STALE_TIME.SHORT,
 		select: res => res.data,
 	});
