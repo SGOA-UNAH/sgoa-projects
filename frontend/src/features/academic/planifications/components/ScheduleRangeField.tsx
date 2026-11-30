@@ -24,14 +24,14 @@ export const ScheduleRangeField = ({
 		? [...new Set([...TIME_OPTIONS, endTime])].sort()
 		: TIME_OPTIONS;
 	const selectClassName =
-		'cursor-pointer w-full rounded border border-input bg-background px-2 py-1.5 text-foreground outline-none transition hover:border-border-strong focus:ring-2 focus:ring-ring/20';
+		'cursor-pointer w-full rounded border border-input bg-white px-2 py-1.5 text-foreground outline-none transition hover:border-gray-400 focus:ring-2 focus:ring-ring/20';
 
 	return (
 		<div className="grid grid-cols-2 gap-2">
 			<div>
 				<label
 					htmlFor={startId}
-					className="mb-1 block text-xs text-muted-foreground"
+					className="block mb-2 font-bold"
 				>
 					Inicio
 				</label>
@@ -57,7 +57,7 @@ export const ScheduleRangeField = ({
 			<div>
 				<label
 					htmlFor={endId}
-					className="mb-1 block text-xs text-muted-foreground"
+					className="block mb-2 font-bold"
 				>
 					Fin
 				</label>

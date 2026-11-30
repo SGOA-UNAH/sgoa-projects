@@ -255,59 +255,6 @@ export const EditCourseClassroomForm = ({
 				</div>
 
 				<div>
-					<label className="block mb-2 font-bold">Sección</label>
-					<ScheduleRangeField
-						value={formik.values.section}
-						onChange={value =>
-							formik.setFieldValue('section', value)
-						}
-						onBlur={() => formik.setFieldTouched('section', true)}
-					/>
-					{formik.touched.section && formik.errors.section && (
-						<Error error={formik.errors.section} />
-					)}
-				</div>
-
-				<div>
-					<label className="block mb-2 font-bold">Días</label>
-					<select
-						name="days"
-						value={formik.values.days}
-						onChange={handleChange}
-						onBlur={formik.handleBlur}
-						className="cursor-pointer w-full bg-white border hover:border-gray-400 transition outline-none rounded px-2 py-1.5"
-					>
-						<option value="" disabled>
-							Seleccione...
-						</option>
-						{DAY_OPTIONS.map(day => (
-							<option key={day} value={day}>
-								{day}
-							</option>
-						))}
-					</select>
-					{formik.touched.days && formik.errors.days && (
-						<Error error={formik.errors.days} />
-					)}
-				</div>
-
-				<div>
-					<label className="block mb-2 font-bold">No. Alumnos</label>
-					<input
-						name="studentCount"
-						type="number"
-						value={formik.values.studentCount ?? ''}
-						onChange={handleChange}
-						onBlur={formik.handleBlur}
-						className="cursor-text w-full bg-white border hover:border-gray-400 transition outline-none rounded px-2 py-1.5"
-					/>
-					{formik.touched.studentCount &&
-						formik.errors.studentCount && (
-							<Error error={formik.errors.studentCount} />
-						)}
-				</div>
-
-				<div>
 					<label className="block mb-2 font-bold">Aula</label>
 					<div className="flex items-center gap-2">
 						<div className="flex-1">
@@ -366,18 +313,76 @@ export const EditCourseClassroomForm = ({
 						)}
 				</div>
 
-				<div className="flex items-center gap-2">
+				<div>
+					<ScheduleRangeField
+						value={formik.values.section}
+						onChange={value =>
+							formik.setFieldValue('section', value)
+						}
+						onBlur={() => formik.setFieldTouched('section', true)}
+					/>
+					{formik.touched.section && formik.errors.section && (
+						<Error error={formik.errors.section} />
+					)}
+				</div>
+
+				<div>
+					<label className="block mb-2 font-bold">No. Alumnos</label>
 					<input
-						type="checkbox"
-						name="nearGraduation"
-						checked={formik.values.nearGraduation}
+						name="studentCount"
+						type="number"
+						value={formik.values.studentCount ?? ''}
 						onChange={handleChange}
 						onBlur={formik.handleBlur}
-						className="cursor-pointer w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded"
+						placeholder="Ej. 25"
+						className="cursor-text w-full bg-white border hover:border-gray-400 transition outline-none rounded px-2 py-1.5"
 					/>
-					<span className="cursor-default font-bold">
-						Sección con estudiantes por egresar
-					</span>
+					{formik.touched.studentCount &&
+						formik.errors.studentCount && (
+							<Error error={formik.errors.studentCount} />
+						)}
+				</div>
+
+				<div>
+					<label className="block mb-2 font-bold">Días</label>
+					<select
+						name="days"
+						value={formik.values.days}
+						onChange={handleChange}
+						onBlur={formik.handleBlur}
+						className="cursor-pointer w-full bg-white border hover:border-gray-400 transition outline-none rounded px-2 py-1.5"
+					>
+						<option value="" disabled>
+							Seleccione...
+						</option>
+						{DAY_OPTIONS.map(day => (
+							<option key={day} value={day}>
+								{day}
+							</option>
+						))}
+					</select>
+					{formik.touched.days && formik.errors.days && (
+						<Error error={formik.errors.days} />
+					)}
+				</div>
+
+				<div>
+					<label className="block mb-2 font-bold">
+						Estudiantes por egresar
+					</label>
+					<div className="flex h-9 items-center gap-2">
+						<input
+							type="checkbox"
+							name="nearGraduation"
+							checked={formik.values.nearGraduation}
+							onChange={handleChange}
+							onBlur={formik.handleBlur}
+							className="cursor-pointer w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded"
+						/>
+						<span className="cursor-default text-sm md:text-base">
+							Sección con estudiantes que están por finalizar
+						</span>
+					</div>
 				</div>
 
 				<div className="md:col-span-2">
@@ -390,6 +395,7 @@ export const EditCourseClassroomForm = ({
 						onChange={handleChange}
 						onBlur={formik.handleBlur}
 						rows={3}
+						placeholder="Ingrese observaciones..."
 						className="cursor-text w-full bg-white border hover:border-gray-400 transition outline-none rounded px-2 py-1.5"
 					/>
 					{formik.touched.observation &&

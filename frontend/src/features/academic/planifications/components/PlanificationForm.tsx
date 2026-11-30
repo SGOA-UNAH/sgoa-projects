@@ -29,7 +29,7 @@ interface IPlanificationFormProps {
 }
 
 interface IFormFieldProps {
-	label: string;
+	label?: string;
 	children: ReactNode;
 	touched?: boolean;
 	error?: string;
@@ -51,7 +51,7 @@ const FormField = ({
 	className,
 }: IFormFieldProps) => (
 	<div className={className}>
-		<label className="block mb-2 font-bold">{label}</label>
+		{label ? <label className="block mb-2 font-bold">{label}</label> : null}
 		{children}
 		{touched && error ? (
 			<Error error={error} breakLine={breakErrorLine} />
@@ -104,7 +104,9 @@ export const PlanificationForm = ({
 		50
 	);
 
-	const initialTeacher = teacherInitQuery.data?.data[0];
+	const initialTeacher = initialData
+		? teacherInitQuery.data?.data[0]
+		: undefined;
 	const teacherDefaultOption = initialTeacher
 		? {
 				value: initialTeacher.id,
@@ -128,7 +130,9 @@ export const PlanificationForm = ({
 				}
 			: null);
 
-	const initialCourse = courseInitQuery.data?.data[0];
+	const initialCourse = initialData
+		? courseInitQuery.data?.data[0]
+		: undefined;
 	const courseDefaultOption = initialCourse
 		? {
 				value: initialCourse.id,
@@ -156,10 +160,11 @@ export const PlanificationForm = ({
 				}
 			: null);
 
-	const initialClassroom =
-		classroomInitQuery.data?.data.find(
-			classroom => classroom.name === initialData?.classroomName
-		) ?? classroomInitQuery.data?.data[0];
+	const initialClassroom = initialData
+		? (classroomInitQuery.data?.data.find(
+				classroom => classroom.name === initialData.classroomName
+			) ?? classroomInitQuery.data?.data[0])
+		: undefined;
 	const classroomDefaultOption = initialClassroom
 		? {
 				value: initialClassroom.id,
@@ -322,32 +327,62 @@ export const PlanificationForm = ({
 				</FormField>
 
 				<FormField
-					label="Estudiantes por egresar"
-					touched={formik.touched.nearGraduation}
-					error={formik.errors.nearGraduation}
+					label="Aula"
+					touched={formik.touched.classroomName}
+					error={formik.errors.classroomName}
+					breakErrorLine={false}
 				>
 					<div className="flex items-center gap-2">
-						<input
-							type="checkbox"
-							name="nearGraduation"
-							checked={formik.values.nearGraduation}
-							onChange={event =>
-								formik.setFieldValue(
-									'nearGraduation',
-									event.target.checked
-								)
-							}
-							onBlur={formik.handleBlur}
-							className="cursor-pointer w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded"
-						/>
-						<span className="cursor-default">
-							Sección con Estudiantes por egresar
-						</span>
+						<div className="flex-1">
+							<SearchAsyncSelect<TClassroomSearch>
+								hook={useClassroomsSearch}
+								handleChange={handleClassroomInfo}
+								getOptionValue={classroom => classroom.id}
+								getOptionLabel={classroom => classroom.name}
+								formatOptionLabel={(option, { context }) =>
+									customOptionsReactSelect(
+										option.label,
+										option.data.building.name,
+										context
+									)
+								}
+								defaultOption={finalClassroomDefaultOption}
+							/>
+						</div>
+						<button
+							type="button"
+							onClick={openClassroomAvailability}
+							disabled={!availableClassroomId}
+							className="size-10 inline-flex items-center justify-center p-1.5 text-yellow-700 bg-yellow-50 border border-yellow-200 hover:bg-yellow-100 rounded-sm transition-all duration-200 cursor-pointer shadow-sm hover:shadow disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+							title="Ver disponibilidad"
+						>
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								className="size-4"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="2"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+							>
+								<rect
+									x="3"
+									y="4"
+									width="18"
+									height="18"
+									rx="2"
+									ry="2"
+								/>
+								<line x1="16" y1="2" x2="16" y2="6" />
+								<line x1="8" y1="2" x2="8" y2="6" />
+								<line x1="3" y1="10" x2="21" y2="10" />
+							</svg>
+						</button>
 					</div>
 				</FormField>
 
 				<FormField
-					label="Sección"
 					touched={formik.touched.section}
 					error={formik.errors.section}
 				>
@@ -417,63 +452,33 @@ export const PlanificationForm = ({
 							)
 						}
 						onBlur={formik.handleBlur}
+						placeholder="Ej. 25"
 						className={`cursor-text ${inputClassName}`}
 					/>
 				</FormField>
 
 				<FormField
-					label="Aula"
-					touched={formik.touched.classroomName}
-					error={formik.errors.classroomName}
-					breakErrorLine={false}
+					label="Estudiantes por egresar"
+					touched={formik.touched.nearGraduation}
+					error={formik.errors.nearGraduation}
 				>
-					<div className="flex items-center gap-2">
-						<div className="flex-1">
-							<SearchAsyncSelect<TClassroomSearch>
-								hook={useClassroomsSearch}
-								handleChange={handleClassroomInfo}
-								getOptionValue={classroom => classroom.id}
-								getOptionLabel={classroom => classroom.name}
-								formatOptionLabel={(option, { context }) =>
-									customOptionsReactSelect(
-										option.label,
-										option.data.building.name,
-										context
-									)
-								}
-								defaultOption={finalClassroomDefaultOption}
-							/>
-						</div>
-						<button
-							type="button"
-							onClick={openClassroomAvailability}
-							disabled={!availableClassroomId}
-							className="size-10 inline-flex items-center justify-center p-1.5 text-yellow-700 bg-yellow-50 border border-yellow-200 hover:bg-yellow-100 rounded-sm transition-all duration-200 cursor-pointer shadow-sm hover:shadow disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
-							title="Ver disponibilidad"
-						>
-							<svg
-								xmlns="http://www.w3.org/2000/svg"
-								className="size-4"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="2"
-								strokeLinecap="round"
-								strokeLinejoin="round"
-							>
-								<rect
-									x="3"
-									y="4"
-									width="18"
-									height="18"
-									rx="2"
-									ry="2"
-								/>
-								<line x1="16" y1="2" x2="16" y2="6" />
-								<line x1="8" y1="2" x2="8" y2="6" />
-								<line x1="3" y1="10" x2="21" y2="10" />
-							</svg>
-						</button>
+					<div className="flex h-9 items-center gap-2">
+						<input
+							type="checkbox"
+							name="nearGraduation"
+							checked={formik.values.nearGraduation}
+							onChange={event =>
+								formik.setFieldValue(
+									'nearGraduation',
+									event.target.checked
+								)
+							}
+							onBlur={formik.handleBlur}
+							className="cursor-pointer w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded"
+						/>
+						<span className="cursor-default text-sm md:text-base">
+							Sección con estudiantes que están por finalizar
+						</span>
 					</div>
 				</FormField>
 
@@ -531,6 +536,7 @@ export const PlanificationForm = ({
 						onChange={formik.handleChange}
 						onBlur={formik.handleBlur}
 						rows={3}
+						placeholder="Ingrese observaciones..."
 						className="cursor-text w-full bg-white border hover:border-gray-400 transition outline-none rounded px-2 py-1.5 resize-none"
 					/>
 				</FormField>
