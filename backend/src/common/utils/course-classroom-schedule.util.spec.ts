@@ -5,6 +5,7 @@ import {
   normalizeCourseClassroomDays,
   normalizeCourseClassroomSection,
   parseCourseClassroomSection,
+  resolveCourseClassroomSection,
 } from './course-classroom-schedule.util';
 
 describe('course classroom schedule utilities', () => {
@@ -56,6 +57,8 @@ describe('course classroom schedule utilities', () => {
     ['4:00 PM', '16:00', '17:00', 16 * 60, 17 * 60],
     ['10:00', '10:00', '11:00', 600, 660],
     ['8:05 AM', '08:05', '09:05', 485, 545],
+    ['15:00:00', '15:00', '16:00', 900, 960],
+    ['5:00:00 PM', '17:00', '18:00', 17 * 60, 18 * 60],
   ])(
     'infers a one-hour range for legacy section %s',
     (section, startTime, endTime, startMinutes, endMinutes) => {
@@ -76,5 +79,22 @@ describe('course classroom schedule utilities', () => {
       endMinutes: 555,
     });
     expect(inferCourseClassroomSection('SEC-01')).toBeNull();
+    expect(inferCourseClassroomSection('23:30')).toBeNull();
   });
+
+  it.each([
+    ['10:00', '10:00 - 11:00'],
+    ['15:00:00', '15:00 - 16:00'],
+    ['8:05 AM - 1:30 pm', '08:05 - 13:30'],
+    ['07:30 - 09:15', '07:30 - 09:15'],
+  ])('resolves section %s to %s', (section, expected) => {
+    expect(resolveCourseClassroomSection(section)).toBe(expected);
+  });
+
+  it.each(['SEC-01', '10:00 - 09:00', '23:30', ''])(
+    'cannot resolve invalid section %s',
+    (section) => {
+      expect(resolveCourseClassroomSection(section)).toBeNull();
+    },
+  );
 });

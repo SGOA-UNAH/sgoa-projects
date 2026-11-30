@@ -24,6 +24,7 @@ import {
   normalizeText,
   paginate,
   paginateOutput,
+  resolveCourseClassroomSection,
 } from 'src/common/utils';
 import { IPaginateOutput } from 'src/common/interfaces';
 import { QueryPaginationDto } from 'src/common/dto';
@@ -962,7 +963,7 @@ export class AcademicAssignmentReportsService {
     >();
 
     for (const cc of existingCourseClassrooms) {
-      const key = `${cc.section}|${normalizeText(cc.classroom.name)}`;
+      const key = `${resolveCourseClassroomSection(cc.section) ?? cc.section}|${normalizeText(cc.classroom.name)}`;
       const daysSet = new Set(cc.days.match(/.{1,2}/g) || []);
 
       if (!classroomNotAvailableMap.has(key)) {
@@ -984,7 +985,8 @@ export class AcademicAssignmentReportsService {
 
     const currentCourseClassroomSetMap = allData.reduce(
       (acc, cc, index) => {
-        const key = `${cc.teacherCode}|${cc.courseCode}|${cc.section}|${cc.days}`;
+        const section = resolveCourseClassroomSection(cc.section) ?? cc.section;
+        const key = `${cc.teacherCode}|${cc.courseCode}|${section}|${cc.days}`;
 
         if (!acc.set.has(key)) {
           acc.set.add(key);
@@ -1033,6 +1035,19 @@ export class AcademicAssignmentReportsService {
       item.departmentName = coordinator.centerDepartment.department.name;
       item.courseCode = normalizeText(item.courseCode.replace(/-/g, ''));
       item.nearGraduation = item.nearGraduation ?? false;
+
+      const resolvedSection = resolveCourseClassroomSection(item.section);
+
+      if (!resolvedSection) {
+        errors.push(
+          `El valor de 'section' (${item.section}) no es válido. Debe indicar la hora de inicio (por ejemplo 10:00) o un rango (por ejemplo 10:00 - 11:00).`,
+        );
+      } else {
+        // Si solo venía la hora de inicio, aquí se completa con una hora de
+        // duración (p. ej. 10:00 -> 10:00 - 11:00). Los rangos explícitos se
+        // respetan y se normalizan a 24 horas.
+        item.section = resolvedSection;
+      }
 
       const dayError = this.validateDays(item.days);
 
@@ -1115,7 +1130,7 @@ export class AcademicAssignmentReportsService {
         classroom &&
         hasOverlap &&
         normalizeText(classroom.roomType.description) !==
-        normalizeText(EClassModality.VIRTUAL_SPACE)
+          normalizeText(EClassModality.VIRTUAL_SPACE)
       ) {
         const occupiedInfo = occupiedSchedules?.find((o) =>
           [...itemDaysSet].some((day) => o.daysSet.has(day)),
@@ -1624,7 +1639,10 @@ export class AcademicAssignmentReportsService {
     );
 
     for (const cc of existingCourseClassrooms) {
-      if (cc.days.match(regex) && cc.section === section)
+      const existingSection =
+        resolveCourseClassroomSection(cc.section) ?? cc.section;
+
+      if (cc.days.match(regex) && existingSection === section)
         return [
           null,
           `El docente <${teacherCode} - ${teacherName}> tiene un traslape de horario con una clase existente <${cc.course.code}> en el periodo académico ${academicPeriodTitle}>, por favor revise de nuevo.`,

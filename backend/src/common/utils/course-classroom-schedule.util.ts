@@ -20,7 +20,9 @@ export type CourseClassroomSection = {
 
 function parseTime(value: string): { time: string; minutes: number } | null {
   const normalized = value.trim();
-  const time24 = normalized.match(/^([01]?\d|2[0-3]):([0-5]\d)$/);
+  // Se aceptan segundos (p. ej. 15:00:00) porque Excel suele incluirlos;
+  // se ignoran al normalizar el horario.
+  const time24 = normalized.match(/^([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?$/);
 
   if (time24) {
     const hours = Number(time24[1]);
@@ -31,7 +33,9 @@ function parseTime(value: string): { time: string; minutes: number } | null {
     };
   }
 
-  const time12 = normalized.match(/^(0?[1-9]|1[0-2]):([0-5]\d)\s*([AP]M)$/i);
+  const time12 = normalized.match(
+    /^(0?[1-9]|1[0-2]):([0-5]\d)(?::[0-5]\d)?\s*([AP]M)$/i,
+  );
   if (!time12) return null;
 
   const period = time12[3].toUpperCase();
@@ -127,12 +131,28 @@ export function inferCourseClassroomSection(
   if (!start) return null;
 
   const endMinutes = start.minutes + 60;
+
+  // El modelo solo maneja horarios dentro del mismo día; un rango que
+  // terminaría después de las 23:59 no se puede representar.
+  if (endMinutes >= 24 * 60) return null;
+
   return {
     startTime: start.time,
     endTime: formatMinutes(endMinutes),
     startMinutes: start.minutes,
     endMinutes,
   };
+}
+
+/**
+ * Devuelve la sección en formato canónico `HH:MM - HH:MM`. Si solo se indicó
+ * la hora de inicio, infiere una duración de una hora; si ya era un rango
+ * válido, lo respeta. Devuelve `null` cuando el valor no es interpretable.
+ */
+export function resolveCourseClassroomSection(value: string): string | null {
+  const section = inferCourseClassroomSection(value);
+
+  return section ? `${section.startTime} - ${section.endTime}` : null;
 }
 
 export function normalizeCourseClassroomSection(value: string): string {
@@ -156,9 +176,9 @@ export function courseClassroomSectionsOverlap(
 
   return Boolean(
     firstSection &&
-    secondSection &&
-    firstSection.startMinutes < secondSection.endMinutes &&
-    secondSection.startMinutes < firstSection.endMinutes,
+      secondSection &&
+      firstSection.startMinutes < secondSection.endMinutes &&
+      secondSection.startMinutes < firstSection.endMinutes,
   );
 }
 
