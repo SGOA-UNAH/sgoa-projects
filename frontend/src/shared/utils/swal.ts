@@ -14,7 +14,7 @@ const getSwal = async () => {
 export const genericAlert = async (
 	title: string,
 	icon: ESwalIcons = ESwalIcons.SUCCESS,
-	timer: number = 3000
+	timer: number = 5000
 ) => {
 	const Swal = await getSwal();
 	return Swal.fire({
@@ -22,11 +22,25 @@ export const genericAlert = async (
 		icon,
 		html: title,
 		showConfirmButton: false,
-		timer,
+		showCloseButton: true,
+		closeButtonAriaLabel: 'Cerrar notificación',
+		timer: Math.max(timer, 5000),
+		timerProgressBar: true,
 		toast: true,
-		background: '#f4d434',
-		color: '#144c74',
-		iconColor: '#144c74',
+		background:
+			'linear-gradient(135deg, #fde047 0%, #f4d434 55%, #facc15 100%)',
+		color: '#123a5a',
+		iconColor: '#123a5a',
+		customClass: {
+			popup: 'sgoa-toast',
+			title: 'sgoa-toast-title',
+			htmlContainer: 'sgoa-toast-text',
+			icon: 'sgoa-toast-icon',
+			closeButton: 'sgoa-toast-close',
+			timerProgressBar: 'sgoa-toast-progress',
+		},
+		showClass: { popup: 'sgoa-toast-in' },
+		hideClass: { popup: 'sgoa-toast-out' },
 	});
 };
 
