@@ -43,6 +43,10 @@ const errorHandler = (
 		if (mutation) refreshTokenAndRetry(undefined, mutation, variables);
 		else refreshTokenAndRetry(query);
 	} else {
+		// Los listados vacíos no son errores reales: la tabla ya muestra su
+		// propio estado vacío. Evitamos el toast redundante en queries.
+		if (query && isEmptyListError(status, data?.message)) return;
+
 		const [message, timer] =
 			Array.isArray(data?.data) && data.data.length
 				? [data.data.map(el => `- ${el}`).join(`<br />`), 5000]
@@ -58,6 +62,12 @@ const errorHandler = (
 			timer
 		);
 	}
+};
+
+const isEmptyListError = (status: number, message?: string) => {
+	if (status !== 400 && status !== 404) return false;
+	if (!message || !/^no se encontraron\b/i.test(message)) return false;
+	return !/con el id\b/i.test(message);
 };
 
 export const queryErrorHandler = (
