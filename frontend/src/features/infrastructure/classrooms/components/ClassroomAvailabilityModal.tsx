@@ -56,19 +56,21 @@ const TIME_SLOTS = [
 	'20:00',
 ];
 
+function getSlotEnd(time: string) {
+	return `${String(Number(time.split(':')[0]) + 1).padStart(2, '0')}:00`;
+}
+
 function getSlotLabel(time: string) {
-	return `${time} - ${String(Number(time.split(':')[0]) + 1).padStart(2, '0')}:00`;
+	return `${time} - ${getSlotEnd(time)}`;
 }
 
 function convertTo24h(time: string): string {
-	const parts = time.split(' ');
-	if (parts.length === 1) return time;
-	const [timePart, modifier] = parts;
+	const [timePart, modifier] = time.trim().split(/\s+/);
 	const [hours, minutes] = timePart.split(':');
 	let h = Number(hours);
-	if (modifier.toUpperCase() === 'PM' && h !== 12) h += 12;
-	if (modifier.toUpperCase() === 'AM' && h === 12) h = 0;
-	return `${String(h).padStart(2, '0')}:${minutes}`;
+	if (modifier?.toUpperCase() === 'PM' && h !== 12) h += 12;
+	if (modifier?.toUpperCase() === 'AM' && h === 12) h = 0;
+	return `${String(h).padStart(2, '0')}:${(minutes ?? '00').slice(0, 2)}`;
 }
 
 function to12h(time: string): string {
@@ -153,6 +155,7 @@ export const ClassroomAvailabilityModal = ({
 				const normalized = daySchedule.occupied.map(o => ({
 					...o,
 					startTime: convertTo24h(o.startTime),
+					endTime: convertTo24h(o.endTime),
 				}));
 				map.set(day.key, normalized);
 			}
@@ -192,7 +195,13 @@ export const ClassroomAvailabilityModal = ({
 		dayKey: string,
 		time: string
 	): TOccupiedSlot | undefined {
-		return map.get(dayKey)?.find(o => o.startTime === time);
+		// Un slot está ocupado si su hora se solapa con el rango de la clase.
+		// Las clases pueden durar dos o más horas (p. ej. 17:00 - 19:00).
+		const slotEnd = getSlotEnd(time);
+
+		return map
+			.get(dayKey)
+			?.find(o => o.startTime < slotEnd && time < o.endTime);
 	}
 
 	function getOccupiedAtSlot(
@@ -508,18 +517,9 @@ export const ClassroomAvailabilityModal = ({
 																		)}{' '}
 																		-{' '}
 																		{to12h(
-																			String(
-																				Number(
-																					time.split(
-																						':'
-																					)[0]
-																				) +
-																					1
-																			).padStart(
-																				2,
-																				'0'
-																			) +
-																				':00'
+																			getSlotEnd(
+																				time
+																			)
 																		)}
 																		<div className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-gray-900" />
 																	</div>
