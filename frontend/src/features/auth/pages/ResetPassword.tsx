@@ -1,6 +1,13 @@
 import LogoUNAH from '/logo-unah-4.png';
 import { useFormik } from 'formik';
-import { ArrowLeft, EyeIcon, EyeOff, GraduationCap, Lock } from 'lucide-react';
+import {
+	ArrowLeft,
+	EyeIcon,
+	EyeOff,
+	GraduationCap,
+	Lock,
+	KeyRound,
+} from 'lucide-react';
 import { useEffect } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import { resetPasswordSchema } from '../schemas';
@@ -69,7 +76,8 @@ export const ResetPassword = () => {
 
 	return (
 		<div className="grid lg:grid-cols-2 h-screen">
-			<div className="relative flex items-center justify-center overflow-hidden bg-linear-to-br from-primary via-[#1a5c8a] to-[#0d3556] min-h-[40vh] lg:min-h-auto">
+			{/* Logo */}
+			<div className="relative flex items-center justify-center overflow-hidden bg-linear-to-br from-primary via-[#1a5c8a] to-[#0d3556] min-h-[8vh] lg:min-h-auto">
 				<div className="absolute inset-0 opacity-10">
 					<svg
 						className="w-full h-full"
@@ -94,25 +102,27 @@ export const ResetPassword = () => {
 					</svg>
 				</div>
 
-				<div className="relative z-10 flex flex-col items-center text-center p-6 md:p-8 animate-in slide-up">
-					<div className="mb-4 md:mb-6 p-3 md:p-4">
+				<div className="relative z-10 flex items-center gap-4 px-4 py-2 text-left sm:p-6 md:p-8 lg:flex-col lg:gap-0 lg:text-center animate-in slide-up">
+					<div className="shrink-0 lg:mb-6 lg:p-4">
 						<img
 							src={LogoUNAH}
 							alt="Logo UNAH"
-							className="w-20 h-auto md:w-35 object-contain"
+							className="w-16 h-auto object-contain sm:w-20 lg:w-35"
 						/>
 					</div>
 
-					<h1 className="text-3xl md:text-4xl lg:text-5xl font-display text-white mb-3 md:mb-4 tracking-tight">
-						SGOA UNAH
-					</h1>
+					<div className="min-w-0 flex-1 lg:flex-none">
+						<h1 className="text-3xl sm:text-4xl lg:text-5xl font-display text-white mb-1 md:mb-4 tracking-tight">
+							SGOA UNAH
+						</h1>
 
-					<p className="text-white/80 text-base md:text-lg lg:text-xl font-sans max-w-md leading-relaxed px-4">
-						Sistema de Gestión y <br />
-						Organización Académica
-					</p>
+						<p className="text-white/80 text-base sm:text-lg lg:text-xl font-sans max-w-md leading-relaxed lg:px-4">
+							Sistema de Gestión y <br />
+							Organización Académica
+						</p>
+					</div>
 
-					<div className="mt-6 md:mt-8 flex items-center gap-2 text-white/60 text-xs md:text-sm">
+					<div className="hidden lg:flex mt-6 md:mt-8 items-center gap-2 text-white/60 text-xs md:text-sm">
 						<GraduationCap className="w-4 h-4" />
 						<span className="hidden sm:inline">
 							Universidad Nacional Autónoma de Honduras
@@ -122,10 +132,11 @@ export const ResetPassword = () => {
 				</div>
 			</div>
 
-			<div className="bg-background flex flex-col items-center justify-center p-4 sm:p-6 md:p-8">
+			{/* Formulario */}
+			<div className="bg-background flex flex-col items-center justify-center p-4 pt-0 sm:p-6 md:p-8">
 				<div className="w-full max-w-md animate-in slide-up stagger-2">
-					<div className="p-6 sm:p-8">
-						<div className="my-8 text-center">
+					<div className="p-6 pt-0 sm:p-8">
+						<div className="mt-0 mb-8 text-center sm:my-8">
 							<h2 className="text-2xl sm:text-3xl font-display text-foreground mb-2">
 								Restablecer contraseña
 							</h2>
@@ -134,7 +145,7 @@ export const ResetPassword = () => {
 							</p>
 						</div>
 
-						<form onSubmit={handleSubmit} className="space-y-5">
+						<form onSubmit={handleSubmit} className="space-y-2">
 							<div className="space-y-1.5">
 								<label
 									htmlFor="password"
@@ -246,23 +257,27 @@ export const ResetPassword = () => {
 									)}
 							</div>
 
+							<div className="flex justify-center">
+								<Link
+									to="/auth/login"
+									className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors px-2 -mr-2 py-1"
+								>
+									<ArrowLeft className="size-4" />
+									Volver a iniciar sesión
+								</Link>
+							</div>
+
 							<Button
 								type="submit"
 								className="w-full h-11 mt-1 bg-primary hover:bg-primary-hover hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0 text-base"
 								variant="default"
 							>
+								<KeyRound className="size-4" />
 								Guardar cambios
 							</Button>
 						</form>
-
-						<p className="mt-6 text-center">
-							<Link
-								to="/auth/login"
-								className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors"
-							>
-								<ArrowLeft className="size-4" />
-								Volver a iniciar sesión
-							</Link>
+						<p className="mt-8 text-center text-xs text-muted-foreground">
+							© 2025 Carrera de Ingeniería en Sistemas
 						</p>
 					</div>
 				</div>
