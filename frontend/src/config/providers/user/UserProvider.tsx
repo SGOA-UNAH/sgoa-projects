@@ -3,7 +3,7 @@ import { UserContext } from './UserContext';
 import { useMemo } from 'react';
 import { useGetCurrentTeacher } from '@api/teachers';
 import { getHeadPositions } from '@shared/utils';
-import { AppShellSkeleton } from '@shared/components';
+import { Loading } from '@shared/components';
 
 // NOTE: Puede ser utilizado para otras cosas, edicion...
 export const UserProvider = ({ children }: IChildrenProps) => {
@@ -13,7 +13,7 @@ export const UserProvider = ({ children }: IChildrenProps) => {
 		return getHeadPositions(data?.positions);
 	}, [data?.positions]);
 
-	if (isLoading) return <AppShellSkeleton />;
+	if (isLoading) return <Loading />;
 
 	return (
 		<UserContext.Provider

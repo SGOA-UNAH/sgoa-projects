@@ -1,22 +1,69 @@
 import { GraduationCap } from 'lucide-react';
+import { useId } from 'react';
 import { createPortal } from 'react-dom';
 
 const portalRoot = document.getElementById('portal-root') ?? document.body;
 
 export const Loading = () => {
+	const gradientId = useId().replace(/:/g, '');
+
 	const loading = (
-		<div className="fixed inset-0 flex flex-col items-center justify-center bg-background/80 backdrop-blur-sm z-50">
-			<div className="relative">
-				<div className="w-16 h-16 rounded-2xl bg-linear-to-br from-primary to-primary-hover flex items-center justify-center shadow-lg shadow-primary/30 animate-pulse-glow">
-					<GraduationCap className="w-8 h-8 text-white" />
-				</div>
-				<div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-12 h-1 bg-linear-to-r from-transparent via-primary to-transparent rounded-full overflow-hidden">
-					<div className="w-full h-full bg-primary animate-shimmer" />
-				</div>
+		<div
+			className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background/80 backdrop-blur-md"
+			role="status"
+			aria-live="polite"
+			aria-label="Cargando"
+		>
+			<div className="sgoa-loader">
+				<span className="sgoa-loader-glow" />
+
+				<svg
+					className="sgoa-loader-ring"
+					viewBox="0 0 100 100"
+					aria-hidden="true"
+				>
+					<defs>
+						<linearGradient
+							id={gradientId}
+							x1="0%"
+							y1="0%"
+							x2="100%"
+							y2="100%"
+						>
+							<stop
+								offset="0%"
+								stopColor="var(--primary)"
+							/>
+							<stop
+								offset="55%"
+								stopColor="var(--primary-hover)"
+							/>
+							<stop offset="100%" stopColor="var(--accent)" />
+						</linearGradient>
+					</defs>
+
+					<circle
+						className="sgoa-loader-track"
+						cx="50"
+						cy="50"
+						r="42"
+					/>
+					<circle
+						className="sgoa-loader-arc"
+						cx="50"
+						cy="50"
+						r="42"
+						pathLength="100"
+						stroke={`url(#${gradientId})`}
+					/>
+				</svg>
+
+				<span className="sgoa-loader-core">
+					<GraduationCap className="sgoa-loader-cap" />
+				</span>
 			</div>
-			<p className="mt-8 text-sm text-muted-foreground font-medium animate-pulse">
-				Cargando...
-			</p>
+
+			<p className="sgoa-loader-caption">Cargando...</p>
 		</div>
 	);
 

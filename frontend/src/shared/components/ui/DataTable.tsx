@@ -169,15 +169,17 @@ export function DataTable<T>({
 											<dt className="text-xs text-muted-foreground shrink-0">
 												{col.mobileLabel || col.header}
 											</dt>
-											<dd className="min-w-0 text-right text-sm font-medium text-foreground [overflow-wrap:anywhere]">
-												{col.render
-													? col.render(row, index)
-													: String(
-															getNestedValue(
-																row,
-																col.key
-															) ?? '-'
-														)}
+											<dd className="flex min-w-0 justify-end text-sm font-medium text-foreground">
+												<div className="min-w-0 max-w-full truncate">
+													{col.render
+														? col.render(row, index)
+														: String(
+																getNestedValue(
+																	row,
+																	col.key
+																) ?? '-'
+															)}
+												</div>
 											</dd>
 										</div>
 									))}
