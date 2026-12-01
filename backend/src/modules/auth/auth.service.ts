@@ -203,7 +203,11 @@ export class AuthService {
       },
     });
 
-    await this.mailService.sendResetPassword(existsUser.email!, token);
+    await this.mailService.sendResetPassword(
+      existsUser.email!,
+      token,
+      existsUser.name,
+    );
 
     // Por si se revisan las peticiones, no averiguar cual existe y cual no.
     throw new HttpException(

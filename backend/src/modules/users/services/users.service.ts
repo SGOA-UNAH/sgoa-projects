@@ -20,7 +20,6 @@ import {
   paginateOutput,
 } from 'src/common/utils';
 import { MailService } from 'src/modules/mail/services/mail.service';
-import { TEMPLATE_TEMP_PASSWORD } from 'src/modules/mail/constants';
 import { TJwtPayload } from 'src/modules/auth/types';
 import { EPosition } from 'src/modules/teachers-config/enums';
 import { PositionsService } from 'src/modules/teachers-config/services/positions.service';
@@ -312,11 +311,11 @@ export class UsersService {
 
     if (isTempPass) {
       try {
-        await this.mailService.sendMail({
-          to: newUser.email!,
-          subject: 'Contraseña temporal.',
-          html: TEMPLATE_TEMP_PASSWORD(password),
-        });
+        await this.mailService.sendTemporaryPassword(
+          newUser.email!,
+          password,
+          newUser.name,
+        );
       } catch (error) {
         console.error('Error al enviar correo con contraseña temporal:', error);
       }
