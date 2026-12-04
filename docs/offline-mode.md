@@ -215,6 +215,8 @@ Archivo: `frontend/vite.config.ts`.
 
 Preparación: backend y `npm run dev` corriendo, IndexedDB vacío. **No usar el botón de refrescar del navegador** (en dev no hay service worker); navegar solo por la UI. No existen pruebas automatizadas del módulo monitor: la verificación es manual, vía DevTools (Network, Application → IndexedDB → `SGOALocalDB`) y el backend.
 
+> **Usuario monitor para pruebas:** el seed de Prisma solo crea un usuario `SUPER_ADMIN`. Para probar el modo offline necesitas un usuario con rol `MONITOR`, ya sea creándolo manualmente desde la gestión de usuarios o usando el seed institucional CUROC. Ver `docs/seeder/testing-users.md`.
+
 1. **Login online + llenado de caché**
    - Ingresar con un monitor → el checklist muestra las clases del día.
    - DevTools → Application → IndexedDB → `SGOALocalDB`: `credentials`, `monitorAssignments` y `academicPeriods` con la fila del email y `fetchedAt`.

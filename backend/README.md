@@ -193,11 +193,13 @@ pnpm prisma generate
 # Ejecutar migraciones
 pnpm prisma migrate dev
 
-# Poblar la base de datos con datos iniciales (roles, usuarios, categorías, etc.)
+# Poblar la base de datos con datos iniciales (roles, SUPER ADMIN, categorías, etc.)
 pnpm prisma db seed
 ```
 
-> El seed incluye: roles, usuarios, categorías de docentes, tipos de contrato, turnos, cargos, centros, facultades, departamentos, cursos, modalidades, edificios, salones, marcas, condiciones, equipos, tipos de actividades, y más.
+> El seed incluye: roles, un único usuario `SUPER_ADMIN` configurable, categorías de docentes, tipos de contrato, turnos, cargos, centros, facultades, departamentos, cursos, modalidades, edificios, salones, marcas, condiciones, equipos, tipos de actividades, y más.
+
+> **Usuario SUPER ADMIN del seed:** se configura con `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL` (opcional), `SEED_ADMIN_CODE` y `SEED_ADMIN_PASSWORD` en `backend/.env`. Ver `docs/seeder/testing-users.md`.
 
 > Para obtener el query con información adicional para el seed, contactar al coordinador de área o quien corresponda.
 

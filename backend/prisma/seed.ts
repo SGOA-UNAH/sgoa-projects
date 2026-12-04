@@ -25,7 +25,7 @@ import {
   rolePermissionsSeed,
   permissionsSeed,
   shiftsSeed,
-  usersSeed,
+  getSuperAdminSeed,
 } from './data';
 import {
   audioEquipmentsSeed,
@@ -225,37 +225,35 @@ async function main() {
 
   console.log({ permissions: allPermissions.length, rolePermissions });
 
-  // Users
-  let createdUser = 0;
-  for (const user of usersSeed(rolesData)) {
-    const passwordHash = await argon.hash(user.hash);
+  // Usuario SUPER ADMIN configurable desde variables de entorno.
+  const superAdmin = getSuperAdminSeed();
+  const passwordHash = await argon.hash(superAdmin.password);
 
-    await prisma.user.upsert({
-      where: {
-        email: user.email,
+  const adminUser = await prisma.user.upsert({
+    where: {
+      code: superAdmin.code,
+    },
+    update: {
+      name: superAdmin.name,
+      email: superAdmin.email,
+      hash: passwordHash,
+      userRoles: {
+        deleteMany: {},
+        create: [{ roleId: rolesData.SUPER_ADMIN }],
       },
-      update: {},
-      create: {
-        name: user.name,
-        email: user.email,
-        code: user.code,
-        hash: passwordHash,
-        userRoles: {
-          create: user.roleIds.map((id) => ({
-            role: {
-              connect: {
-                id,
-              },
-            },
-          })),
-        },
+    },
+    create: {
+      name: superAdmin.name,
+      email: superAdmin.email,
+      code: superAdmin.code,
+      hash: passwordHash,
+      userRoles: {
+        create: [{ roleId: rolesData.SUPER_ADMIN }],
       },
-    });
+    },
+  });
 
-    createdUser++;
-  }
-
-  console.log({ users: createdUser });
+  console.log({ users: 1, superAdmin: adminUser.email ?? adminUser.code });
 
   // Pregrados
   console.log({ undergradDegrees });
