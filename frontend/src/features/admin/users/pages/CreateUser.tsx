@@ -12,6 +12,7 @@ import { Button, Error, FormPageSkeleton } from '@shared/components';
 import { TAcademicCommonProps } from '@api/periods';
 import { SelectAccessRoles, SelectCenterDepartments } from '../components';
 import { FiSave } from 'react-icons/fi';
+import { Loader2 } from 'lucide-react';
 
 export const CreateUser = () => {
 	const ability = useAbility();
@@ -29,7 +30,7 @@ export const CreateUser = () => {
 		shifts,
 	].some(q => q.isLoading);
 
-	const { mutateAsync: addUserAsync } = useCreateUser();
+	const { mutateAsync: addUserAsync, isPending } = useCreateUser();
 	const navigate = useNavigate();
 
 	const canManageRoles = ability.can('manage', 'user-roles');
@@ -345,10 +346,20 @@ export const CreateUser = () => {
 						</Button>
 						<Button
 							type="submit"
+							disabled={isPending}
+							aria-busy={isPending}
 							className="bg-green-600 hover:bg-green-700 text-white flex items-center gap-2"
 						>
-							<FiSave className="size-4" />
-							<span>Guardar Usuario</span>
+							{isPending ? (
+								<Loader2 className="size-4 animate-spin" />
+							) : (
+								<FiSave className="size-4" />
+							)}
+							<span>
+								{isPending
+									? 'Creando usuario...'
+									: 'Guardar Usuario'}
+							</span>
 						</Button>
 					</div>
 				</form>

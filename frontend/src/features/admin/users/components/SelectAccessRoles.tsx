@@ -1,5 +1,4 @@
 import Select, { StylesConfig } from 'react-select';
-import { useState } from 'react';
 import { useAuth } from '@config/providers';
 import { ICreateUserProps } from '@api/users';
 import { useGetAllPositions } from '@api/positions';
@@ -89,9 +88,10 @@ export const SelectAccessRoles = ({
 	const positions = useGetAllPositions();
 	const centers = useGetAllCenters();
 	const roles = useGetAllRoles();
-	const [centerId, setCenterId] = useState<string>('');
-	const centerInfo = useGetCenterById(centerId);
-	const isLoading = [positions, centers, centerInfo].some(q => q.isLoading);
+	const centerInfo = useGetCenterById(values.centerId);
+	const isLoading = [positions, centers, roles].some(q => q.isLoading);
+	const hasCenter = Boolean(values.centerId);
+	const departmentDisabled = !hasCenter || centerInfo.isLoading;
 
 	const rolesAvailables = (roles.data ?? [])
 		.filter(role => !role.isSuperAdmin || authState.user?.isSuperAdmin)
@@ -109,19 +109,18 @@ export const SelectAccessRoles = ({
 					id="center"
 					name="centerId"
 					className="w-full bg-gray-100 shadow-md rounded-lg px-2 py-2 outline-none"
+					value={values.centerId || ''}
 					onChange={e => {
-						const centerId =
-							e.target.options[e.target.selectedIndex].id;
-						setCenterId(centerId);
-						setValues({
-							...values,
+						const centerId = e.target.value;
+						setValues(prev => ({
+							...prev,
 							centerId,
-						});
+							centerDepartmentId: '',
+						}));
 					}}
 					onBlur={handleBlur}
-					defaultValue={'select'}
 				>
-					<option value="select" disabled>
+					<option value="" disabled>
 						Seleccione
 					</option>
 					{centers.data &&
@@ -134,40 +133,47 @@ export const SelectAccessRoles = ({
 				)}
 			</div>
 
-			<div className={`mt-6 ${centerId === '' && 'pointer-events-none'}`}>
+			<div className="mt-6">
 				<label className="block mb-2 font-bold" htmlFor="department">
 					Departamento
 				</label>
 				<select
 					id="department"
-					name="center-departments"
-					className="w-full bg-gray-100 shadow-md rounded-lg px-2 py-2 outline-none"
+					name="centerDepartmentId"
+					className="w-full bg-gray-100 shadow-md rounded-lg px-2 py-2 outline-none disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500 disabled:shadow-none"
+					value={
+						departmentDisabled
+							? ''
+							: values.centerDepartmentId || ''
+					}
+					disabled={departmentDisabled}
+					aria-disabled={departmentDisabled}
 					onChange={e => {
-						const centerDepartmentId =
-							e.target.options[e.target.selectedIndex].id;
-						setValues({
-							...values,
+						const centerDepartmentId = e.target.value;
+						setValues(prev => ({
+							...prev,
 							centerDepartmentId,
-						});
+						}));
 					}}
 					onBlur={handleBlur}
-					defaultValue={'select'}
 				>
-					<option value="select" disabled>
-						Seleccione
+					<option value="" disabled>
+						{centerInfo.isLoading
+							? 'Cargando departamentos...'
+							: hasCenter
+								? 'Seleccione'
+								: 'Seleccione un centro primero'}
 					</option>
-					{centerInfo.data &&
-						centerInfo.data.departments.map(
-							({ name, centerDepartmentId }) => (
-								<option
-									key={centerDepartmentId}
-									id={centerDepartmentId}
-									value={name}
-								>
-									{name}
-								</option>
-							)
-						)}
+					{centerInfo.data?.departments.map(
+						({ name, centerDepartmentId }) => (
+							<option
+								key={centerDepartmentId}
+								value={centerDepartmentId}
+							>
+								{name}
+							</option>
+						)
+					)}
 				</select>
 				{touched.centerDepartmentId && errors.centerDepartmentId && (
 					<Error error={errors.centerDepartmentId} />
