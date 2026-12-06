@@ -64,13 +64,6 @@ export const buildingsSeed = [
     floors: '0',
     centerId: centersSeed.copan.id,
   },
-  {
-    id: '49902ab3-29c8-494d-a832-0b427ae14119',
-    name: 'Ninguna',
-    color: 'No definido',
-    floors: '0',
-    centerId: centersSeed.craedCopan.id,
-  },
 ];
 
 export const connectivitiesSeed = {

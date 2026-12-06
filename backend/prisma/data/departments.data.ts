@@ -209,9 +209,4 @@ export const centerDepartmentsSeed = [
     centerId: centersSeed.copan.id,
     departmentId: departmentsSeed.pecuaria.id,
   },
-  {
-    id: '59a25dbf-7b6d-47b7-ae1a-bfc811507529',
-    centerId: centersSeed.craedCopan.id,
-    departmentId: departmentsSeed.desarrollo.id,
-  },
 ];

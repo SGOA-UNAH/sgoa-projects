@@ -24,12 +24,18 @@ Al re-ejecutar el seed, el usuario se actualiza con los valores actuales de las 
 
 > Los usuarios de prueba anteriores (`admin@me.com`, `direccion@me.com`, `monitor@me.com`, etc.) ya no se crean. Si necesitas probar otros roles, créalos manualmente desde la gestión de usuarios con el SUPER ADMIN.
 
-## Seed CUROC
+## Seed CUROC (desarrollo)
 
-Estos usuarios solo están disponibles al ejecutar el script `sql` con los datos institucionales de UNAH Campus Copán (CUROC).
+Estos usuarios solo están disponibles al ejecutar `seed-curoc-dev.sql` con los datos institucionales de UNAH Campus Copán (CUROC). Este archivo es **solo para desarrollo y pruebas**.
 
 | Correo | Contraseña | Rol |
 | --- | --- | --- |
-| `reyna.vega@unah.edu.hn` | `Temporal.12345` | `DIRECCION` |
-| `psauceda@unah.edu.hn` | `Temporal.12345` | `COORDINADOR_AREA` & `DOCENTE` |
-| `jilopez@unah.edu.hn` | `Temporal.12345` | `DOCENTE` |
+| `reyna.vega@unah.edu.hn` | `Temporal.123` | `DIRECCION` |
+| `psauceda@unah.edu.hn` | `Temporal.123` | `COORDINADOR_AREA` & `DOCENTE` |
+| `jilopez@unah.edu.hn` | `Temporal.123` | `DOCENTE` |
+
+## Seed CUROC (producción)
+
+`seed-curoc-prod.sql` contiene los mismos datos institucionales, pero **no incluye una contraseña utilizable**. Ninguna cuenta puede iniciar sesión con una contraseña fija.
+
+Cada usuario debe recuperar su acceso desde el login con la opción **“Olvidé mi contraseña”**. Esto requiere que el envío de correo esté configurado y que los correos institucionales sean correctos.
