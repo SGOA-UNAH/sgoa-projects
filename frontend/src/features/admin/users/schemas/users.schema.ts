@@ -16,7 +16,7 @@ export const userCreateSchema = z
 			error: 'Debe seleccionar un pregrado válido.',
 		}),
 		postgradId: z
-			.uuidv4({ error: 'Debe seleccionar un postgrado válido.' })
+			.uuidv4({ error: 'Debe seleccionar un posgrado válido.' })
 			.optional()
 			.nullable()
 			.or(z.literal('')),

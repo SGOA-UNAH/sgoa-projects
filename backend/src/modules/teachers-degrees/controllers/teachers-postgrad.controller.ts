@@ -34,13 +34,13 @@ export class TeachersPostgradController {
   @Post()
   @RequirePermission('create', 'users')
   @HttpCode(HttpStatus.CREATED)
-  @ResponseMessage('Se ha creado la relación docente-postgrado.')
+  @ResponseMessage('Se ha creado la relación docente-posgrado.')
   @ApiBody({
     type: CreateTeacherPostgradDto,
-    description: 'Datos para crear una relación docente-postgrado.',
+    description: 'Datos para crear una relación docente-posgrado.',
   })
   @ApiCommonResponses({
-    summary: 'Crear relación docente-postgrado',
+    summary: 'Crear relación docente-posgrado',
     createdDescription: 'Relación creada exitosamente.',
     badRequestDescription: 'Datos inválidos para crear la relación.',
     internalErrorDescription: 'Error interno al crear la relación.',
@@ -65,18 +65,18 @@ export class TeachersPostgradController {
   @RequirePermission('read', 'users')
   @HttpCode(HttpStatus.OK)
   @ResponseMessage(
-    'Listado de relaciones docente-postgrado obtenidas correctamente.',
+    'Listado de relaciones docente-posgrado obtenidas correctamente.',
   )
   @ApiCommonResponses({
-    summary: 'Obtener todas las relaciones docente-postgrado',
+    summary: 'Obtener todas las relaciones docente-posgrado',
     okDescription: 'Listado obtenido correctamente.',
     badRequestDescription: 'Solicitud inválida para obtener las relaciones.',
     internalErrorDescription: 'Error interno al obtener las relaciones.',
     notFoundDescription: 'No se encontraron relaciones.',
   })
   @ApiPagination({
-    summary: 'Obtener todas las relaciones docente-postgrado',
-    description: 'Devuelve una lista paginada de todos los docente-postgrado.',
+    summary: 'Obtener todas las relaciones docente-posgrado',
+    description: 'Devuelve una lista paginada de todos los docente-posgrado.',
   })
   findAll(@Query() query: QueryPaginationDto) {
     return this.teachersPostgradService.findAllWithPagination(query);
@@ -84,16 +84,16 @@ export class TeachersPostgradController {
 
   // @Get('array')
   // @HttpCode(HttpStatus.OK)
-  // @ResponseMessage('Listado de relaciones docente-postgrado en formato array.')
+  // @ResponseMessage('Listado de relaciones docente-posgrado en formato array.')
   // findAllArray() {
   //   return this.teachersPostgradService.findAllArray();
   // }
 
   // @Get(':id')
   // @HttpCode(HttpStatus.OK)
-  // @ResponseMessage('Relación docente-postgrado obtenida correctamente.')
+  // @ResponseMessage('Relación docente-posgrado obtenida correctamente.')
   // @ApiCommonResponses({
-  //   summary: 'Obtener relación docente-postgrado por ID',
+  //   summary: 'Obtener relación docente-posgrado por ID',
   //   okDescription: 'Relación obtenida correctamente.',
   //   badRequestDescription: 'ID inválido para obtener la relación.',
   //   internalErrorDescription: 'Error interno al obtener la relación.',
@@ -105,13 +105,13 @@ export class TeachersPostgradController {
 
   // @Patch(':id')
   // @HttpCode(HttpStatus.OK)
-  // @ResponseMessage('Relación docente-postgrado actualizada correctamente.')
+  // @ResponseMessage('Relación docente-posgrado actualizada correctamente.')
   // @ApiBody({
   //   type: UpdatePostgradDto,
-  //   description: 'Datos para actualizar una relación docente-postgrado.',
+  //   description: 'Datos para actualizar una relación docente-posgrado.',
   // })
   // @ApiCommonResponses({
-  //   summary: 'Actualizar relación docente-postgrado por ID',
+  //   summary: 'Actualizar relación docente-posgrado por ID',
   //   okDescription: 'Relación actualizada correctamente.',
   //   badRequestDescription: 'Datos inválidos para actualizar la relación.',
   //   internalErrorDescription: 'Error interno al actualizar la relación.',
@@ -128,9 +128,9 @@ export class TeachersPostgradController {
   @Delete('user/:userId/postgrad/:postgradId')
   @RequirePermission('delete', 'users')
   @HttpCode(HttpStatus.OK)
-  @ResponseMessage('Relación docente-postgrado eliminada correctamente.')
+  @ResponseMessage('Relación docente-posgrado eliminada correctamente.')
   @ApiCommonResponses({
-    summary: 'Eliminar relación docente-postgrado por ID',
+    summary: 'Eliminar relación docente-posgrado por ID',
     okDescription: 'Relación eliminada correctamente.',
     badRequestDescription: 'ID inválido para eliminar la relación.',
     internalErrorDescription: 'Error interno al eliminar la relación.',

@@ -154,7 +154,7 @@ El backend cuenta con endpoints que soportan los siguientes ejemplos de integrac
 - **Planificador IA**: Integración con PlanificatorAi para asistencia en planificaciones académicas
 - **Gestión de Espacios Físicos**: Gestión de edificios, aulas y equipos (Building, Classroom, RoomType)
 - **Equipamiento**: Control de equipos de cómputo, aire acondicionado, equipos de audio (PcEquipments, AudioEquipment, AirConditioners)
-- **Postgrados**: Gestión de programas de posgrado y inscripciones (Postgrads, TeachersPostgrad)
+- **Posgrados**: Gestión de programas de posgrado y inscripciones (Postgrads, TeachersPostgrad)
 - **Categorías de Profesores**: Sistema de categorías y posiciones académicas (TeacherCategories, Positions)
 
 <!-- appendix -->

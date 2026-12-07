@@ -258,7 +258,7 @@ async function main() {
   // Pregrados
   console.log({ undergradDegrees });
 
-  // Postgrados
+  // Posgrados
   console.log({ postgradDegrees });
 
   // Categorias

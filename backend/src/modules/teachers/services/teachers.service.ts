@@ -400,7 +400,7 @@ export class TeachersService {
       },
     });
 
-    // Falta ver si manda un id en pregrado y postgrado.
+    // Falta ver si manda un id en pregrado y posgrado.
     // Aunque al ser una tabla mtm, deberia el usuario seleccionar que quiere eliminar primero.
 
     return teacherUpdate;

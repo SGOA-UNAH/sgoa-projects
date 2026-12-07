@@ -191,7 +191,7 @@ export const CreateUser = () => {
 							className="block mb-2 font-bold"
 							htmlFor="postgrad"
 						>
-							Postgrado <span className='text-xs'>(Opcional)</span>
+							Posgrado <span className='text-xs'>(Opcional)</span>
 						</label>
 						<select
 							id="postgrad"

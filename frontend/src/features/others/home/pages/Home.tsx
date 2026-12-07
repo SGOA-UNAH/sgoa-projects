@@ -185,7 +185,7 @@ export const Home = () => {
 											key={u.id}
 											className="text-xs sm:text-sm text-muted-foreground"
 										>
-											Postgrado {i + 1}: {u.name}
+											Posgrado {i + 1}: {u.name}
 										</p>
 									))}
 									{currentUser.user?.undergrads.length ===

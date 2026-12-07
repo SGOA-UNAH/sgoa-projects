@@ -100,7 +100,7 @@ export const roomTypesSeed = {
   },
   postgraduate: {
     id: '2a2d2078-0805-49c4-b68c-7167353b0e66',
-    description: 'Postgrado',
+    description: 'Posgrado',
   },
   academicDepartment: {
     id: '3505d888-4208-498d-8fac-ef64d176ca07',

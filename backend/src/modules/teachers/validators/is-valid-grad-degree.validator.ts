@@ -63,7 +63,7 @@ export class IsValidGradDegreeConstraint implements ValidatorConstraintInterface
     const [degreeType] = args.constraints as EDegreeType[];
     const type = degreeType === EDegreeType.UNDERGRAD;
 
-    return `El ${args.property} <$value> no fue encontrado en <${type ? 'pregrados' : 'postgrados'}>, por favor consulte los disponibles en <${type ? '/undergrads' : '/postgrads'}>.`;
+    return `El ${args.property} <$value> no fue encontrado en <${type ? 'pregrados' : 'posgrados'}>, por favor consulte los disponibles en <${type ? '/undergrads' : '/postgrads'}>.`;
   }
 }
 

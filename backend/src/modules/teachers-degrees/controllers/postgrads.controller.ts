@@ -27,12 +27,12 @@ export class PostgradsController {
   @Post()
   @RequirePermission('create', 'degrees')
   @HttpCode(HttpStatus.CREATED)
-  @ResponseMessage('Se ha creado un postgrado.')
+  @ResponseMessage('Se ha creado un posgrado.')
   @ApiCommonResponses({
-    summary: 'Crear un postgrado',
-    createdDescription: 'Postgrado creado exitosamente.',
-    badRequestDescription: 'Datos inválidos para crear postgrado.',
-    internalErrorDescription: 'Error interno al crear postgrado.',
+    summary: 'Crear un posgrado',
+    createdDescription: 'Posgrado creado exitosamente.',
+    badRequestDescription: 'Datos inválidos para crear posgrado.',
+    internalErrorDescription: 'Error interno al crear posgrado.',
   })
   create(@Body() createPostgradDto: CreatePostgradDto) {
     return this.postgradsService.create(createPostgradDto);
@@ -42,17 +42,17 @@ export class PostgradsController {
   @RequirePermission('read', 'degrees')
   @LookupSource()
   @HttpCode(HttpStatus.OK)
-  @ResponseMessage('Listado de postgrados obtenidos correctamente.')
+  @ResponseMessage('Listado de posgrados obtenidos correctamente.')
   // @ApiPagination({
-  //   summary: 'Obtener todos los postgrados',
-  //   description: 'Devuelve una lista paginada de todos los postgrados.',
+  //   summary: 'Obtener todos los posgrados',
+  //   description: 'Devuelve una lista paginada de todos los posgrados.',
   // })
   @ApiCommonResponses({
-    summary: 'Obtener todos los postgrados',
-    okDescription: 'Listado de postgrados obtenido correctamente.',
-    badRequestDescription: 'Solicitud inválida al obtener postgrados.',
-    internalErrorDescription: 'Error interno al obtener postgrados.',
-    notFoundDescription: 'No se encontraron postgrados.',
+    summary: 'Obtener todos los posgrados',
+    okDescription: 'Listado de posgrados obtenido correctamente.',
+    badRequestDescription: 'Solicitud inválida al obtener posgrados.',
+    internalErrorDescription: 'Error interno al obtener posgrados.',
+    notFoundDescription: 'No se encontraron posgrados.',
   })
   findAll() {
     // query: QueryPaginationDto
@@ -63,7 +63,7 @@ export class PostgradsController {
   @RequirePermission('read', 'degrees')
   @LookupSource()
   @HttpCode(HttpStatus.OK)
-  @ResponseMessage('Listado de postgrados en array.')
+  @ResponseMessage('Listado de posgrados en array.')
   findAllArray() {
     return this.postgradsService.findAllArray();
   }
@@ -71,13 +71,13 @@ export class PostgradsController {
   @Get(':id')
   @RequirePermission('read', 'degrees')
   @HttpCode(HttpStatus.OK)
-  @ResponseMessage('Postgrado obtenido correctamente.')
+  @ResponseMessage('Posgrado obtenido correctamente.')
   @ApiCommonResponses({
-    summary: 'Obtener postgrado por ID',
-    okDescription: 'Postgrado obtenido correctamente.',
-    badRequestDescription: 'ID inválido para obtener postgrado.',
-    internalErrorDescription: 'Error interno al obtener postgrado.',
-    notFoundDescription: 'No se encontró el postgrado solicitado.',
+    summary: 'Obtener posgrado por ID',
+    okDescription: 'Posgrado obtenido correctamente.',
+    badRequestDescription: 'ID inválido para obtener posgrado.',
+    internalErrorDescription: 'Error interno al obtener posgrado.',
+    notFoundDescription: 'No se encontró el posgrado solicitado.',
   })
   findOne(@Param('id', ValidateIdPipe) id: string) {
     return this.postgradsService.findOne(id);
@@ -86,13 +86,13 @@ export class PostgradsController {
   @Patch(':id')
   @RequirePermission('update', 'degrees')
   @HttpCode(HttpStatus.OK)
-  @ResponseMessage('Postgrado actualizado correctamente.')
+  @ResponseMessage('Posgrado actualizado correctamente.')
   @ApiCommonResponses({
-    summary: 'Actualizar postgrado por ID',
-    okDescription: 'Postgrado actualizado correctamente.',
-    badRequestDescription: 'Datos inválidos para actualizar postgrado.',
-    internalErrorDescription: 'Error interno al actualizar postgrado.',
-    notFoundDescription: 'No se encontró el postgrado a actualizar.',
+    summary: 'Actualizar posgrado por ID',
+    okDescription: 'Posgrado actualizado correctamente.',
+    badRequestDescription: 'Datos inválidos para actualizar posgrado.',
+    internalErrorDescription: 'Error interno al actualizar posgrado.',
+    notFoundDescription: 'No se encontró el posgrado a actualizar.',
   })
   update(
     @Param('id', ValidateIdPipe) id: string,
@@ -104,13 +104,13 @@ export class PostgradsController {
   @Delete(':id')
   @RequirePermission('delete', 'degrees')
   @HttpCode(HttpStatus.OK)
-  @ResponseMessage('Postgrado eliminado correctamente.')
+  @ResponseMessage('Posgrado eliminado correctamente.')
   @ApiCommonResponses({
-    summary: 'Eliminar postgrado por ID',
-    okDescription: 'Postgrado eliminado correctamente.',
-    badRequestDescription: 'ID inválido para eliminar postgrado.',
-    internalErrorDescription: 'Error interno al eliminar postgrado.',
-    notFoundDescription: 'No se encontró el postgrado a eliminar.',
+    summary: 'Eliminar posgrado por ID',
+    okDescription: 'Posgrado eliminado correctamente.',
+    badRequestDescription: 'ID inválido para eliminar posgrado.',
+    internalErrorDescription: 'Error interno al eliminar posgrado.',
+    notFoundDescription: 'No se encontró el posgrado a eliminar.',
   })
   remove(@Param('id', ValidateIdPipe) id: string) {
     return this.postgradsService.remove(id);
