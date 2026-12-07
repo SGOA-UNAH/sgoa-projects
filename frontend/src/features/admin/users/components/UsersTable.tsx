@@ -98,14 +98,6 @@ export const UsersTable = ({
 				row.undergrads.length !== 0 ? row.undergrads[0].name : '—',
 		},
 		{
-			key: 'postgrads',
-			header: 'Posgrado',
-			mobileLabel: 'Posgrado',
-			hiddenOnMobile: true,
-			render: (row: TOutputTeacher) =>
-				row.postgrads.length !== 0 ? row.postgrads[0].name : '—',
-		},
-		{
 			key: 'categoryName',
 			header: 'Categoría',
 			mobileLabel: 'Categoría',
@@ -116,6 +108,21 @@ export const UsersTable = ({
 			header: 'Contratación',
 			mobileLabel: 'Contrato',
 			hiddenOnMobile: true,
+		},
+		{
+			key: 'activeStatus',
+			header: 'Estado',
+			mobileLabel: 'Estado',
+			render: (row: TOutputTeacher) =>
+				row.activeStatus ? (
+					<span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+						Activo
+					</span>
+				) : (
+					<span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-600">
+						Inactivo
+					</span>
+				),
 		},
 		...(canRead
 			? [
