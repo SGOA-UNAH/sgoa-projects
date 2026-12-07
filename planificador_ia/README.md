@@ -21,7 +21,3 @@ Microservicio REST desarrollado con **FastAPI** que resuelve la planificación d
 - **Google OR-Tools** — solver de programación de restricciones
 - **Pydantic** — validación de datos
 - **Uvicorn** — servidor ASGI
-
-## Créditos
-
-Desarrollado por **Fredy Vasquez** en la clase de **Tópicos Especiales y Avanzados** — II PAC 2025.

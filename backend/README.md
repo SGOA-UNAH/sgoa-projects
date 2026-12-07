@@ -75,14 +75,3 @@ backend/
 │   └── main.ts        # Arranque, Swagger, CORS y prefijo global
 └── compose/           # Servicios Docker (PostgreSQL, pgAdmin, Nginx)
 ```
-
-## Participantes
-
-| Nombre | GitHub |
-| ------ | ------ |
-| Carlos Su | [@CarlosSu02](https://github.com/CarlosSu02) |
-| Jorge Canales | [@JrgCanales](https://github.com/JrgCanales) |
-| Lesvi Flores | [@Lesvi18](https://github.com/Lesvi18) |
-| Paola Madrid | [@PaolaMad](https://github.com/PaolaMad) |
-| Raúl Urquía | [@JRAUL19](https://github.com/JRAUL19) |
-| Fredy Vasquez | [@FredyVasquez16](https://github.com/FredyVasquez16) |
