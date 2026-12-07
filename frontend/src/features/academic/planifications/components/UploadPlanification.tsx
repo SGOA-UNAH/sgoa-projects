@@ -3,6 +3,7 @@ import {
 	DocumentArrowDownIcon,
 	DocumentArrowUpIcon,
 } from '@heroicons/react/24/outline';
+import { Loader2 } from 'lucide-react';
 import {
 	TPlanification,
 	TPlanificationWithErrors,
@@ -26,7 +27,7 @@ export const UploadPlanification = ({
 	onUploadSuccess,
 	onCloseModal,
 }: UploadPlanificationProps) => {
-	const { mutateAsync } = useViewAcademicAssignmentMutation();
+	const { mutateAsync, isPending } = useViewAcademicAssignmentMutation();
 	const [excelFileName, setExcelFileName] = useState<string | null>(null);
 	const [excelFile, setExcelFile] = useState<File | null>(null);
 	const fileInputRef = useRef<HTMLInputElement>(null);
@@ -64,6 +65,8 @@ export const UploadPlanification = ({
 	};
 
 	const handleUpload = async () => {
+		if (isPending) return;
+
 		if (!excelFile) {
 			genericAlert(
 				'Por favor selecciona un archivo Excel',
@@ -75,23 +78,30 @@ export const UploadPlanification = ({
 		const formData = new FormData();
 		formData.append('file', excelFile);
 
-		mutateAsync(
-			{
-				centerDepartmentId,
-				formData,
-			},
-			{
-				onSuccess: response => {
-					if (response.data.data && response.data.data.courses) {
-						onUploadSuccess(
-							response.data.data.courses,
-							response.data.data.invalidElements
-						);
-						onCloseModal();
-					}
+		try {
+			await mutateAsync(
+				{
+					centerDepartmentId,
+					formData,
 				},
-			}
-		);
+				{
+					onSuccess: response => {
+						if (
+							response.data.data &&
+							response.data.data.courses
+						) {
+							onUploadSuccess(
+								response.data.data.courses,
+								response.data.data.invalidElements
+							);
+							onCloseModal();
+						}
+					},
+				}
+			);
+		} catch {
+			// El error ya se notifica desde el interceptor/mutación.
+		}
 	};
 
 	const handleDownloadTemplate = async () => {
@@ -124,8 +134,14 @@ export const UploadPlanification = ({
 			<div
 				className="mx-auto w-full max-w-md border-3 border-dashed border-gray-400 rounded-lg p-6 text-center cursor-pointer hover:bg-gray-100 transition"
 				onDragOver={e => e.preventDefault()}
-				onDrop={handleDrop}
-				onClick={() => fileInputRef.current?.click()}
+				onDrop={e => {
+					if (isPending) return;
+					handleDrop(e);
+				}}
+				onClick={() => {
+					if (isPending) return;
+					fileInputRef.current?.click();
+				}}
 			>
 				{/* Texto e icono */}
 				<p className="text-gray-500 mb-4">
@@ -140,6 +156,7 @@ export const UploadPlanification = ({
 					accept=".xls,.xlsx"
 					className="hidden"
 					onChange={handleChange}
+					disabled={isPending}
 				/>
 
 				{/* Vista previa: solo nombre de archivo */}
@@ -166,11 +183,20 @@ export const UploadPlanification = ({
 				<Button
 					type="button"
 					onClick={handleUpload}
+					disabled={isPending}
+					aria-busy={isPending}
 					className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#C40C54] p-2 text-white transition duration-500 hover:bg-pink-500 sm:w-auto"
 					variant="unstyled"
 				>
-					<DocumentArrowUpIcon className="size-6" />
-					Subir planificación
+					{isPending ? (
+						<Loader2
+							className="size-6 animate-spin"
+							aria-hidden="true"
+						/>
+					) : (
+						<DocumentArrowUpIcon className="size-6" />
+					)}
+					{isPending ? 'Subiendo…' : 'Subir planificación'}
 				</Button>
 			</div>
 		</>
