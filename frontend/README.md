@@ -48,7 +48,7 @@ Aplicación web del Sistema de Gestión y Organización Académica (SGOA) para l
 Ejecuta los comandos desde la **raíz del repositorio**:
 
 ```bash
-just setup    # Primera vez: crea .env, instala dependencias, levanta la BD, migra, siembra y activa hooks
+just setup    # Primera vez: crea .env, instala dependencias, levanta la BD, migra y activa hooks
 just install  # Instala dependencias de backend y frontend
 just dev      # Levanta la BD e inicia backend y frontend en modo desarrollo
 ```

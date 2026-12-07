@@ -55,7 +55,7 @@ Frontend (React)  ──HTTP/JWT──▶  Backend (NestJS)  ──Prisma──�
 Todos los comandos se ejecutan desde la raíz del repositorio. `just` sin argumentos lista los comandos disponibles.
 
 ```bash
-just setup    # Primera vez: crea .env, instala dependencias, levanta la BD, migra, siembra y activa hooks
+just setup    # Primera vez: crea .env, instala dependencias, levanta la BD, migra y activa hooks
 just install  # Instala dependencias de backend y frontend
 just dev      # Levanta la BD e inicia backend y frontend en modo desarrollo
 ```
@@ -63,7 +63,7 @@ just dev      # Levanta la BD e inicia backend y frontend en modo desarrollo
 Comandos de apoyo:
 
 ```bash
-just db-setup   # Levanta PostgreSQL y aplica migraciones + seed
+just db-setup   # Levanta PostgreSQL y aplica migraciones
 just db-up      # Levanta PostgreSQL y pgAdmin en Docker
 just db-down    # Detiene los contenedores
 just db-seed    # Ejecuta nuevamente el seeder

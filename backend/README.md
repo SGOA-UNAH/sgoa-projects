@@ -33,7 +33,7 @@ El código vive en `src/modules/`. Entre los módulos más relevantes:
 Ejecuta los comandos desde la **raíz del repositorio**:
 
 ```bash
-just setup    # Primera vez: crea .env, instala dependencias, levanta la BD, migra, siembra y activa hooks
+just setup    # Primera vez: crea .env, instala dependencias, levanta la BD, migra y activa hooks
 just install  # Instala dependencias y regenera el cliente de Prisma
 just dev      # Levanta la BD e inicia el backend en modo desarrollo
 ```
@@ -41,7 +41,7 @@ just dev      # Levanta la BD e inicia el backend en modo desarrollo
 Comandos de apoyo:
 
 ```bash
-just db-setup   # Levanta PostgreSQL y aplica migraciones + seed
+just db-setup   # Levanta PostgreSQL y aplica migraciones
 just db-up      # Levanta PostgreSQL y pgAdmin en Docker
 just db-down    # Detiene los contenedores
 just db-seed    # Ejecuta nuevamente el seeder
@@ -60,7 +60,7 @@ Recuerda editar `backend/.env` (generado desde `.env.example`) con tus valores r
 Prisma administra el esquema, las migraciones y el cliente generado. El seeder (`prisma/seed.ts`) carga roles, catálogos y un usuario **SUPER ADMIN** configurable mediante las variables `SEED_ADMIN_*` del `.env`.
 
 ```bash
-just db-setup   # Aplica migraciones y ejecuta el seed
+just db-setup   # Aplica migraciones
 just db-seed    # Vuelve a ejecutar solo el seed
 ```
 
