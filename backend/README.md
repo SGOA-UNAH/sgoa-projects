@@ -1,10 +1,80 @@
-# SGOA - Sistema de Gestión y Organización Académica (Versión 1)
+# SGOA: Backend (API REST)
 
-Backend REST API para la gestión y organización académica de una universidad, desarrollado con NestJS y Prisma ORM.
+> **Última actualización:** 6 de diciembre de 2026
 
-## Descripción
+API REST del Sistema de Gestión y Organización Académica (SGOA), encargada de la lógica de negocio, la autenticación y el acceso a la base de datos para la UNAH Campus Copán (CUROC).
 
-SGOA es un sistema integral para la administración académica que permite gestionar docentes, cursos, salones, períodos académicos, asignaciones docentes, actividades complementarias, inventario de equipos y más. El proyecto fue desarrollado como parte de la clase de Tópicos Especiales y Avanzados del II PAC 2025.
+## Tecnologías
+
+- **NestJS 11** + TypeScript
+- **Prisma ORM 7** + **PostgreSQL 17**
+- **JWT + Passport** (access/refresh tokens) y **Argon2**
+- **class-validator** y **Joi** para validación
+- **Swagger** para documentación interactiva de la API
+- **Cloudinary** (archivos), **Nodemailer** (correo) y **xlsx-populate** (Excel)
+
+## Módulos principales
+
+El código vive en `src/modules/`. Entre los módulos más relevantes:
+
+- `auth` y `users` — autenticación, sesiones y gestión de usuarios.
+- `teachers`, `teachers-config`, `teachers-degrees` — docentes, categorías, cargos, grados y posgrados.
+- `centers` — centros, facultades y departamentos.
+- `course-classrooms` y `teaching-assignment` — cursos, salones, períodos y asignaciones.
+- `complementary-activities` — actividades complementarias y sus medios de verificación.
+- `infraestructure` — edificios, salones y equipamiento.
+- `inventory` — equipos de cómputo, aires acondicionados y pizarras digitales.
+- `excel-files` y `analytics` — exportaciones y reportes.
+- `mail`, `cloudinary` y `monitor` — servicios de apoyo.
+- `planificator-ai` — integración con el planificador (módulo inactivo).
+
+## Puesta en marcha (solo `just`)
+
+Ejecuta los comandos desde la **raíz del repositorio**:
+
+```bash
+just setup    # Primera vez: crea .env, instala dependencias, levanta la BD, migra, siembra y activa hooks
+just install  # Instala dependencias y regenera el cliente de Prisma
+just dev      # Levanta la BD e inicia el backend en modo desarrollo
+```
+
+Comandos de apoyo:
+
+```bash
+just db-setup   # Levanta PostgreSQL y aplica migraciones + seed
+just db-up      # Levanta PostgreSQL y pgAdmin en Docker
+just db-down    # Detiene los contenedores
+just db-seed    # Ejecuta nuevamente el seeder
+```
+
+Recuerda editar `backend/.env` (generado desde `.env.example`) con tus valores reales tras `just setup`.
+
+## API y documentación
+
+- La API se publica bajo el prefijo global `/api/v1`.
+- Swagger está disponible en `http://localhost:9999/api` con el servidor en marcha.
+- La autenticación usa JWT enviado como `Bearer` en el header `Authorization`.
+
+## Base de datos y seed
+
+Prisma administra el esquema, las migraciones y el cliente generado. El seeder (`prisma/seed.ts`) carga roles, catálogos y un usuario **SUPER ADMIN** configurable mediante las variables `SEED_ADMIN_*` del `.env`.
+
+```bash
+just db-setup   # Aplica migraciones y ejecuta el seed
+just db-seed    # Vuelve a ejecutar solo el seed
+```
+
+## Estructura
+
+```text
+backend/
+├── prisma/            # schema.prisma, migraciones, seed y datos
+├── src/
+│   ├── modules/       # Módulos de la API
+│   ├── config/        # Configuración y variables de entorno
+│   └── main.ts        # Arranque, Swagger, CORS y prefijo global
+└── compose/           # Servicios Docker (PostgreSQL, pgAdmin, Nginx)
+```
 
 ## Participantes
 
@@ -16,249 +86,3 @@ SGOA es un sistema integral para la administración académica que permite gesti
 | Paola Madrid | [@PaolaMad](https://github.com/PaolaMad) |
 | Raúl Urquía | [@JRAUL19](https://github.com/JRAUL19) |
 | Fredy Vasquez | [@FredyVasquez16](https://github.com/FredyVasquez16) |
-
-## Tecnologías
-
-- **Framework**: NestJS
-- **ORM**: Prisma v7
-- **Base de datos**: PostgreSQL
-- **Autenticación**: JWT con refresh tokens
-- **Validación**: class-validator + Joi
-
-## Características
-
-### Gestión de Docentes
-
-- Registro y administración de docentes
-- Categorías, tipos de contrato y turnos
-- Grados académicos (pregrado y posgrado)
-- Preferencias de clases
-- Cargos académicos por departamento
-
-### Gestión Académica
-
-- Períodos académicos (trimestrales y semestrales)
-- Fechas estimadas de períodos académicos (edición)
-- Asignaciones docentes
-- Sesiones de enseñanza
-- Clases por salón
-- Modalidades (presencial, virtual, semipresencial)
-- Estadísticas de cursos
-
-### Gestión de Infraestructura
-
-- Edificios y salones
-- Equipamiento de salones (proyectores, computadoras, aire acondicionado)
-- Tipos de salón, conectividad y equipos de audio
-
-### Inventario
-
-- Equipos de computación
-- Aires acondicionados
-- Marcas y condiciones
-- Tipos y tamaños de monitores
-
-### Actividades Complementarias
-
-- Registro de actividades
-- Tipos de actividad
-- Medios de verificación
-- Archivos multimedia (Cloudinary)
-
-### Módulos Adicionales
-
-- Integración con Cloudinary
-- Planificador con IA
-- Sistema de correos
-
-### API Endpoints
-
-| Módulo                      | Endpoint principal          |
-| --------------------------- | --------------------------- |
-| Autenticación               | `/auth`                     |
-| Usuarios                    | `/users`                    |
-| Docentes                    | `/teachers`                 |
-| Centros                     | `/centers`                  |
-| Departamentos               | `/departments`              |
-| Cursos                      | `/courses`                  |
-| Salones                     | `/classrooms`               |
-| Períodos Académicos         | `/academic-periods`         |
-| Asignaciones                | `/academic-assignments`     |
-| Actividades Complementarias | `/complementary-activities` |
-| Inventario                  | `/inventory`                |
-| Excel                       | `/excel`                    |
-
-> Para documentación completa de la API, iniciar el servidor y acceder a `/api/docs`
-
-## Requisitos Previos
-
-- Node.js 20+
-- pnpm
-- Docker y Docker Compose
-- PostgreSQL (local o contenedor)
-
-## Configuración
-
-1. Clonar el repositorio
-2. Instalar dependencias:
-
-```bash
-pnpm install
-```
-
-3. Configurar variables de entorno en `.env`:
-
-```env
-# ============================================
-# Servidor
-# ============================================
-
-PORT=9999                      # Puerto del servidor
-HOST={{ your_host }}/v1/api    # Host de la API
-
-# ============================================
-# Base de datos
-# ============================================
-
-DATABASE_URL="postgresql://[user]:[password]@[host]:[port]/[database]?schema=public"
-# URL de conexión a PostgreSQL (formato: postgresql://user:password@host:puerto/db?schema=)
-
-# ============================================
-# PostgreSQL (Docker)
-# ============================================
-
-POSTGRES_USER=your_user       # Usuario de PostgreSQL
-POSTGRES_PASSWORD=your_password  # Contraseña del usuario
-POSTGRES_DB=db              # Nombre de la base de datos
-
-# ============================================
-# pgAdmin (Docker)
-# ============================================
-
-PGADMIN_DEFAULT_EMAIL=your_email     # Correo para iniciar sesión en pgAdmin
-PGADMIN_DEFAULT_PASSWORD=your_password  # Contraseña de pgAdmin
-
-# ============================================
-# JWT (Autenticación)
-# ============================================
-
-AT_SECRET=value  # Clave secreta para tokens de acceso
-RT_SECRET=value # Clave secreta para tokens de actualización
-
-# ============================================
-# Cloudinary (Almacenamiento de imágenes)
-# ============================================
-
-CLOUDINARY_CLOUD_NAME=your_cloud_name  # Nombre de la nube en Cloudinary
-CLOUDINARY_API_KEY=your_api_key        # API Key de Cloudinary
-CLOUDINARY_API_SECRET=your_api_secret # API Secret de Cloudinary
-
-# ============================================
-# Frontend
-# ============================================
-
-FE_URL=url  # URL del frontend para CORS y cookies
-
-# ============================================
-# Cookie Parser
-# ============================================
-
-COOKIE_KEY=your_cookie_secret_key  # Clave para firmar las cookies
-
-# ============================================
-# Correo (Nodemailer)
-# ============================================
-
-EMAIL=your_email         # Correo remitente
-EMAIL_KEY=your_email_key   # Clave de aplicación de Google
-SMTP_HOST=email_host    # Servidor SMTP
-SMTP_PORT=email_port  # Puerto SMTP
-
-# ============================================
-# Planificador IA
-# ============================================
-
-PLANIFICATOR_AI_HOST=url  # Host del servicio de IA
-```
-
-4. Generar el cliente de Prisma:
-
-```bash
-pnpm prisma generate
-```
-
-5. Ejecutar migraciones y seed (datos iniciales):
-
-```bash
-# Ejecutar migraciones
-pnpm prisma migrate dev
-
-# Poblar la base de datos con datos iniciales (roles, SUPER ADMIN, categorías, etc.)
-pnpm prisma db seed
-```
-
-> El seed incluye: roles, un único usuario `SUPER_ADMIN` configurable, categorías de docentes, tipos de contrato, turnos, cargos, centros, facultades, departamentos, cursos, modalidades, edificios, salones, marcas, condiciones, equipos, tipos de actividades, y más.
-
-> **Usuario SUPER ADMIN del seed:** se configura con `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL` (opcional), `SEED_ADMIN_CODE` y `SEED_ADMIN_PASSWORD` en `backend/.env`. Ver `docs/seeder/testing-users.md`.
-
-> Para obtener el query con información adicional para el seed, contactar al coordinador de área o quien corresponda.
-
-## Ejecución
-
-### Desarrollo
-
-```bash
-pnpm run start:dev
-```
-
-### Producción con Docker
-
-```bash
-docker compose up -d
-```
-
-Esto inició:
-
-- PostgreSQL en el puerto 5432
-- pgAdmin en el puerto 5433
-- Backend API
-- Nginx con SSL en el puerto 3000
-
-### Generar certificados SSL (desarrollo)
-
-```bash
-# Ejemplo => cambiar según la región
-openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
-  -keyout compose/nginx/certs/privkey.pem \
-  -out compose/nginx/certs/fullchain.pem \
-  -subj "/C=HN/ST=Tegucigalpa/L=Tegucigalpa/O=Local Development/CN=localhost"
-```
-
-## Estructura del Proyecto
-
-```
-src/
-├── modules/
-│   ├── auth/                   # Autenticación
-│   ├── users/                  # Gestión de usuarios
-│   ├── teachers/              # Docentes
-│   ├── centers/              # Centros y facultades
-│   ├── course-classrooms/      # Cursos y salones
-│   ├── teaching-assignment/   # Asignaciones
-│   ├── complementary-activities/ # Actividades
-│   ├── inventory/            # Inventario
-│   ├── infraestructure/      # Infraestructura
-│   └── ...
-├── generated/prisma/           # Cliente Prisma generado
-└── main.ts
-```
-
-## Base de Datos
-
-El esquema incluye múltiples esquemas:
-
-- `auth` - Usuarios y roles
-- `academic` - Gestión académica
-- `infraestructure` - Edificios y salones
-- `inventory` - Equipos
-- `ai` - Preferencias de docentes

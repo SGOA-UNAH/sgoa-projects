@@ -1,77 +1,147 @@
-# SGOA - Sistema de Gestión y Organización Académica (Versión 2)
+# SGOA: Sistema de Gestión y Organización Académica
 
-<!-- badges -->
+> **Última actualización:** 6 de diciembre de 2026
 
-[![NestJS](https://img.shields.io/badge/NestJS-11.0-ea2845?style=flat&logo=nestjs)](https://nestjs.com)
-[![React](https://img.shields.io/badge/React-19.1-61DAFB?style=flat&logo=react)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat&logo=typescript)](https://www.typescriptlang.org)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17.5-336791?style=flat&logo=postgresql)](https://www.postgresql.org)
+SGOA es un sistema académico integral desarrollado para la **Universidad Nacional Autónoma de Honduras (UNAH) en Campus Copán (CUROC) por la carrera de Ingeniería en Sistemas (IS)**. Permite administrar docentes, cursos, salones, períodos académicos, asignaciones, actividades complementarias, infraestructura, inventario y grados académicos (pregrado y posgrado), además de gestionar **planificaciones**, **reportes y analítica académica**.
 
-> Sistema académico integral para la gestión y organización de actividades docentes, planificaciones y reportes académicos desarrollado para la Universidad Nacional Autónoma de Honduras (UNAH) Campus Copán (CUROC).
+## ¿Qué es SGOA?
 
-## Descripción
+Es una aplicación web con control de acceso por roles (`SUPER_ADMIN`, `DIRECCION`, `RRHH`, `COORDINADOR_AREA`, `DOCENTE`, `MONITOR`) que centraliza la operación académica de la universidad. Incluye el **monitoreo de cumplimiento de horarios** y un **modo offline** para el dashboard de monitoreo. El sistema está dividido en tres piezas: una aplicación web, una API REST y un módulo de planificación con IA que **actualmente está inutilizado**.
 
-SGOA es un sistema integral para la administración académica que permite gestionar docentes, cursos, salones, períodos académicos, asignaciones docentes, actividades complementarias, inventario de equipos y más. El proyecto está compuesto por tres aplicaciones principales:
+## Componentes
 
-- **Backend (API REST)**: NestJS + Prisma ORM + PostgreSQL
-- **Frontend (Web)**: React + TypeScript + Vite + TailwindCSS
-- **Planificador IA**: FastAPI + Google OR-Tools para optimización de horarios
+| Componente | Estado | Descripción |
+| --- | --- | --- |
+| `frontend` | Activo | Aplicación web (React) que consume la API REST. |
+| `backend` | Activo | API REST (NestJS) y acceso a PostgreSQL mediante Prisma. |
+| `planificador_ia` | **Inactivo** | Microservicio de optimización de horarios (FastAPI + OR-Tools). No forma parte del flujo actual. |
 
-## Arquitectura
+## Cómo está construido
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                         SGOA Architecture                       │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│   ┌─────────────┐      ┌─────────────┐     ┌─────────────┐      │
-│   │  Frontend   │────▶│   Backend   │────▶│ PostgreSQL  │      │
-│   │   (React)   │      │  (NestJS)   │     │  Database   │      │
-│   └─────────────┘      └──────┬──────┘     └─────────────┘      │
-│                             │                                   │
-│                    ┌────────┴────────┐                          │
-│                    │ Planificador IA │                          │
-│                    │  (FastAPI +     │                          │
-│                    │   OR-Tools)     │                          │
-│                    └─────────────────┘                          │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
+El **frontend** es una SPA de React que se comunica con el **backend** por HTTP/JSON usando autenticación JWT. El backend expone una API REST versionada (`/api/v1`) y persiste la información en **PostgreSQL** a través de **Prisma ORM**. El frontend funciona también como PWA y cuenta con un modo offline acotado al dashboard de monitoreo.
+
+```text
+Frontend (React)  ──HTTP/JWT──▶  Backend (NestJS)  ──Prisma──▶  PostgreSQL
 ```
 
-## Características
+## Tecnologías
 
-### Gestión Académica
+### Backend
 
-- Registro y administración de docentes
-- Períodos académicos (trimestrales y semestrales)
-- Asignaciones docentes
-- Gestión de salones y equipamiento
-- Modalidades (presencial, virtual, semipresencial)
+- **NestJS 11** + TypeScript
+- **Prisma ORM 7** + **PostgreSQL 17**
+- **JWT + Passport** (access/refresh tokens) y **Argon2**
+- **class-validator** y **Joi** para validación
+- **Swagger** para documentación de la API
+- **Cloudinary** (archivos), **Nodemailer** (correo), **xlsx-populate** (Excel)
 
-### Módulos del Sistema
+### Frontend
 
-| Módulo          | Descripción                                  |
-| --------------- | -------------------------------------------- |
-| Autenticación   | JWT con refresh tokens                       |
-| Docentes        | Gestión completa de personal docente         |
-| Coordinación    | Dashboard para coordinadores de departamento |
-| Autoridades     | Panel para autoridades académicas            |
-| RRHH            | Gestión de recursos humanos                  |
-| Inventario      | Control de equipos y equipamiento            |
-| Planificador IA | Optimización de horarios académicos          |
+- **React 19** + TypeScript 5.8 + **Vite 7**
+- **TailwindCSS 4** + **Radix UI / shadcn**
+- **TanStack Query 5** para datos y **CASL** para permisos
+- **React Router 7**, **Axios**, **Formik + Zod**
+- **PWA + Dexie/IndexedDB** (soporte offline), **jsPDF / ExcelJS** (exportaciones)
 
-## Estudiantes
+## Requisitos
+
+- [Just](https://just.systems/) (task runner)
+- Node.js 20+
+- pnpm y npm
+- Docker y Docker Compose
+
+## Ejecución (solo `just`)
+
+Todos los comandos se ejecutan desde la raíz del repositorio. `just` sin argumentos lista los comandos disponibles.
+
+```bash
+just setup    # Primera vez: crea .env, instala dependencias, levanta la BD, migra, siembra y activa hooks
+just install  # Instala dependencias de backend y frontend
+just dev      # Levanta la BD e inicia backend y frontend en modo desarrollo
+```
+
+Comandos de apoyo:
+
+```bash
+just db-setup   # Levanta PostgreSQL y aplica migraciones + seed
+just db-up      # Levanta PostgreSQL y pgAdmin en Docker
+just db-down    # Detiene los contenedores
+just db-seed    # Ejecuta nuevamente el seeder
+just hooks      # Instala los git hooks con Lefthook
+```
+
+Tras `just setup`, edita `backend/.env` y `frontend/.env` con tus valores reales antes de `just dev`.
+
+**Servicios por defecto:**
+
+- Frontend: `http://localhost:5173`
+- Backend: `http://localhost:9999`
+- Documentación de la API (Swagger): `http://localhost:9999/api`
+
+## Estructura del proyecto
+
+```text
+sgoa-app/
+├── backend/            # API REST (NestJS + Prisma)
+│   ├── prisma/         # Esquema, migraciones, seed y datos
+│   └── src/modules/    # Módulos de la API
+├── frontend/           # Aplicación web (React + Vite)
+│   └── src/            # features, router, config, shared...
+├── planificador_ia/    # Microservicio de IA (inactivo)
+├── docs/               # Documentación adicional
+├── justfile            # Comandos de desarrollo
+└── README.md
+```
+
+## Variables de entorno
+
+Las variables se generan desde `.env.example` (backend) y `.env.template` (frontend) al ejecutar `just setup`.
+
+### Backend (`backend/.env`)
+
+| Variable | Descripción |
+| --- | --- |
+| `PORT` | Puerto del servidor (por defecto `9999`). |
+| `DATABASE_URL` | URL de conexión a PostgreSQL. |
+| `AT_SECRET` / `RT_SECRET` | Claves de los tokens de acceso y refresco. |
+| `COOKIE_KEY` | Clave para firmar cookies. |
+| `FE_URL` | URL del frontend (CORS y cookies). |
+| `CLOUDINARY_*` | Credenciales de Cloudinary. |
+| `EMAIL`, `EMAIL_KEY`, `SMTP_HOST`, `SMTP_PORT` | Configuración de correo. |
+| `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL`, `SEED_ADMIN_CODE`, `SEED_ADMIN_PASSWORD` | Datos del usuario SUPER ADMIN inicial. |
+
+### Frontend (`frontend/.env`)
+
+| Variable | Descripción |
+| --- | --- |
+| `VITE_API_BASE_URL` | URL base de la API (por ejemplo `http://localhost:9999/api/v1`). |
+
+## Documentación
+
+- [Backend](./backend/README.md)
+- [Frontend](./frontend/README.md)
+- [Planificador IA (inactivo)](./planificador_ia/README.md)
+- [Modo offline del monitor](./docs/offline-mode.md)
+- [Seeder y usuarios de prueba](./docs/seeder/testing-users.md)
+
+## Planificador IA
+
+El módulo `planificador_ia` (FastAPI + Google OR-Tools) **está inutilizado actualmente**: no está integrado al flujo de la aplicación, no se levanta con `just` y su documentación se conserva únicamente como referencia.
+
+## Participantes
 
 | Nombre | GitHub |
 | ------ | ------ |
+| Anthony Miranda | [@AnthonyEMF](https://github.com/AnthonyEMF) |
 | Carlos Su | [@CarlosSu02](https://github.com/CarlosSu02) |
+| Erick Arita | [@erickArita](https://github.com/erickArita) |
+| Emilzon Jeronimo | [@emilzonj](https://github.com/emilzonj) |
+| Carlos Pineda | [@Pineda04](https://github.com/Pineda04) |
 | Jorge Canales | [@JrgCanales](https://github.com/JrgCanales) |
 | Lesvi Flores | [@Lesvi18](https://github.com/Lesvi18) |
 | Paola Madrid | [@PaolaMad](https://github.com/PaolaMad) |
 | Raúl Urquía | [@JRAUL19](https://github.com/JRAUL19) |
 | Fredy Vasquez | [@FredyVasquez16](https://github.com/FredyVasquez16) |
-| Anthony Miranda | [@AnthonyEMF](https://github.com/AnthonyEMF) |
-| Carlos Pineda | [@Pineda04](https://github.com/Pineda04) |
 | Gonzalo Monroy | [@MonroyMusic](https://github.com/MonroyMusic) |
 | Cristian Gomez | [@CristianGmz7](https://github.com/CristianGmz7) |
 | Ever Garcia | [@everjosue56](https://github.com/everjosue56) |
@@ -79,164 +149,4 @@ SGOA es un sistema integral para la administración académica que permite gesti
 | Ana Henríquez | [@anyta58](https://github.com/anyta58) |
 | Samael Garcia | [@SamaelGarcia](https://github.com/SamaelGarcia) |
 
-> Proyecto desarrollado como parte de la clase de **Tópicos Especiales y Avanzados** - II PAC 2025 & 2026
-
-## Tecnologías
-
-### Backend
-
-- **Framework**: NestJS 11
-- **ORM**: Prisma 7
-- **Base de datos**: PostgreSQL 17.5
-- **Autenticación**: JWT + Passport
-- **Validación**: class-validator + Joi
-
-### Frontend
-
-- **Framework**: React 19 + TypeScript
-- **Build**: Vite 7
-- **Estilos**: TailwindCSS 4
-- **UI**: Radix UI + shadcn/ui
-- **Estado**: TanStack Query + Context API
-
-### Planificador IA
-
-- **Framework**: FastAPI
-- **Optimización**: Google OR-Tools
-- **Validación**: Pydantic
-
-## Requisitos Previos
-
-- Node.js 20+
-- pnpm
-- Python 3.10+
-- Docker y Docker Compose
-- PostgreSQL (local o contenedor)
-- Just (task runner)
-
-## Comandos Just
-
-El proyecto usa just para simplificar las tareas comunes. Ejecuta `just` sin argumentos para ver todos los comandos disponibles.
-
-### Inicio rápido con just
-
-El proyecto tiene varios comandos de just, pero los más comunes que engloban varios comandos dentro de una sola tarea son:
-
-```bash
-just setup   # Primera vez: copia .env, instala dependencias, levanta la BD y activa hooks; también se puede usar para aplicar migraciones
-just install # Cuando se añaden nuevas dependencias: instala todas las dependencias (backend y frontend)
-just dev     # Inicia backend y frontend en modo desarrollo
-```
-
-### Referencia de comandos
-
-| Comando              | Descripción                                                        |
-| -------------------- | ------------------------------------------------------------------ |
-| `just setup`         | Configura el proyecto por primera vez (`.env`, deps, BD, migraciones, hooks) |
-| `just install`       | Instala todas las dependencias (backend y frontend)                |
-| `just install-backend` | Instala deps del backend y regenera el cliente de Prisma         |
-| `just install-frontend` | Instala deps del frontend                                       |
-| `just dev`           | Inicia backend y frontend en modo desarrollo (BD debe estar activa)|
-| `just db-setup`      | Levanta la BD y aplica las migraciones de Prisma                   |
-| `just db-up`         | Levanta PostgreSQL en Docker                                        |
-| `just db-down`       | Detiene los contenedores de Docker                                 |
-| `just hooks`         | Instala los git hooks con Lefthook                                 |
-
-## Inicio Rápido
-
-### Clonar el repositorio
-
-```bash
-git clone <repository-url>
-cd sgoa-projects
-```
-
-### Configurar y ejecutar cada componente
-
-#### Backend
-
-```bash
-cd backend
-cp .env.example .env
-# Editar .env con tus configuraciones
-pnpm install
-pnpm prisma generate
-pnpm prisma migrate dev
-pnpm run start:dev
-```
-
-#### Frontend
-
-```bash
-cd frontend
-cp .env.template .env
-# Editar .env con tus configuraciones
-npm install
-npm run dev
-```
-
-#### Planificador IA
-
-```bash
-cd planificador_ia
-python -m venv venv
-source venv/bin/activate  # Linux/macOS
-pip install -r requirements.txt
-uvicorn main:app --reload
-```
-
-## Estructura del Proyecto
-
-```
-sgoa-projects/
-├── backend/              # API REST con NestJS
-│   ├── src/
-│   │   ├── modules/      # Módulos de la aplicación
-│   │   └── main.ts
-│   └── package.json
-│
-├── frontend/             # Aplicación web con React
-│   ├── src/
-│   │   ├── app/          # Configuración y router
-│   │   ├── components/
-│   │   └── features/
-│   └── package.json
-│
-├── planificador_ia/      # API de optimización
-│   ├── main.py
-│   └── requirements.txt
-│
-└── README.md
-```
-
-## Documentación
-
-- [Backend](./backend/README.md)
-- [Frontend](./frontend/README.md)
-- [Planificador IA](./planificador_ia/README.md)
-- [Modo Offline del Monitor](./docs/offline-mode.md)
-
-## Variables de Entorno
-
-### Backend
-
-| Variable       | Descripción                 |
-| -------------- | --------------------------- |
-| `PORT`         | Puerto del servidor         |
-| `DATABASE_URL` | URL de PostgreSQL           |
-| `AT_SECRET`    | Clave JWT access token      |
-| `RT_SECRET`    | Clave JWT refresh token     |
-| `CLOUDINARY_*` | Configuración de Cloudinary |
-| `FE_URL`       | URL del frontend            |
-
-### Frontend
-
-| Variable       | Descripción           |
-| -------------- | --------------------- |
-| `VITE_API_URL` | URL de la API backend |
-
-### Planificador IA
-
-| Variable                            | Descripción            |
-| ----------------------------------- | ---------------------- |
-| Configuración en `requirements.txt` | Dependencias de Python |
+> Proyecto desarrollado en la clase de **Tópicos Especiales y Avanzados** — II PAC 2025 & 2026.
