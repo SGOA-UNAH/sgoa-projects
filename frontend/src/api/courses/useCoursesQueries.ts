@@ -6,7 +6,7 @@ import {
 } from './courses.api';
 import { STALE_TIME } from '@config';
 import { usePaginationParams } from '@shared';
-import { coursesKeys } from './courses.keys';
+import { coursesKeys, courseClassroomsKeys } from './courses.keys';
 import { academicAssignmentCoordinatorKeys } from '../assignment-reports';
 
 export const useGetCoursesByCenterDepartment = (
@@ -14,13 +14,10 @@ export const useGetCoursesByCenterDepartment = (
 	periodId: string
 ) =>
 	useQuery({
-		queryKey: [
-			'courseClassrooms',
-			'centerDepartment',
+		queryKey: courseClassroomsKeys.centerDepartment(
 			centerDepartmentId,
-			'period',
-			periodId,
-		],
+			periodId
+		),
 		queryFn: () =>
 			courseClassroomsApi.getAllByCenterDepartment(
 				centerDepartmentId,
@@ -35,7 +32,7 @@ export const useGetCoursesByCenterDepartment = (
 
 export const useGetAllCourseClassrooms = () =>
 	useQuery({
-		queryKey: ['courseClassrooms', 'all'],
+		queryKey: courseClassroomsKeys.allList(),
 		queryFn: () => courseClassroomsApi.getAll(),
 		retry: false,
 		refetchOnWindowFocus: false,
@@ -45,7 +42,7 @@ export const useGetAllCourseClassrooms = () =>
 
 export const useGetCoursesByTeacher = (teacherId: string) =>
 	useQuery({
-		queryKey: ['courseClassrooms', 'teacher', teacherId],
+		queryKey: courseClassroomsKeys.teacher(teacherId),
 		queryFn: () => courseClassroomsApi.getByTeacher(teacherId),
 		enabled: Boolean(teacherId),
 		retry: false,
@@ -56,7 +53,7 @@ export const useGetCoursesByTeacher = (teacherId: string) =>
 
 export const useGetCourseClassroomById = (id?: string) =>
 	useQuery({
-		queryKey: ['courseClassrooms', 'detail', id ?? ''],
+		queryKey: courseClassroomsKeys.detail(id ?? ''),
 		queryFn: () => courseClassroomsApi.getCourseClassroomById(id!),
 		enabled: Boolean(id),
 		retry: false,
@@ -141,7 +138,7 @@ export const useGetAllCoursesAuthorityByPeriod = (
 
 export const useGetCourseById = (id: string) =>
 	useQuery({
-		queryKey: ['courses', 'detail', id],
+		queryKey: coursesKeys.detail(id),
 		queryFn: () => coursesApi.getCourseById(id),
 		enabled: Boolean(id),
 		retry: false,

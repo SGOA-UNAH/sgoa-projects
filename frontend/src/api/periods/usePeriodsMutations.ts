@@ -5,6 +5,7 @@ import {
 } from './periods.types';
 import { academicPeriodsApi } from './periods.api';
 import { academicPeriodsKeys } from './periods.keys';
+import { invalidatePeriodData } from '../invalidation';
 
 export const useCreateAcademicPeriod = () => {
 	const queryClient = useQueryClient();
@@ -12,10 +13,13 @@ export const useCreateAcademicPeriod = () => {
 	return useMutation({
 		mutationFn: (data: TCreateAcademicPeriodDto) =>
 			academicPeriodsApi.createAcademicPeriod(data),
-		onSuccess: () => {
-			queryClient.invalidateQueries({
-				queryKey: academicPeriodsKeys.all,
-			});
+		onSuccess: async () => {
+			await Promise.all([
+				queryClient.invalidateQueries({
+					queryKey: academicPeriodsKeys.all,
+				}),
+				invalidatePeriodData(),
+			]);
 		},
 	});
 };
@@ -31,13 +35,16 @@ export const useUpdateAcademicPeriod = () => {
 			id: string;
 			data: TUpdateAcademicPeriodDto;
 		}) => academicPeriodsApi.updateAcademicPeriod(id, data),
-		onSuccess: (_, variables) => {
-			queryClient.invalidateQueries({
-				queryKey: academicPeriodsKeys.all,
-			});
-			queryClient.invalidateQueries({
-				queryKey: academicPeriodsKeys.detail(variables.id),
-			});
+		onSuccess: async (_, variables) => {
+			await Promise.all([
+				queryClient.invalidateQueries({
+					queryKey: academicPeriodsKeys.all,
+				}),
+				queryClient.invalidateQueries({
+					queryKey: academicPeriodsKeys.detail(variables.id),
+				}),
+				invalidatePeriodData(),
+			]);
 		},
 	});
 };
@@ -47,10 +54,13 @@ export const useDeleteAcademicPeriod = () => {
 
 	return useMutation({
 		mutationFn: (id: string) => academicPeriodsApi.deleteAcademicPeriod(id),
-		onSuccess: () => {
-			queryClient.invalidateQueries({
-				queryKey: academicPeriodsKeys.all,
-			});
+		onSuccess: async () => {
+			await Promise.all([
+				queryClient.invalidateQueries({
+					queryKey: academicPeriodsKeys.all,
+				}),
+				invalidatePeriodData(),
+			]);
 		},
 	});
 };

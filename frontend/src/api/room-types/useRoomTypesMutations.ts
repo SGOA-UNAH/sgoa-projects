@@ -9,7 +9,7 @@ export const useCreateRoomType = () =>
 			roomTypesApi.createRoomType(body),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({ queryKey: roomTypesKeys.all });
+			await queryClient.invalidateQueries({ queryKey: roomTypesKeys.all });
 		},
 	});
 
@@ -24,7 +24,7 @@ export const useUpdateRoomType = () => {
 		}) => roomTypesApi.updateRoomType({ id, body }),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({ queryKey: roomTypesKeys.all });
+			await queryClient.invalidateQueries({ queryKey: roomTypesKeys.all });
 		},
 	});
 
@@ -36,7 +36,7 @@ export const useDeleteRoomType = () => {
 		mutationFn: (id: string) => roomTypesApi.deleteRoomType(id),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({ queryKey: roomTypesKeys.all });
+			await queryClient.invalidateQueries({ queryKey: roomTypesKeys.all });
 		},
 	});
 

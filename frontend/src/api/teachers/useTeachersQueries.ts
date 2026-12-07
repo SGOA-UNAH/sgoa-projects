@@ -145,7 +145,6 @@ export const useGetTeachersCoordinator = (
 			),
 		enabled: Boolean(centerDepartmentId),
 		staleTime: STALE_TIME.MEDIUM,
-		refetchOnMount: false,
 		select: res => res.data,
 	});
 };

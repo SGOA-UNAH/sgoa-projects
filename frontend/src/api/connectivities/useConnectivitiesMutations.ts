@@ -9,7 +9,7 @@ export const useCreateConnectivity = () =>
 			connectivitiesApi.createConnectivity(body),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({
+			await queryClient.invalidateQueries({
 				queryKey: connectivitiesKeys.all,
 			});
 		},
@@ -26,7 +26,7 @@ export const useUpdateConnectivity = () => {
 		}) => connectivitiesApi.updateConnectivity({ id, body }),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({
+			await queryClient.invalidateQueries({
 				queryKey: connectivitiesKeys.all,
 			});
 		},
@@ -40,7 +40,7 @@ export const useDeleteConnectivity = () => {
 		mutationFn: (id: string) => connectivitiesApi.deleteConnectivity(id),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({
+			await queryClient.invalidateQueries({
 				queryKey: connectivitiesKeys.all,
 			});
 		},

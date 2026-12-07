@@ -3,6 +3,7 @@ import { complementaryActivitiesApi } from './activities.api';
 import { alertSuccess } from '@shared';
 import { queryClient } from '@config/lib';
 import { academicAssignmentReportsKeys } from '../assignment-reports';
+import { invalidateAcademicData } from '../invalidation';
 
 export const useCreateComplementaryActivity = (reportId: string) => {
 	const { mutateAsync, isPending } = useMutation({
@@ -18,6 +19,7 @@ export const useCreateComplementaryActivity = (reportId: string) => {
 			await queryClient.invalidateQueries({
 				queryKey: academicAssignmentReportsKeys.report(reportId),
 			});
+			await invalidateAcademicData();
 		},
 	});
 
@@ -44,6 +46,7 @@ export const useUpdateComplementaryActivity = (reportId: string) => {
 			await queryClient.invalidateQueries({
 				queryKey: academicAssignmentReportsKeys.report(reportId),
 			});
+			await invalidateAcademicData();
 		},
 	});
 
@@ -67,6 +70,7 @@ export const useDeleteComplementaryActivity = (reportId: string) => {
 			await queryClient.invalidateQueries({
 				queryKey: academicAssignmentReportsKeys.report(reportId),
 			});
+			await invalidateAcademicData();
 		},
 	});
 

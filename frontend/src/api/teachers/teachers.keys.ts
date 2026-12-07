@@ -6,7 +6,7 @@ export const teachersKeys = {
 	autocomplete: (searchTerm: string) =>
 		[...teachersKeys.all, 'autocomplete', searchTerm] as const,
 	details: () => [...teachersKeys.all, 'detail'] as const,
-	detail: (id: string) => ['teacher-detail', id] as const,
+	detail: (id: string) => [...teachersKeys.details(), id] as const,
 	position: () => [...teachersKeys.all, 'position'] as const,
 	coordinator: (
 		page: number = 1,
@@ -26,7 +26,7 @@ export const coordinatorsKeys = {
 	all: ['coordinators'] as const,
 	lists: () => [...coordinatorsKeys.all, 'list'] as const,
 	list: (page: number) => [...coordinatorsKeys.all, { page }] as const,
-	my: ['coordinations'] as const,
+	my: ['coordinators', 'my'] as const,
 };
 
 // Categorías de Docentes

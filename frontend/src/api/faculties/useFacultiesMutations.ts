@@ -3,15 +3,14 @@ import { useMutation } from '@tanstack/react-query';
 import { alertSuccess } from '@shared/utils';
 import { TCreateFaculty, TUpdateFaculty } from '@features/admin';
 import { facultiesApi, facultiesKeys } from '../../api';
+import { invalidateStructureData } from '../invalidation';
 
 export const useCreateFaculty = () =>
 	useMutation({
 		mutationFn: (body: TCreateFaculty) => facultiesApi.createFaculty(body),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({
-				queryKey: facultiesKeys.all,
-			});
+			await invalidateStructureData();
 		},
 	});
 
@@ -25,12 +24,10 @@ export const useUpdateFaculty = (facultyId: string) => {
 			alertSuccess(res);
 
 			await Promise.all([
-				queryClient.removeQueries({
-					queryKey: facultiesKeys.all,
-				}),
-				queryClient.removeQueries({
+				queryClient.invalidateQueries({
 					queryKey: facultiesKeys.detail(facultyId),
 				}),
+				invalidateStructureData(),
 			]);
 		},
 	});
@@ -45,12 +42,10 @@ export const useDeleteFacultyMutation = (facultyId: string) => {
 			alertSuccess(res);
 
 			await Promise.all([
-				queryClient.removeQueries({
-					queryKey: facultiesKeys.all,
-				}),
-				queryClient.removeQueries({
+				queryClient.invalidateQueries({
 					queryKey: facultiesKeys.detail(facultyId),
 				}),
+				invalidateStructureData(),
 			]);
 		},
 	});

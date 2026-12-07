@@ -60,7 +60,7 @@ export const useCreatePcType = () =>
 			pcTypesApi.createPcType(body),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({
+			await queryClient.invalidateQueries({
 				queryKey: pcTypesKeys.all,
 			});
 		},
@@ -77,7 +77,7 @@ export const useUpdatePcType = () => {
 		}) => pcTypesApi.updatePcType({ id, body }),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({
+			await queryClient.invalidateQueries({
 				queryKey: pcTypesKeys.all,
 			});
 		},
@@ -90,7 +90,7 @@ export const useDeletePcType = () => {
 		mutationFn: (id: string) => pcTypesApi.deletePcType(id),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({
+			await queryClient.invalidateQueries({
 				queryKey: pcTypesKeys.all,
 			});
 		},
@@ -104,7 +104,7 @@ export const useCreateMonitorType = () =>
 			monitorTypesApi.createMonitorType(body),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({
+			await queryClient.invalidateQueries({
 				queryKey: monitorTypesKeys.all,
 			});
 		},
@@ -121,7 +121,7 @@ export const useUpdateMonitorType = () => {
 		}) => monitorTypesApi.updateMonitorType({ id, body }),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({
+			await queryClient.invalidateQueries({
 				queryKey: monitorTypesKeys.all,
 			});
 		},
@@ -134,7 +134,7 @@ export const useDeleteMonitorType = () => {
 		mutationFn: (id: string) => monitorTypesApi.deleteMonitorType(id),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({
+			await queryClient.invalidateQueries({
 				queryKey: monitorTypesKeys.all,
 			});
 		},
@@ -148,7 +148,7 @@ export const useCreateMonitorSize = () =>
 			monitorSizesApi.createMonitorSize(body),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({
+			await queryClient.invalidateQueries({
 				queryKey: monitorSizesKeys.all,
 			});
 		},
@@ -165,7 +165,7 @@ export const useUpdateMonitorSize = () => {
 		}) => monitorSizesApi.updateMonitorSize({ id, body }),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({
+			await queryClient.invalidateQueries({
 				queryKey: monitorSizesKeys.all,
 			});
 		},
@@ -178,7 +178,7 @@ export const useDeleteMonitorSize = () => {
 		mutationFn: (id: string) => monitorSizesApi.deleteMonitorSize(id),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({
+			await queryClient.invalidateQueries({
 				queryKey: monitorSizesKeys.all,
 			});
 		},

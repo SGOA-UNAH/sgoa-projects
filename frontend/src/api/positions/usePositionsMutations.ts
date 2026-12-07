@@ -3,6 +3,7 @@ import { useMutation } from '@tanstack/react-query';
 import { alertSuccess } from '@shared/utils';
 import { TCreatePosition, TUpdatePosition } from '@features/admin';
 import { positionsApi, positionsKeys, TOutputPosition } from './';
+import { invalidateUsersData } from '../invalidation';
 
 type TPositionsCache = Awaited<
 	ReturnType<typeof positionsApi.getAllPositionsForTable>
@@ -34,6 +35,7 @@ export const useCreatePosition = () =>
 
 			await Promise.all([
 				queryClient.invalidateQueries({ queryKey: positionsKeys.all }),
+				invalidateUsersData(),
 			]);
 		},
 	});
@@ -52,6 +54,7 @@ export const useUpdatePosition = (positionId: string) => {
 				queryClient.invalidateQueries({
 					queryKey: positionsKeys.detail(positionId),
 				}),
+				invalidateUsersData(),
 			]);
 		},
 	});
@@ -96,6 +99,7 @@ export const useDeletePositionMutation = (positionId: string) => {
 				queryClient.invalidateQueries({
 					queryKey: positionsKeys.detail(positionId),
 				}),
+				invalidateUsersData(),
 			]);
 		},
 	});

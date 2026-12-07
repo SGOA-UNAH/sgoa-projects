@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import { useQueryClient } from '@tanstack/react-query';
+import { queryClient } from '@config/lib';
 import {
 	courseClassroomsApi,
 	coursesApi,
@@ -11,42 +11,30 @@ import {
 	IUpdateCourse,
 	IUpdateCourseClassroom,
 } from './courses.interfaces';
-import { queryClient } from '@config';
-import { coursesKeys } from './courses.keys';
 import { TCourseStadisticOmit } from './courses.types';
-import {
-	academicAssignmentCoordinatorKeys,
-	academicAssignmentReportsKeys,
-} from '../assignment-reports';
+import { academicAssignmentReportsKeys } from '../assignment-reports';
+import { invalidateAcademicData } from '../invalidation';
 
 // Actualiza una clase
-export const useUpdateCourse = () => {
-	const queryClient = useQueryClient();
-
-	return useMutation({
+export const useUpdateCourse = () =>
+	useMutation({
 		mutationFn: ({ id, data }: { id: string; data: IUpdateCourse }) =>
 			coursesApi.updateCourse(id, data),
 		onSuccess: async res => {
 			await alertSuccess(res);
-
-			await queryClient.invalidateQueries({ queryKey: ['courses'] });
+			await invalidateAcademicData();
 		},
 	});
-};
 
 // Crea una nueva clase
-export const useCreateCourse = () => {
-	const queryClient = useQueryClient();
-
-	return useMutation({
+export const useCreateCourse = () =>
+	useMutation({
 		mutationFn: (data: ICreateCourse) => coursesApi.createCourse(data),
 		onSuccess: async res => {
 			await alertSuccess(res);
-
-			await queryClient.invalidateQueries({ queryKey: ['courses'] });
+			await invalidateAcademicData();
 		},
 	});
-};
 
 // Eliminar una sección de clase
 export const useDeleteCourseClassroom = () => {
@@ -60,15 +48,7 @@ export const useDeleteCourseClassroom = () => {
 				// Ignore alert errors
 			}
 
-			await Promise.all([
-				queryClient.invalidateQueries({ queryKey: coursesKeys.all }),
-				queryClient.invalidateQueries({
-					queryKey: academicAssignmentReportsKeys.all,
-				}),
-				queryClient.invalidateQueries({
-					queryKey: academicAssignmentCoordinatorKeys.all,
-				}),
-			]);
+			await invalidateAcademicData();
 		},
 	});
 
@@ -80,8 +60,6 @@ export const useDeleteCourseClassroom = () => {
 
 // Actualiza los datos de una sección de clase (fila de planificación)
 export const useUpdateCourseClassroom = () => {
-	const queryClient = useQueryClient();
-
 	return useMutation({
 		mutationFn: ({
 			id,
@@ -90,25 +68,14 @@ export const useUpdateCourseClassroom = () => {
 			id: string;
 			data: IUpdateCourseClassroom;
 		}) => courseClassroomsApi.updateCourseClassroom(id, data),
-		onSuccess: async (res, { id }) => {
+		onSuccess: async res => {
 			try {
 				await alertSuccess(res);
 			} catch {
 				// Ignorar los errores
 			}
 
-			await Promise.all([
-				queryClient.invalidateQueries({ queryKey: coursesKeys.all }),
-				queryClient.invalidateQueries({
-					queryKey: ['courseClassrooms', 'detail', id],
-				}),
-				queryClient.invalidateQueries({
-					queryKey: academicAssignmentReportsKeys.all,
-				}),
-				queryClient.invalidateQueries({
-					queryKey: academicAssignmentCoordinatorKeys.all,
-				}),
-			]);
+			await invalidateAcademicData();
 		},
 	});
 };
@@ -134,17 +101,7 @@ export const useChangeTeacherCourseClassroom = () => {
 				// Ignore alert errors
 			}
 
-			await Promise.all([
-				queryClient.invalidateQueries({
-					queryKey: coursesKeys.all,
-				}),
-				queryClient.invalidateQueries({
-					queryKey: academicAssignmentReportsKeys.all,
-				}),
-				queryClient.invalidateQueries({
-					queryKey: academicAssignmentCoordinatorKeys.all,
-				}),
-			]);
+			await invalidateAcademicData();
 		},
 	});
 
@@ -171,6 +128,7 @@ export const useUpdateCourseStadistic = (reportId: string) => {
 				// Ignore alert errors
 			}
 
+			await invalidateAcademicData();
 			await queryClient.invalidateQueries({
 				queryKey: academicAssignmentReportsKeys.report(reportId),
 			});

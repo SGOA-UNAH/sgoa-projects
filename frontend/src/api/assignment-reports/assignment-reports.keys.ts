@@ -18,7 +18,10 @@ export const academicAssignmentReportsKeys = {
 
 export const academicAssignmentCoordinatorKeys = {
 	all: ['academic-assignment-coordinator'] as const,
-	onlyPeriods: ['academic-assignment-coordinator-periods'] as const,
+	onlyPeriods: [
+		'academic-assignment-coordinator',
+		'only-periods',
+	] as const,
 	period: (periodId: string) =>
 		[...academicAssignmentCoordinatorKeys.all, 'period', periodId] as const,
 	periodCenter: (periodId: string, centerDepartmentId: string) =>

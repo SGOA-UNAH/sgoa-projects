@@ -53,6 +53,7 @@ import {
 	pcTypesKeys,
 	monitorTypesKeys,
 	monitorSizesKeys,
+	pcEquipmentsKeys,
 } from '@api/pc-equipments';
 import { useGetAllShifts, shiftsApi, shiftsKeys } from '@api/shifts';
 import {
@@ -60,6 +61,10 @@ import {
 	audioEquipmentsApi,
 	audioEquipmentsKeys,
 } from '@api/audio-equipments';
+import {
+	invalidateInfrastructureData,
+	invalidateUsersData,
+} from '@api/invalidation';
 
 type EntityConfig = {
 	fieldKey: string;
@@ -194,6 +199,7 @@ export const Catalog = () => {
 					queryClient.invalidateQueries({
 						queryKey: teacherCategoriesKeys.all,
 					});
+					invalidateUsersData();
 					const fulfilled = results
 						.slice(0, createItems.length)
 						.filter(r => r.status === 'fulfilled');
@@ -241,6 +247,7 @@ export const Catalog = () => {
 					queryClient.invalidateQueries({
 						queryKey: contractTypesKeys.all,
 					});
+					invalidateUsersData();
 					const fulfilled = results
 						.slice(0, createItems.length)
 						.filter(r => r.status === 'fulfilled');
@@ -378,6 +385,7 @@ export const Catalog = () => {
 					queryClient.invalidateQueries({
 						queryKey: roomTypesKeys.all,
 					});
+					invalidateInfrastructureData();
 					const fulfilled = results
 						.slice(0, createItems.length)
 						.filter(r => r.status === 'fulfilled');
@@ -425,6 +433,7 @@ export const Catalog = () => {
 					queryClient.invalidateQueries({
 						queryKey: connectivitiesKeys.all,
 					});
+					invalidateInfrastructureData();
 					const fulfilled = results
 						.slice(0, createItems.length)
 						.filter(r => r.status === 'fulfilled');
@@ -469,6 +478,9 @@ export const Catalog = () => {
 					]);
 					queryClient.invalidateQueries({
 						queryKey: pcTypesKeys.all,
+					});
+					queryClient.invalidateQueries({
+						queryKey: pcEquipmentsKeys.all,
 					});
 					const fulfilled = results
 						.slice(0, createItems.length)
@@ -517,6 +529,9 @@ export const Catalog = () => {
 					queryClient.invalidateQueries({
 						queryKey: monitorTypesKeys.all,
 					});
+					queryClient.invalidateQueries({
+						queryKey: pcEquipmentsKeys.all,
+					});
 					const fulfilled = results
 						.slice(0, createItems.length)
 						.filter(r => r.status === 'fulfilled');
@@ -564,6 +579,9 @@ export const Catalog = () => {
 					queryClient.invalidateQueries({
 						queryKey: monitorSizesKeys.all,
 					});
+					queryClient.invalidateQueries({
+						queryKey: pcEquipmentsKeys.all,
+					});
 					const fulfilled = results
 						.slice(0, createItems.length)
 						.filter(r => r.status === 'fulfilled');
@@ -609,6 +627,7 @@ export const Catalog = () => {
 					queryClient.invalidateQueries({
 						queryKey: shiftsKeys.all,
 					});
+					invalidateUsersData();
 					const fulfilled = results
 						.slice(0, createItems.length)
 						.filter(r => r.status === 'fulfilled');

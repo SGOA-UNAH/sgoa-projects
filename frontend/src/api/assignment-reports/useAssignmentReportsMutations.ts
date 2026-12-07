@@ -5,9 +5,8 @@ import {
 	IViewAcademicAssignmentParams,
 } from './assignment-reports.interfaces';
 import { alertSuccess } from '@shared';
-import { queryClient } from '@config/lib';
-import { coursesKeys } from '../courses';
 import { academicAssignmentReportsApi } from './assignment-reports.api';
+import { invalidateAcademicData } from '../invalidation';
 
 export const useCreateAcademicAssignmentMutation = () => {
 	return useMutation({
@@ -19,7 +18,10 @@ export const useCreateAcademicAssignmentMutation = () => {
 				centerDepartmentId,
 				formData
 			),
-		onSuccess: alertSuccess,
+		onSuccess: async res => {
+			alertSuccess(res);
+			await invalidateAcademicData();
+		},
 	});
 };
 
@@ -35,10 +37,7 @@ export const useCreateAcademicAssignmentArrayMutation = () => {
 			),
 		onSuccess: async res => {
 			alertSuccess(res);
-
-			await queryClient.invalidateQueries({
-				queryKey: coursesKeys.all,
-			});
+			await invalidateAcademicData();
 		},
 	});
 };

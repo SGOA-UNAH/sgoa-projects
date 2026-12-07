@@ -9,7 +9,7 @@ export const useCreateCondition = () =>
 			conditionsApi.createCondition(body),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({ queryKey: conditionsKeys.all });
+			await queryClient.invalidateQueries({ queryKey: conditionsKeys.all });
 		},
 	});
 
@@ -19,7 +19,7 @@ export const useUpdateCondition = () => {
 			conditionsApi.updateCondition({ id, body }),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({ queryKey: conditionsKeys.all });
+			await queryClient.invalidateQueries({ queryKey: conditionsKeys.all });
 		},
 	});
 
@@ -31,7 +31,7 @@ export const useDeleteCondition = () => {
 		mutationFn: (id: string) => conditionsApi.deleteCondition(id),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({ queryKey: conditionsKeys.all });
+			await queryClient.invalidateQueries({ queryKey: conditionsKeys.all });
 		},
 	});
 

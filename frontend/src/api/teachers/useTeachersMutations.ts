@@ -5,6 +5,10 @@ import { alertSuccess } from '@shared';
 import { teacherCategoriesApi, teachingSessionsApi } from './teachers.api';
 import { TTeachingSessionOmit } from './teachers.types';
 import { teacherCategoriesKeys } from './teachers.keys';
+import {
+	invalidateAcademicData,
+	invalidateUsersData,
+} from '../invalidation';
 
 export const useUpdateTeachingSession = (reportId: string) => {
 	const { mutateAsync } = useMutation({
@@ -26,6 +30,7 @@ export const useUpdateTeachingSession = (reportId: string) => {
 			await queryClient.invalidateQueries({
 				queryKey: academicAssignmentReportsKeys.report(reportId),
 			});
+			await invalidateAcademicData();
 		},
 	});
 
@@ -40,9 +45,12 @@ export const useCreateTeacherCategory = () =>
 			teacherCategoriesApi.createTeacherCategory(body),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.invalidateQueries({
-				queryKey: teacherCategoriesKeys.all,
-			});
+			await Promise.all([
+				queryClient.invalidateQueries({
+					queryKey: teacherCategoriesKeys.all,
+				}),
+				invalidateUsersData(),
+			]);
 		},
 	});
 
@@ -52,9 +60,12 @@ export const useUpdateTeacherCategory = () => {
 			teacherCategoriesApi.updateTeacherCategory({ id, body }),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.invalidateQueries({
-				queryKey: teacherCategoriesKeys.all,
-			});
+			await Promise.all([
+				queryClient.invalidateQueries({
+					queryKey: teacherCategoriesKeys.all,
+				}),
+				invalidateUsersData(),
+			]);
 		},
 	});
 
@@ -67,9 +78,12 @@ export const useDeleteTeacherCategory = () => {
 			teacherCategoriesApi.deleteTeacherCategory(id),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.invalidateQueries({
-				queryKey: teacherCategoriesKeys.all,
-			});
+			await Promise.all([
+				queryClient.invalidateQueries({
+					queryKey: teacherCategoriesKeys.all,
+				}),
+				invalidateUsersData(),
+			]);
 		},
 	});
 

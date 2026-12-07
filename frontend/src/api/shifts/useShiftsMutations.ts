@@ -2,13 +2,17 @@ import { queryClient } from '@config/lib';
 import { useMutation } from '@tanstack/react-query';
 import { alertSuccess } from '@shared/utils';
 import { shiftsApi, shiftsKeys } from '.';
+import { invalidateUsersData } from '../invalidation';
 
 export const useCreateShift = () =>
 	useMutation({
 		mutationFn: (body: { name: string }) => shiftsApi.createShift(body),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.invalidateQueries({ queryKey: shiftsKeys.all });
+			await Promise.all([
+				queryClient.invalidateQueries({ queryKey: shiftsKeys.all }),
+				invalidateUsersData(),
+			]);
 		},
 	});
 
@@ -18,7 +22,10 @@ export const useUpdateShift = () => {
 			shiftsApi.updateShift({ id, body }),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.invalidateQueries({ queryKey: shiftsKeys.all });
+			await Promise.all([
+				queryClient.invalidateQueries({ queryKey: shiftsKeys.all }),
+				invalidateUsersData(),
+			]);
 		},
 	});
 
@@ -30,7 +37,10 @@ export const useDeleteShift = () => {
 		mutationFn: (id: string) => shiftsApi.deleteShift(id),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.invalidateQueries({ queryKey: shiftsKeys.all });
+			await Promise.all([
+				queryClient.invalidateQueries({ queryKey: shiftsKeys.all }),
+				invalidateUsersData(),
+			]);
 		},
 	});
 

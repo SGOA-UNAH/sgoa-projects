@@ -9,9 +9,8 @@ import {
 } from './degrees.types';
 import { degreesApi } from './degrees.api';
 import { queryClient } from '@config';
-import { usersKeys } from '../users';
-import { teachersKeys } from '../teachers';
 import { postgradKeys, undergradKeys } from './degrees.keys';
+import { invalidateUsersData } from '../invalidation';
 
 type MutationBody<T> = { body: T };
 
@@ -53,25 +52,12 @@ export const useManageTeacherDegrees = <
 		onSuccess: async res => {
 			alertSuccess(res);
 
-			const refetchQueries = [
-				queryClient.refetchQueries({
-					queryKey: usersKeys.all,
-					// refetchType: 'active',
+			await Promise.all([
+				invalidateUsersData(),
+				queryClient.invalidateQueries({
+					queryKey: ['teacher', 'detail', userId],
 				}),
-				queryClient.refetchQueries({
-					queryKey: teachersKeys.detail(userId),
-				}),
-				queryClient.refetchQueries({
-					queryKey: teachersKeys.all,
-					// refetchType: 'active',
-				}),
-				queryClient.refetchQueries({
-					queryKey: ['teacher', 'coordinator'],
-					// refetchType: 'active',
-				}),
-			];
-
-			await Promise.all(refetchQueries);
+			]);
 		},
 	});
 
@@ -89,9 +75,12 @@ export const useCreateUndergrad = () =>
 			degreesApi.createUndergrad(body),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.invalidateQueries({
-				queryKey: undergradKeys.all,
-			});
+			await Promise.all([
+				queryClient.invalidateQueries({
+					queryKey: undergradKeys.all,
+				}),
+				invalidateUsersData(),
+			]);
 		},
 	});
 
@@ -106,6 +95,7 @@ export const useUpdateUndergrad = (undergradId: string) => {
 				queryClient.invalidateQueries({
 					queryKey: undergradKeys.detail(undergradId),
 				}),
+				invalidateUsersData(),
 			]);
 		},
 	});
@@ -122,6 +112,7 @@ export const useDeleteUndergrad = (undergradId: string) => {
 				queryClient.invalidateQueries({
 					queryKey: undergradKeys.detail(undergradId),
 				}),
+				invalidateUsersData(),
 			]);
 		},
 	});
@@ -136,7 +127,10 @@ export const useCreatePostgrad = () =>
 			degreesApi.createPostgrad(body),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.invalidateQueries({ queryKey: postgradKeys.all });
+			await Promise.all([
+				queryClient.invalidateQueries({ queryKey: postgradKeys.all }),
+				invalidateUsersData(),
+			]);
 		},
 	});
 
@@ -151,6 +145,7 @@ export const useUpdatePostgrad = (postgradId: string) => {
 				queryClient.invalidateQueries({
 					queryKey: postgradKeys.detail(postgradId),
 				}),
+				invalidateUsersData(),
 			]);
 		},
 	});
@@ -167,6 +162,7 @@ export const useDeletePostgrad = (postgradId: string) => {
 				queryClient.invalidateQueries({
 					queryKey: postgradKeys.detail(postgradId),
 				}),
+				invalidateUsersData(),
 			]);
 		},
 	});

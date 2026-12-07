@@ -3,6 +3,19 @@ import { useMutation } from '@tanstack/react-query';
 import { alertSuccess } from '@shared/utils';
 import { TCreateDepartment, TUpdateDepartment } from '@features/admin';
 import { departmentsApi, departmentsKeys } from '../../api';
+import { invalidateStructureData } from '../invalidation';
+
+const invalidateDepartment = (departmentId?: string) =>
+	Promise.all([
+		...(departmentId
+			? [
+					queryClient.invalidateQueries({
+						queryKey: departmentsKeys.detail(departmentId),
+					}),
+				]
+			: []),
+		invalidateStructureData(),
+	]);
 
 export const useCreateDepartment = () =>
 	useMutation({
@@ -10,15 +23,7 @@ export const useCreateDepartment = () =>
 			departmentsApi.createDepartment(body),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await Promise.all([
-				queryClient.removeQueries({
-					queryKey: departmentsKeys.all,
-				}),
-				queryClient.removeQueries({
-					queryKey: departmentsKeys.allForTable,
-				}),
-				//todo: verificar si se ocuparia invalidar en mas lugares
-			]);
+			await invalidateDepartment();
 		},
 	});
 
@@ -30,19 +35,7 @@ export const useUpdateDepartment = (departmentId: string) => {
 			action({ id, body }),
 		onSuccess: async res => {
 			alertSuccess(res);
-
-			await Promise.all([
-				queryClient.removeQueries({
-					queryKey: departmentsKeys.all,
-				}),
-				queryClient.removeQueries({
-					queryKey: departmentsKeys.allForTable,
-				}),
-				queryClient.removeQueries({
-					queryKey: departmentsKeys.detail(departmentId),
-				}),
-				//todo: verificar si se ocuparia invalidar en mas lugares
-			]);
+			await invalidateDepartment(departmentId);
 		},
 	});
 
@@ -54,19 +47,7 @@ export const useDeleteDepartmentMutation = (departmentId: string) => {
 		mutationFn: (id: string) => departmentsApi.deleteDepartment(id),
 		onSuccess: async res => {
 			alertSuccess(res);
-
-			await Promise.all([
-				queryClient.removeQueries({
-					queryKey: departmentsKeys.all,
-				}),
-				queryClient.removeQueries({
-					queryKey: departmentsKeys.allForTable,
-				}),
-				queryClient.removeQueries({
-					queryKey: departmentsKeys.detail(departmentId),
-				}),
-				//todo: verificar si se ocuparia invalidar en mas lugares
-			]);
+			await invalidateDepartment(departmentId);
 		},
 	});
 

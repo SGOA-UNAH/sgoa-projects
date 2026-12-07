@@ -13,14 +13,9 @@ export const useCreateAirConditioner = () =>
 		mutationFn: (body: TCreateAirConditioner) =>
 			airConditionersApi.createAirConditioner(body),
 		onSuccess: async res => {
-			await Promise.all([
-				queryClient.removeQueries({
-					queryKey: airConditionersKeys.all,
-				}),
-				queryClient.removeQueries({
-					queryKey: airConditionersKeys.list(),
-				}),
-			]);
+			await queryClient.invalidateQueries({
+				queryKey: airConditionersKeys.all,
+			});
 			alertSuccess(res);
 		},
 	});

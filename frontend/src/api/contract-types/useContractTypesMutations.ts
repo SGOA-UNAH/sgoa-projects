@@ -2,6 +2,7 @@ import { queryClient } from '@config/lib';
 import { useMutation } from '@tanstack/react-query';
 import { alertSuccess } from '@shared/utils';
 import { contractTypesApi, contractTypesKeys } from '.';
+import { invalidateUsersData } from '../invalidation';
 
 export const useCreateContractType = () =>
 	useMutation({
@@ -9,9 +10,12 @@ export const useCreateContractType = () =>
 			contractTypesApi.createContractType(body),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({
-				queryKey: contractTypesKeys.all,
-			});
+			await Promise.all([
+				queryClient.invalidateQueries({
+					queryKey: contractTypesKeys.all,
+				}),
+				invalidateUsersData(),
+			]);
 		},
 	});
 
@@ -21,9 +25,12 @@ export const useUpdateContractType = () => {
 			contractTypesApi.updateContractType({ id, body }),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({
-				queryKey: contractTypesKeys.all,
-			});
+			await Promise.all([
+				queryClient.invalidateQueries({
+					queryKey: contractTypesKeys.all,
+				}),
+				invalidateUsersData(),
+			]);
 		},
 	});
 
@@ -35,9 +42,12 @@ export const useDeleteContractType = () => {
 		mutationFn: (id: string) => contractTypesApi.deleteContractType(id),
 		onSuccess: async res => {
 			alertSuccess(res);
-			await queryClient.removeQueries({
-				queryKey: contractTypesKeys.all,
-			});
+			await Promise.all([
+				queryClient.invalidateQueries({
+					queryKey: contractTypesKeys.all,
+				}),
+				invalidateUsersData(),
+			]);
 		},
 	});
 
