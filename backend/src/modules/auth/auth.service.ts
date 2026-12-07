@@ -247,14 +247,27 @@ export class AuthService {
         'No se encontró un usuario asociado a este token.',
       );
 
-    await this.prisma.resetPasswordToken.update({
-      where: {
-        token, // el token es "unique"
-      },
-      data: {
-        isActive: false,
-      },
-    });
+    const hash = await argon.hash(password);
+
+    await this.prisma.$transaction([
+      this.prisma.user.update({
+        where: {
+          id: existsUser.id,
+        },
+        data: {
+          hash,
+          hashedRt: null,
+        },
+      }),
+      this.prisma.resetPasswordToken.update({
+        where: {
+          token, // el token es "unique"
+        },
+        data: {
+          isActive: false,
+        },
+      }),
+    ]);
 
     return new HttpException(
       'La contraseña ha sido restablecida correctamente.',

@@ -26,6 +26,42 @@ type ForgotPasswordAction = (variables: { email: string }) => Promise<unknown>;
 
 const askEmail = async (action: ForgotPasswordAction) => {
 	const Swal = (await import('sweetalert2')).default;
+	let isLoading = false;
+
+	const setLoading = (loading: boolean) => {
+		const confirmButton = Swal.getConfirmButton();
+		const cancelButton = Swal.getCancelButton();
+
+		if (loading) {
+			if (confirmButton) {
+				confirmButton.dataset.originalHtml = confirmButton.innerHTML;
+				confirmButton.innerHTML = `
+					<span class="inline-flex items-center gap-2">
+						<span class="size-4 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
+						Enviando...
+					</span>
+				`;
+				confirmButton.disabled = true;
+				confirmButton.style.opacity = '1';
+			}
+
+			cancelButton?.setAttribute('disabled', 'true');
+			return;
+		}
+
+		if (confirmButton) {
+			if (confirmButton.dataset.originalHtml) {
+				confirmButton.innerHTML = confirmButton.dataset.originalHtml;
+				delete confirmButton.dataset.originalHtml;
+			}
+
+			confirmButton.disabled = false;
+			confirmButton.style.opacity = '';
+		}
+
+		cancelButton?.removeAttribute('disabled');
+	};
+
 	await Swal.fire({
 		title: 'Recuperar contraseña',
 		input: 'email',
@@ -34,6 +70,9 @@ const askEmail = async (action: ForgotPasswordAction) => {
 		showCancelButton: true,
 		confirmButtonText: 'Enviar',
 		cancelButtonText: 'Cancelar',
+		allowOutsideClick: () => !isLoading,
+		allowEscapeKey: () => !isLoading,
+		allowEnterKey: () => !isLoading,
 		customClass: {
 			container: 'container-blur',
 			title: '!text-2xl/2 !m-5',
@@ -52,7 +91,19 @@ const askEmail = async (action: ForgotPasswordAction) => {
 			return null;
 		},
 		preConfirm: async email => {
-			await action({ email });
+			if (isLoading) return false;
+
+			isLoading = true;
+			setLoading(true);
+
+			try {
+				await action({ email });
+				return email;
+			} catch {
+				isLoading = false;
+				setLoading(false);
+				return false;
+			}
 		},
 	});
 };
