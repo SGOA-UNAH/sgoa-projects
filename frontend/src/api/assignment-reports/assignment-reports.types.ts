@@ -31,6 +31,7 @@ export type TAssignmentReport = {
 export type TPlanification = z.infer<typeof planificationSchema>;
 
 export type TPlanificationWithErrors = TPlanification & {
-	id: string | number;
+	id?: string | number;
+	originalIndex?: number;
 	errors: string[];
 };

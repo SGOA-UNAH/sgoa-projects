@@ -760,6 +760,7 @@ export class AssignmentReportsController {
     if (parsedData.coursesView.invalidElements.length > 0) {
       throw new BadRequestException({
         message: 'Algunos elementos no pasaron la validación',
+        courses: parsedData.coursesView.courses,
         invalidElements: parsedData.coursesView.invalidElements,
       });
     }
@@ -830,6 +831,7 @@ export class AssignmentReportsController {
     if (parsedData.coursesView.invalidElements.length > 0) {
       throw new BadRequestException({
         message: 'Algunos elementos no pasaron la validación',
+        courses: parsedData.coursesView.courses,
         invalidElements: parsedData.coursesView.invalidElements,
       });
     }

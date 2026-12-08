@@ -81,11 +81,26 @@ export const CreatePlanification = () => {
 
 	const handleDelete = (index: number) => {
 		setRows(rows.filter((_, i) => i !== index));
+		// Mantiene el resaltado alineado con los índices tras eliminar la fila.
+		setInvalidElements(prev =>
+			prev
+				.filter(el => el.originalIndex !== index)
+				.map(el =>
+					typeof el.originalIndex === 'number' &&
+					el.originalIndex > index
+						? { ...el, originalIndex: el.originalIndex - 1 }
+						: el
+				)
+		);
 	};
 
 	const handleSave = (data: TPlanification) => {
 		if (editingIndex !== null) {
 			setRows(rows.map((r, i) => (i === editingIndex ? data : r)));
+			// La fila corregida deja de estar resaltada.
+			setInvalidElements(prev =>
+				prev.filter(el => el.originalIndex !== editingIndex)
+			);
 		} else {
 			setRows([...rows, data]);
 		}
@@ -94,14 +109,9 @@ export const CreatePlanification = () => {
 
 	const handleUploadSuccess = (
 		uploadedData: TPlanification[],
-		invalidElements: TPlanificationWithErrors[],
-		addInvalidToTable: boolean = false
+		invalidElements: TPlanificationWithErrors[]
 	) => {
-		const rowsToSet = addInvalidToTable
-			? [...uploadedData, ...invalidElements]
-			: uploadedData;
-
-		setRows(rowsToSet);
+		setRows(uploadedData);
 
 		if (invalidElements.length) {
 			setInvalidElements([...invalidElements]);
@@ -140,18 +150,19 @@ export const CreatePlanification = () => {
 				onError: (error: unknown) => {
 					const axiosError = error as AxiosError<{
 						data: {
-							courses: TPlanification[];
-							invalidElements: TPlanificationWithErrors[];
+							invalidElements?: TPlanificationWithErrors[];
 						};
 					}>;
 
-					// NOTE: Se quedan en la tabla para corregir.
-					if (axiosError.response?.data?.data) {
-						handleUploadSuccess(
-							axiosError.response.data.data.courses ?? [],
-							axiosError.response.data.data.invalidElements,
-							true
-						);
+					const failedElements =
+						axiosError.response?.data?.data?.invalidElements ?? [];
+
+					// No se reemplazan las filas: se conservan todas para que el
+					// usuario corrija solo las que tuvieron conflictos.
+					setInvalidElements(failedElements);
+
+					if (failedElements.length) {
+						handleShowInvalidElements();
 					}
 				},
 			}
@@ -246,86 +257,113 @@ export const CreatePlanification = () => {
 									</td>
 								</tr>
 							) : (
-								rows.map((r, i) => (
-									<tr id={i.toString()} key={i}>
-										<td className="py-2 px-2 border">
-											{i + 1}
-										</td>
-										<td className="py-2 px-2 border">
-											{r.teacherCode}
-										</td>
-										<td className="py-2 px-2 border">
-											{r.teacherName}
-										</td>
-										<td className="py-2 px-2 border">
-											{r.courseCode}
-										</td>
-										<td className="py-2 px-2 border">
-											{r.courseName}
-										</td>
-										<td className="py-2 px-2 border">
-											{r.section}
-										</td>
-										<td className="py-2 px-2 border">
-											{r.uv}
-										</td>
-										<td className="py-2 px-2 border">
-											{r.days}
-										</td>
-										<td className="py-2 px-2 border">
-											{r.studentCount ??
-												'Sin información'}
-										</td>
-										<td className="py-2 px-2 border">
-											{r.classroomName}
-										</td>
-										<td className="py-2 px-2 border">
-											{r.departmentName}
-										</td>
-										<td className="py-2 px-2 border">
-											{r.coordinator}
-										</td>
-										<td className="py-2 px-2 border">
-											{r.center}
-										</td>
-										<td className="py-2 px-2 border">
-											{r.nearGraduation ? 'Sí' : 'No'}
-										</td>
-										<td className="py-2 px-2 border max-w-[50ch] whitespace-normal break-words text-left align-top">
-											{r.observation}
-										</td>
-										<td
-											className={
-												'py-2 px-2 border sticky right-0 z-10 shadow-[-8px_0_8px_-8px_rgba(0,0,0,0.15)] ' +
-												(i % 2 === 0
-													? 'bg-white'
-													: 'bg-gray-100')
-											}
-										>
-											<div className="flex gap-2 justify-center">
-												<Button
-													onClick={() => openEdit(i)}
-													className="p-1.5 text-amber-600 hover:bg-amber-50 rounded-full transition-colors cursor-pointer"
-													title="Editar"
-													variant="unstyled"
-												>
-													<PencilSquareIcon className="size-5" />
-												</Button>
+								rows.map((r, i) => {
+									const rowErrors = invalidElements.find(
+										el => el.originalIndex === i
+									)?.errors;
 
-												<Button
-													onClick={() =>
-														handleDelete(i)
-													}
-													className="p-1.5 text-red-600 hover:bg-red-50 rounded-full transition-colors cursor-pointer"
-													title="Eliminar"
-													variant="unstyled"
-												>
-													<TrashIcon className="size-5" />
-												</Button>
-											</div>
-										</td>
-									</tr>
-								))
+									return (
+										<tr
+											id={i.toString()}
+											key={i}
+											className={
+												rowErrors
+													? 'bg-red-50!'
+													: undefined
+											}
+											title={rowErrors?.join('\n')}
+										>
+											<td
+												className={
+													'py-2 px-2 border' +
+													(rowErrors
+														? ' font-bold text-red-700'
+														: '')
+												}
+											>
+												{i + 1}
+												{rowErrors ? ' ⚠' : ''}
+											</td>
+											<td className="py-2 px-2 border">
+												{r.teacherCode}
+											</td>
+											<td className="py-2 px-2 border">
+												{r.teacherName}
+											</td>
+											<td className="py-2 px-2 border">
+												{r.courseCode}
+											</td>
+											<td className="py-2 px-2 border">
+												{r.courseName}
+											</td>
+											<td className="py-2 px-2 border">
+												{r.section}
+											</td>
+											<td className="py-2 px-2 border">
+												{r.uv}
+											</td>
+											<td className="py-2 px-2 border">
+												{r.days}
+											</td>
+											<td className="py-2 px-2 border">
+												{r.studentCount ??
+													'Sin información'}
+											</td>
+											<td className="py-2 px-2 border">
+												{r.classroomName}
+											</td>
+											<td className="py-2 px-2 border">
+												{r.departmentName}
+											</td>
+											<td className="py-2 px-2 border">
+												{r.coordinator}
+											</td>
+											<td className="py-2 px-2 border">
+												{r.center}
+											</td>
+											<td className="py-2 px-2 border">
+												{r.nearGraduation ? 'Sí' : 'No'}
+											</td>
+											<td className="py-2 px-2 border max-w-[50ch] whitespace-normal break-words text-left align-top">
+												{r.observation}
+											</td>
+											<td
+												className={
+													'py-2 px-2 border sticky right-0 z-10 shadow-[-8px_0_8px_-8px_rgba(0,0,0,0.15)] ' +
+													(rowErrors
+														? 'bg-red-100!'
+														: i % 2 === 0
+															? 'bg-white'
+															: 'bg-gray-100')
+												}
+											>
+												<div className="flex gap-2 justify-center">
+													<Button
+														onClick={() =>
+															openEdit(i)
+														}
+														className="p-1.5 text-amber-600 hover:bg-amber-50 rounded-full transition-colors cursor-pointer"
+														title="Editar"
+														variant="unstyled"
+													>
+														<PencilSquareIcon className="size-5" />
+													</Button>
+
+													<Button
+														onClick={() =>
+															handleDelete(i)
+														}
+														className="p-1.5 text-red-600 hover:bg-red-50 rounded-full transition-colors cursor-pointer"
+														title="Eliminar"
+														variant="unstyled"
+													>
+														<TrashIcon className="size-5" />
+													</Button>
+												</div>
+											</td>
+										</tr>
+									);
+								})
 							)}
 						</tbody>
 					</table>
@@ -391,16 +429,20 @@ export const CreatePlanification = () => {
 						<h1 className="text-2xl font-semibold">
 							Asignaturas con errores
 						</h1>
+						<p className="mt-1 text-sm text-gray-600">
+							Corrige las filas resaltadas en la tabla y vuelve a
+							guardar.
+						</p>
 						<hr className="h-px my-2 bg-gray-200 border-0" />
 					</div>
-					{invalidElements.map(el => (
+					{invalidElements.map((el, index) => (
 						<div
-							key={el.id}
-							className="m-6 block w-auto rounded-lg border border-gray-400 bg-white hover:bg-gray-100"
+							key={`${el.originalIndex ?? index}-${el.courseCode}-${el.section}`}
+							className="m-6 block w-auto rounded-lg border border-red-300 bg-white hover:bg-red-50"
 						>
 							<div className="border-b border-gray-400 p-4">
 								<h5 className="mb-2 text-2xl font-bold tracking-tight">
-									# {el.id}
+									# {(el.originalIndex ?? index) + 1}
 								</h5>
 							</div>
 
