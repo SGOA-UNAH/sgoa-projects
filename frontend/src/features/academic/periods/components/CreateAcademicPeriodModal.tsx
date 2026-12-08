@@ -3,6 +3,7 @@ import { Button, ModalBase } from '@shared/components';
 import { ESwalIcons, genericAlert } from '@shared/utils';
 import { useEffect, useState } from 'react';
 import { FiSave } from 'react-icons/fi';
+import { SHOW_PAC_MODALITY_FIELD } from '../constants';
 
 interface CreateAcademicPeriodModalProps {
 	isOpen: boolean;
@@ -45,7 +46,10 @@ export const CreateAcademicPeriodModal = ({
 			{
 				year: form.year,
 				pac: form.pac,
-				pac_modality: form.pac_modality,
+				// Mientras el campo esté oculto se fuerza Trimestre.
+				pac_modality: SHOW_PAC_MODALITY_FIELD
+					? form.pac_modality
+					: 'Trimestre',
 				startDate: `${form.startDate}T00:00:00.000Z`,
 				endDate: `${form.endDate}T00:00:00.000Z`,
 			},
@@ -113,22 +117,24 @@ export const CreateAcademicPeriodModal = ({
 							/>
 						</div>
 
-						<div>
-							<label className="block text-sm font-semibold text-gray-700 mb-1">
-								Modalidad
-							</label>
-							<select
-								name="pac_modality"
-								value={form.pac_modality}
-								onChange={handleChange}
-								className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-green-200 focus:border-transparent text-sm bg-white"
-								required
-								disabled={isPending}
-							>
-								<option value="Trimestre">Trimestre</option>
-								<option value="Semestre">Semestre</option>
-							</select>
-						</div>
+						{SHOW_PAC_MODALITY_FIELD && (
+							<div>
+								<label className="block text-sm font-semibold text-gray-700 mb-1">
+									Modalidad
+								</label>
+								<select
+									name="pac_modality"
+									value={form.pac_modality}
+									onChange={handleChange}
+									className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-green-200 focus:border-transparent text-sm bg-white"
+									required
+									disabled={isPending}
+								>
+									<option value="Trimestre">Trimestre</option>
+									<option value="Semestre">Semestre</option>
+								</select>
+							</div>
+						)}
 
 						<div>
 							<label className="block text-sm font-semibold text-gray-700 mb-1">
